@@ -49,7 +49,7 @@ export const navMenus: NavMenu[] = [
           {
             label: 'Finance',
             description: 'AI-driven KYC, Fraud Detection, and Risk Assessment.',
-            href: 'https://finsyt.valatara.ai',
+            href: 'https://finsyt.valtara.ai',
             external: true,
           },
           {
