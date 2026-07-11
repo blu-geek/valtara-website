@@ -1,0 +1,145 @@
+export interface NavItem {
+  label: string
+  description?: string
+  href: string
+  external?: boolean
+}
+
+export interface NavGroup {
+  heading: string
+  items: NavItem[]
+}
+
+export interface NavMenu {
+  label: string
+  groups: NavGroup[]
+}
+
+// Base copy per audit/site-audit.md — Nav section, with Francis's live edits:
+// Sectors point at current product properties (afri-cura.com, finsyt, heirwise.ca)
+// instead of the audited placeholder items.
+export const navMenus: NavMenu[] = [
+  {
+    label: 'Discover',
+    groups: [
+      {
+        heading: 'AI Innovations',
+        items: [
+          {
+            label: 'AI Suite',
+            description: 'Transform operations with AI insights.',
+            href: '#ai-suites',
+          },
+          {
+            label: 'Dashboard Analytics',
+            description: 'Predict trends with data intelligence.',
+            href: '#solutions',
+          },
+        ],
+      },
+      {
+        heading: 'Sectors',
+        items: [
+          {
+            label: 'Health',
+            description: 'Revolutionize care with Telemedicine, AI Diagnostics, and Personalized Treatment.',
+            href: 'https://afri-cura.com',
+            external: true,
+          },
+          {
+            label: 'Finance',
+            description: 'AI-driven KYC, Fraud Detection, and Risk Assessment.',
+            href: 'https://finsyt.valatara.ai',
+            external: true,
+          },
+          {
+            label: 'Estate Planning',
+            description: 'Outreach Engine, AI Qualification and Email Generation, Personalized Video and CRM Integration.',
+            href: 'https://heirwise.ca',
+            external: true,
+          },
+        ],
+      },
+      {
+        heading: 'Knowledge Hub',
+        items: [
+          {
+            label: 'Articles',
+            description: 'Explore AI advancements.',
+            href: 'https://blog.valtara.ai',
+            external: true,
+          },
+          {
+            label: 'Interactive',
+            description: 'Experience our demos.',
+            href: '#solutions',
+          },
+         
+        ],
+      },
+    ],
+  },
+  {
+    label: 'Explore',
+    groups: [
+      {
+        heading: 'Portfolio',
+        items: [
+          {
+            label: 'AI Suites',
+            description: 'Discover the Valtara | AI Suites.',
+            href: '#ai-suites',
+          },
+        ],
+      },
+      {
+        heading: 'Resources',
+        items: [
+          {
+            label: 'Free AI Audit',
+            description:
+              'Upgrade and stay ahead of competition with our free business audit.',
+            href: 'https://apt.valtara.ai',
+            external: true,
+          },
+          {
+            label: 'Blogs',
+            description: 'Articles with trending AI insights',
+            href: 'https://blog.valtara.ai',
+            external: true,
+          },
+          {
+            label: 'Podcast',
+            description:
+              'Analysis and thought provoking debates on burning AI concerns',
+            href: 'https://open.spotify.com/show/5QlCRINKbLxHgqUl51esZe',
+            external: true,
+          },
+        ],
+      },
+      {
+        heading: 'Support',
+        items: [
+          {
+            label: 'FAQs',
+            description: 'Frequently asked questions',
+            href: 'https://faq.valtara.ai',
+            external: true,
+          },
+          {
+            label: 'Contact',
+            description: 'Reach out to our team',
+            href: 'https://faq.valtara.ai/contact',
+            external: true,
+          },
+        ],
+      },
+    ],
+  },
+]
+
+export const navCta: NavItem = {
+  label: 'Get Started',
+  href: 'https://www.calendly.com/f_o/30min',
+  external: true,
+}
