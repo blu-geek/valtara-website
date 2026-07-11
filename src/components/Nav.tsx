@@ -5,6 +5,7 @@ import { Button } from './Button'
 export function Nav() {
   const [openMenu, setOpenMenu] = useState<string | null>(null)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const navRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -17,10 +18,25 @@ export function Nav() {
     return () => document.removeEventListener('mousedown', onClickOutside)
   }, [])
 
+  // The 30%-black glass reads well over the dark hero but washes out over
+  // the light sections below it — deepen the tint once the page scrolls.
+  useEffect(() => {
+    function onScroll() {
+      setScrolled(window.scrollY > 80)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div className="mx-auto mt-4 max-w-[1280px] px-4" ref={navRef}>
-        <nav className="flex items-center justify-between rounded-full border border-white/15 bg-black/30 px-6 py-3 text-white shadow-lg shadow-black/10 backdrop-blur-xl backdrop-saturate-150">
+        <nav
+          className={`flex items-center justify-between rounded-full border border-white/15 px-6 py-3 text-white shadow-lg shadow-black/10 backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 ${
+            scrolled ? 'bg-black/75' : 'bg-black/30'
+          }`}
+        >
           <a href="/" className="flex items-center gap-2">
             <img src="/logo.webp" alt="Valtara AI" className="h-8 w-8" />
             <span className="font-heading text-lg">Valtara | AI</span>

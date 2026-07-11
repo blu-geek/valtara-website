@@ -22,12 +22,8 @@ export const features: Feature[] = [
     body: 'Simplify complex processes and cut manual effort. Intuitive automation tools that deliver efficiency you can measure.',
   },
   {
-    title: 'Predictive Analytics',
-    body: 'Make informed decisions before the market moves. Data-driven forecasts that keep your business ahead of the curve.',
-  },
-  {
-    title: 'Analytics Dashboard',
-    body: 'Track performance at a glance. Comprehensive monitoring that shows what your AI is doing and where to optimize.',
+    title: 'Predictive Analytics & Dashboards',
+    body: 'Make informed decisions before the market moves. Data-driven forecasts and at-a-glance monitoring that show what your AI is doing and where to optimize.',
   },
   {
     title: 'Valtbot Communication Widget',

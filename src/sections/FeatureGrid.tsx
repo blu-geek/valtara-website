@@ -6,7 +6,7 @@ export function FeatureGrid() {
   return (
     <section className="bg-surface py-32">
       <Container>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((feature) => (
             <div
               key={feature.title}

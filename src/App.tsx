@@ -3,7 +3,7 @@ import { Hero } from './sections/Hero'
 import { InnovativeSolutions } from './sections/InnovativeSolutions'
 import { EnterpriseAnalytics } from './sections/EnterpriseAnalytics'
 import { ProductSuites } from './sections/ProductSuites'
-import { BlogTeaser } from './sections/BlogTeaser'
+import { ThinkBuildShip } from './sections/ThinkBuildShip'
 import { WhyWeDiffer } from './sections/WhyWeDiffer'
 import { FeatureGrid } from './sections/FeatureGrid'
 import { Testimonial } from './sections/Testimonial'
@@ -20,7 +20,7 @@ function App() {
         <InnovativeSolutions />
         <EnterpriseAnalytics />
         <ProductSuites />
-        <BlogTeaser />
+        <ThinkBuildShip />
         <WhyWeDiffer />
         <FeatureGrid />
         <Testimonial />
