@@ -42,7 +42,8 @@ export const navMenus: NavMenu[] = [
         items: [
           {
             label: 'Health',
-            description: 'Revolutionize care with Telemedicine, AI Diagnostics, and Personalized Treatment.',
+            description:
+              'Revolutionize care with Telemedicine, AI Diagnostics, and Personalized Treatment.',
             href: 'https://afri-cura.com',
             external: true,
           },
@@ -54,7 +55,8 @@ export const navMenus: NavMenu[] = [
           },
           {
             label: 'Estate Planning',
-            description: 'Outreach Engine, AI Qualification and Email Generation, Personalized Video and CRM Integration.',
+            description:
+              'Outreach Engine, AI Qualification and Email Generation, Personalized Video and CRM Integration.',
             href: 'https://heirwise.ca',
             external: true,
           },
@@ -74,7 +76,6 @@ export const navMenus: NavMenu[] = [
             description: 'Experience our demos.',
             href: '#solutions',
           },
-         
         ],
       },
     ],

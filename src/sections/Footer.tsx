@@ -92,7 +92,7 @@ export function Footer() {
 
           {columns.map((col) => (
             <div key={col.heading}>
-              <p className="text-sm uppercase tracking-wide text-white/50">
+              <p className="text-sm tracking-wide text-white/50 uppercase">
                 {col.heading}
               </p>
               <ul className="mt-4 flex flex-col gap-2">

@@ -7,7 +7,7 @@ export function Hero() {
   return (
     <section className="relative h-screen w-full overflow-hidden">
       {/* Video placeholder layer */}
-      <div className="absolute inset-0 bg-gradient-to-br from-black via-[#0a1929] to-brand-blue/60" />
+      <div className="to-brand-blue/60 absolute inset-0 bg-gradient-to-br from-black via-[#0a1929]" />
 
       {/* Legibility scrim */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />

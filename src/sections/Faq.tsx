@@ -8,7 +8,7 @@ export function Faq() {
   return (
     <section id="faqs" className="bg-surface py-32">
       <Container className="max-w-3xl text-center">
-        <p className="text-sm uppercase tracking-wide text-brand-blue">
+        <p className="text-brand-blue text-sm tracking-wide uppercase">
           Discover the future of AI
         </p>
         <h2 className="mt-4 text-[45.28px] leading-[47.09px]">

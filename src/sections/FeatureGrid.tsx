@@ -10,7 +10,7 @@ export function FeatureGrid() {
           {features.map((feature) => (
             <div
               key={feature.title}
-              className="flex flex-col rounded-2xl border border-border bg-white p-8"
+              className="border-border flex flex-col rounded-2xl border bg-white p-8"
             >
               <h3 className="text-xl leading-snug">{feature.title}</h3>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-black/70">

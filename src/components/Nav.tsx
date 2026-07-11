@@ -71,11 +71,11 @@ export function Nav() {
                 </button>
 
                 {openMenu === menu.label && (
-                  <div className="absolute left-1/2 top-full mt-3 w-[560px] -translate-x-1/2 rounded-2xl border border-white/10 bg-black/70 p-6 shadow-xl backdrop-blur-xl">
+                  <div className="absolute top-full left-1/2 mt-3 w-[560px] -translate-x-1/2 rounded-2xl border border-white/10 bg-black/70 p-6 shadow-xl backdrop-blur-xl">
                     <div className="grid grid-cols-2 gap-6">
                       {menu.groups.map((group) => (
                         <div key={group.heading}>
-                          <p className="mb-2 text-xs uppercase tracking-wide text-white/50">
+                          <p className="mb-2 text-xs tracking-wide text-white/50 uppercase">
                             {group.heading}
                           </p>
                           <ul className="flex flex-col gap-1">
@@ -126,7 +126,12 @@ export function Nav() {
             aria-expanded={mobileOpen}
             aria-label="Toggle navigation menu"
           >
-            <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <svg
+              className="h-4 w-4"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
               {mobileOpen ? (
                 <path
                   d="M3 3l10 10M13 3L3 13"
@@ -151,7 +156,7 @@ export function Nav() {
           <div className="mt-2 rounded-2xl border border-white/10 bg-black/70 p-6 text-white shadow-xl backdrop-blur-xl md:hidden">
             {navMenus.map((menu) => (
               <div key={menu.label} className="mb-4">
-                <p className="mb-2 text-xs uppercase tracking-wide text-white/50">
+                <p className="mb-2 text-xs tracking-wide text-white/50 uppercase">
                   {menu.label}
                 </p>
                 {menu.groups.map((group) => (

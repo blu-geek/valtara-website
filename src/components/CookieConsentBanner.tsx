@@ -67,7 +67,7 @@ export function CookieConsentBanner() {
               </button>
               <button
                 onClick={() => save({ analytics: true, marketing: true })}
-                className="rounded-full bg-brand-blue px-5 py-2.5 text-sm transition-colors hover:bg-brand-blue/90"
+                className="bg-brand-blue hover:bg-brand-blue/90 rounded-full px-5 py-2.5 text-sm transition-colors"
               >
                 Accept All
               </button>
@@ -114,7 +114,7 @@ export function CookieConsentBanner() {
               </button>
               <button
                 onClick={() => save(consent)}
-                className="rounded-full bg-brand-blue px-5 py-2.5 text-sm transition-colors hover:bg-brand-blue/90"
+                className="bg-brand-blue hover:bg-brand-blue/90 rounded-full px-5 py-2.5 text-sm transition-colors"
               >
                 Save Settings
               </button>
@@ -146,7 +146,7 @@ function SettingRow({
         checked={checked}
         disabled={disabled}
         onChange={(e) => onChange?.(e.target.checked)}
-        className="mt-1 h-4 w-4 accent-brand-blue"
+        className="accent-brand-blue mt-1 h-4 w-4"
       />
       <span>
         <span className="block text-sm">{title}</span>

@@ -35,9 +35,9 @@ export function ThinkBuildShip() {
           {steps.map((step) => (
             <div
               key={step.number}
-              className="relative rounded-2xl border border-border p-8 transition-shadow hover:shadow-lg"
+              className="border-border relative rounded-2xl border p-8 transition-shadow hover:shadow-lg"
             >
-              <span className="font-heading text-6xl text-brand-blue/20">
+              <span className="font-heading text-brand-blue/20 text-6xl">
                 {step.number}
               </span>
               <h3 className="mt-4 text-2xl">{step.title}</h3>

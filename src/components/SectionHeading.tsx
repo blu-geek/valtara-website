@@ -11,12 +11,13 @@ export function SectionHeading({
   description,
   align = 'center',
 }: SectionHeadingProps) {
-  const alignment = align === 'center' ? 'text-center items-center' : 'text-left items-start'
+  const alignment =
+    align === 'center' ? 'text-center items-center' : 'text-left items-start'
 
   return (
     <div className={`flex flex-col gap-4 ${alignment}`}>
       {eyebrow && (
-        <span className="text-sm font-body font-normal uppercase tracking-wide text-brand-blue">
+        <span className="font-body text-brand-blue text-sm font-normal tracking-wide uppercase">
           {eyebrow}
         </span>
       )}

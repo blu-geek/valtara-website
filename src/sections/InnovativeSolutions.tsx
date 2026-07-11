@@ -15,21 +15,31 @@ export function InnovativeSolutions() {
           {innovativeSolutions.map((card) => (
             <div
               key={card.title}
-              className="flex flex-col rounded-2xl border border-border bg-white p-8"
+              className="border-border flex flex-col overflow-hidden rounded-2xl border bg-white"
             >
-              {card.tag && (
-                <span className="mb-4 self-start rounded-full bg-brand-blue/10 px-3 py-1 text-xs text-brand-blue">
-                  {card.tag}
-                </span>
+              {card.image && (
+                <img
+                  src={card.image}
+                  alt={card.imageAlt ?? ''}
+                  loading="lazy"
+                  className="h-48 w-full object-cover"
+                />
               )}
-              <h3 className="text-2xl leading-snug">{card.title}</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-black/70">
-                {card.body}
-              </p>
-              <div className="mt-6">
-                <Button href={card.href} variant="primary">
-                  {card.cta}
-                </Button>
+              <div className="flex flex-1 flex-col p-8">
+                {card.tag && (
+                  <span className="bg-brand-blue/10 text-brand-blue mb-4 self-start rounded-full px-3 py-1 text-xs">
+                    {card.tag}
+                  </span>
+                )}
+                <h3 className="text-2xl leading-snug">{card.title}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-black/70">
+                  {card.body}
+                </p>
+                <div className="mt-6">
+                  <Button href={card.href} variant="primary">
+                    {card.cta}
+                  </Button>
+                </div>
               </div>
             </div>
           ))}
