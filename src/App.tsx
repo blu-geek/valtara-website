@@ -10,6 +10,8 @@ import { Testimonial } from './sections/Testimonial'
 import { CtaBlock } from './sections/CtaBlock'
 import { Faq } from './sections/Faq'
 import { Contact } from './sections/Contact'
+import { Footer } from './sections/Footer'
+import { CookieConsentBanner } from './components/CookieConsentBanner'
 
 function App() {
   return (
@@ -28,6 +30,8 @@ function App() {
         <Faq />
         <Contact />
       </main>
+      <Footer />
+      <CookieConsentBanner />
     </>
   )
 }

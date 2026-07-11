@@ -1,0 +1,123 @@
+import { Container } from '../components/Container'
+
+interface FooterLink {
+  label: string
+  href: string
+  external?: boolean
+}
+
+// Links per audit/site-audit.md — Footer section. Internal labels map to
+// section anchors; external ones to their audited subdomains.
+const columns: { heading: string; links: FooterLink[] }[] = [
+  {
+    heading: 'Explore',
+    links: [
+      { label: 'Software', href: '#ai-suites' },
+      { label: 'Industries', href: '#ai-suites' },
+      { label: 'Contact', href: '#contact' },
+      { label: 'Blog', href: 'https://blog.valtara.ai', external: true },
+    ],
+  },
+  {
+    heading: 'Discover',
+    links: [
+      { label: 'Enterprise AI', href: '#solutions' },
+      { label: 'Analytics', href: '#solutions' },
+      { label: 'Testimonials', href: '#testimonials' },
+      {
+        label: 'Careers',
+        href: 'mailto:info@valtara.ai?subject=Careers%20at%20Valtara%20AI',
+      },
+    ],
+  },
+  {
+    heading: 'Navigate',
+    links: [
+      {
+        label: 'Privacy',
+        href: 'https://legal.valtara.ai/privacy-policy',
+        external: true,
+      },
+      {
+        label: 'Terms',
+        href: 'https://legal.valtara.ai/terms-of-service',
+        external: true,
+      },
+      {
+        label: 'Podcast',
+        href: 'https://open.spotify.com/show/5QlCRINKbLxHgqUl51esZe',
+        external: true,
+      },
+      { label: 'FAQ', href: 'https://faq.valtara.ai', external: true },
+    ],
+  },
+]
+
+const socials: FooterLink[] = [
+  {
+    label: 'Facebook',
+    href: 'https://www.facebook.com/profile.php?id=61575683022969',
+  },
+  { label: 'Instagram', href: 'https://www.instagram.com/valtaraai/' },
+  { label: 'LinkedIn', href: 'https://linkedin.com/company/valtara-ai' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@valtaraAI' },
+  { label: 'X', href: 'https://x.com/@valtara_ai' },
+]
+
+export function Footer() {
+  return (
+    <footer className="bg-black py-20 text-white">
+      <Container>
+        <div className="grid gap-12 md:grid-cols-[2fr_1fr_1fr_1fr]">
+          <div>
+            <a href="/" className="flex items-center gap-2">
+              <img src="/logo.webp" alt="Valtara AI" className="h-9 w-9" />
+              <span className="font-heading text-xl">Valtara | AI</span>
+            </a>
+            <ul className="mt-6 flex flex-wrap gap-4">
+              {socials.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-sm text-white/60 transition-colors hover:text-white"
+                  >
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {columns.map((col) => (
+            <div key={col.heading}>
+              <p className="text-sm uppercase tracking-wide text-white/50">
+                {col.heading}
+              </p>
+              <ul className="mt-4 flex flex-col gap-2">
+                {col.links.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      {...(link.external
+                        ? { target: '_blank', rel: 'noreferrer' }
+                        : {})}
+                      className="text-sm text-white/70 transition-colors hover:text-white"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <p className="mt-16 border-t border-white/10 pt-8 text-center text-sm text-white/50">
+          © {new Date().getFullYear()}. Valtara Inc. All Rights Reserved.
+        </p>
+      </Container>
+    </footer>
+  )
+}
