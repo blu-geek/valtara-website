@@ -16,7 +16,7 @@ export function WhyWeDiffer() {
         </blockquote>
         <div className="mt-8 flex items-center justify-center gap-3">
           <img
-            src="/images/people/karyn-buggs.png"
+            src="/images/people/karyn-buggs.webp"
             alt="Karyn Buggs"
             loading="lazy"
             className="h-12 w-12 rounded-full object-cover"
