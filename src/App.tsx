@@ -5,6 +5,7 @@ import { PrototypeLayout } from './layouts/PrototypeLayout'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { InsightsPrototype } from './prototypes/insights/InsightsPrototype'
+import { PmPrototype } from './prototypes/pm/PmPrototype'
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
         </Route>
         <Route path="suites" element={<PrototypeLayout />}>
           <Route path="insights" element={<InsightsPrototype />} />
+          <Route path="pm" element={<PmPrototype />} />
         </Route>
       </Routes>
     </BrowserRouter>
