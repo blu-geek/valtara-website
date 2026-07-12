@@ -1,18 +1,16 @@
+import { Link } from 'react-router-dom'
 import { Container } from '../components/Container'
 import { SectionHeading } from '../components/SectionHeading'
 import { Button } from '../components/Button'
 import { productSuites } from '../data/productSuites'
 import type { ProductSuite } from '../data/productSuites'
 
-function SuiteCard({ suite }: { suite: ProductSuite }) {
+const cardClasses =
+  'border-border flex w-[340px] shrink-0 flex-col overflow-hidden rounded-2xl border bg-white transition-shadow hover:shadow-lg sm:w-[380px]'
+
+function SuiteCardBody({ suite }: { suite: ProductSuite }) {
   return (
-    <a
-      href={suite.href}
-      {...(suite.href.startsWith('http')
-        ? { target: '_blank', rel: 'noreferrer' }
-        : {})}
-      className="border-border flex w-[340px] shrink-0 flex-col overflow-hidden rounded-2xl border bg-white transition-shadow hover:shadow-lg sm:w-[380px]"
-    >
+    <>
       <img
         src={suite.image}
         alt={suite.imageAlt}
@@ -26,6 +24,28 @@ function SuiteCard({ suite }: { suite: ProductSuite }) {
         </p>
         <span className="text-brand-blue mt-6 text-sm">Learn more →</span>
       </div>
+    </>
+  )
+}
+
+function SuiteCard({ suite }: { suite: ProductSuite }) {
+  if (suite.href.startsWith('/')) {
+    return (
+      <Link to={suite.href} className={cardClasses}>
+        <SuiteCardBody suite={suite} />
+      </Link>
+    )
+  }
+
+  return (
+    <a
+      href={suite.href}
+      {...(suite.href.startsWith('http')
+        ? { target: '_blank', rel: 'noreferrer' }
+        : {})}
+      className={cardClasses}
+    >
+      <SuiteCardBody suite={suite} />
     </a>
   )
 }

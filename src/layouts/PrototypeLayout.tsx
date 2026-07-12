@@ -1,0 +1,73 @@
+import { Link, Outlet, useLocation } from 'react-router-dom'
+
+const suiteNames: Record<string, string> = {
+  '/suites/insights': 'Valtara Insights',
+  '/suites/pm': 'Valt PM Suite',
+  '/suites/hospitality': 'Valt Hospitality Suite',
+}
+
+const socials = [
+  {
+    label: 'Facebook',
+    href: 'https://www.facebook.com/profile.php?id=61575683022969',
+  },
+  { label: 'Instagram', href: 'https://www.instagram.com/valtaraai/' },
+  { label: 'LinkedIn', href: 'https://linkedin.com/company/valtara-ai' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@valtaraAI' },
+  { label: 'X', href: 'https://x.com/@valtara_ai' },
+]
+
+export function PrototypeLayout() {
+  const { pathname } = useLocation()
+  const suiteName = suiteNames[pathname] ?? 'Valtara AI'
+
+  return (
+    <div className="flex min-h-screen flex-col bg-surface text-black">
+      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border bg-white px-6 py-4">
+        <div className="flex items-center gap-4">
+          <Link to="/" className="flex items-center gap-2">
+            <img src="/logo.webp" alt="Valtara AI" className="h-8 w-8" />
+            <span className="font-heading text-lg">Valtara | AI</span>
+          </Link>
+          <span className="text-black/30">/</span>
+          <span className="font-heading text-lg">{suiteName}</span>
+          <span className="rounded-full bg-accent-lime px-3 py-1 text-xs font-normal tracking-wide text-black uppercase">
+            Live Prototype
+          </span>
+        </div>
+        <Link to="/" className="text-sm text-brand-blue hover:underline">
+          ← Exit to valtara.ai
+        </Link>
+      </header>
+
+      <main className="flex-1">
+        <Outlet />
+      </main>
+
+      <footer className="border-t border-border bg-white px-6 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-black/60">
+          <a
+            href="mailto:info@valtara.ai"
+            className="hover:text-brand-blue transition-colors"
+          >
+            info@valtara.ai
+          </a>
+          <ul className="flex flex-wrap gap-4">
+            {socials.map((s) => (
+              <li key={s.label}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-brand-blue transition-colors"
+                >
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </footer>
+    </div>
+  )
+}

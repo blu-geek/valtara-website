@@ -28,12 +28,12 @@ export const navMenus: NavMenu[] = [
           {
             label: 'AI Suite',
             description: 'Transform operations with AI insights.',
-            href: '#ai-suites',
+            href: '/#ai-suites',
           },
           {
             label: 'Dashboard Analytics',
             description: 'Predict trends with data intelligence.',
-            href: '#solutions',
+            href: '/#solutions',
           },
         ],
       },
@@ -74,7 +74,7 @@ export const navMenus: NavMenu[] = [
           {
             label: 'Interactive',
             description: 'Experience our demos.',
-            href: '#solutions',
+            href: '/#solutions',
           },
         ],
       },
@@ -89,7 +89,7 @@ export const navMenus: NavMenu[] = [
           {
             label: 'AI Suites',
             description: 'Discover the Valtara | AI Suites.',
-            href: '#ai-suites',
+            href: '/#ai-suites',
           },
         ],
       },

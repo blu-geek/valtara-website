@@ -12,18 +12,18 @@ const columns: { heading: string; links: FooterLink[] }[] = [
   {
     heading: 'Explore',
     links: [
-      { label: 'Software', href: '#ai-suites' },
-      { label: 'Industries', href: '#ai-suites' },
-      { label: 'Contact', href: '#contact' },
+      { label: 'Software', href: '/#ai-suites' },
+      { label: 'Industries', href: '/#ai-suites' },
+      { label: 'Contact', href: '/#contact' },
       { label: 'Blog', href: 'https://blog.valtara.ai', external: true },
     ],
   },
   {
     heading: 'Discover',
     links: [
-      { label: 'Enterprise AI', href: '#solutions' },
-      { label: 'Analytics', href: '#solutions' },
-      { label: 'Testimonials', href: '#testimonials' },
+      { label: 'Enterprise AI', href: '/#solutions' },
+      { label: 'Analytics', href: '/#solutions' },
+      { label: 'Testimonials', href: '/#testimonials' },
       {
         label: 'Careers',
         href: 'mailto:info@valtara.ai?subject=Careers%20at%20Valtara%20AI',

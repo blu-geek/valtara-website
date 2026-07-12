@@ -9,8 +9,13 @@ export interface ProductSuite {
 // Copy per audit/site-audit.md — "Product Suites" section (verbatim; two typos
 // fixed in the Fleet description: "maintainance" → "maintenance", "forcasting"
 // → "forecasting"). Subdomains per the audit's sitemap; finance and health
-// follow Francis's nav edits (finsyt.valtara.ai, afri-cura.com). Suites with
-// no confirmed destination use '#' until Francis confirms.
+// follow Francis's nav edits (finsyt.valtara.ai, afri-cura.com). The audit's
+// unconfirmed kyc.valtara.ai lead (see audit's sitemap note) is relegated —
+// finsyt.valtara.ai is the confirmed, precedent destination for Finance.
+// Insights, Hospitality, and PM link to in-app interactive prototypes
+// (src/prototypes/) rather than external subdomains — Francis's call, since
+// no real subdomain exists for these yet. Valtara Insights, hospitality,
+// and PM suites are '#' no longer.
 export const productSuites: ProductSuite[] = [
   {
     name: 'Valt Omni agent',
@@ -58,7 +63,7 @@ export const productSuites: ProductSuite[] = [
     imageAlt: 'Valtara Insights product interface',
     description:
       'A powerful business intelligence platform that transforms raw organizational data into actionable insights through automated data processing, advanced predictive modeling, and intuitive visualization tools for strategic decision-making.',
-    href: '#', // TODO: confirm subdomain
+    href: '/suites/insights',
   },
   {
     name: 'valt finance suite',
@@ -74,7 +79,7 @@ export const productSuites: ProductSuite[] = [
     imageAlt: 'valt hospitality suite product interface',
     description:
       'An integrated hospitality management solution that personalizes guest experiences, optimizes operational efficiency through intelligent resource allocation, and maximizes revenue through dynamic pricing and demand forecasting analytics.',
-    href: '#', // TODO: confirm subdomain
+    href: '/suites/hospitality',
   },
   {
     name: 'valt PM suite',
@@ -82,7 +87,7 @@ export const productSuites: ProductSuite[] = [
     imageAlt: 'valt PM suite product interface',
     description:
       'A sophisticated project management solution with predictive modeling that optimizes resource allocation, automatically identifies potential bottlenecks, and provides real-time progress tracking with intelligent recommendations for project success.',
-    href: '#', // TODO: confirm subdomain
+    href: '/suites/pm',
   },
   {
     name: 'valt health suite',
