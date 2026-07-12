@@ -6,6 +6,7 @@ import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { InsightsPrototype } from './prototypes/insights/InsightsPrototype'
 import { PmPrototype } from './prototypes/pm/PmPrototype'
+import { HospitalityPrototype } from './prototypes/hospitality/HospitalityPrototype'
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
         <Route path="suites" element={<PrototypeLayout />}>
           <Route path="insights" element={<InsightsPrototype />} />
           <Route path="pm" element={<PmPrototype />} />
+          <Route path="hospitality" element={<HospitalityPrototype />} />
         </Route>
       </Routes>
     </BrowserRouter>
