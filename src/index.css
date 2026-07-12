@@ -15,6 +15,7 @@
   --font-body: 'Inter', sans-serif;
 
   --animate-marquee: marquee 80s linear infinite;
+  --animate-kenburns: kenburns 8s ease-out forwards;
 
   @keyframes marquee {
     from {
@@ -22,6 +23,15 @@
     }
     to {
       transform: translateX(-50%);
+    }
+  }
+
+  @keyframes kenburns {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.08);
     }
   }
 }
