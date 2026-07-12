@@ -23,6 +23,12 @@ export function PrototypeLayout() {
 
   return (
     <div className="flex min-h-screen flex-col bg-surface text-black">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-brand-blue focus:px-4 focus:py-2 focus:text-white"
+      >
+        Skip to content
+      </a>
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border bg-white px-6 py-4">
         <div className="flex items-center gap-4">
           <Link to="/" className="flex items-center gap-2">
@@ -40,7 +46,7 @@ export function PrototypeLayout() {
         </Link>
       </header>
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <Outlet />
       </main>
 

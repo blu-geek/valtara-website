@@ -9,7 +9,7 @@ import {
 import type { DragEndEvent } from '@dnd-kit/core'
 import { sortableKeyboardCoordinates } from '@dnd-kit/sortable'
 import { Container } from '../../components/Container'
-import { useDocumentTitle } from '../../hooks/useDocumentTitle'
+import { useMeta } from '../../hooks/useMeta'
 import {
   BOTTLENECK_THRESHOLD,
   columnMeta,
@@ -49,7 +49,13 @@ const KpiTile = ({
 }
 
 export function PmPrototype() {
-  useDocumentTitle('Valt PM Suite — Live Prototype | Valtara AI')
+  useMeta({
+    title: 'Valt PM Suite — Live Prototype | Valtara AI',
+    description:
+      'Interactive prototype of Valt PM Suite, a project management board with bottleneck detection and resource-allocation insights. Demo data — not a live product.',
+    robots: 'noindex, follow',
+    canonicalPath: '/suites/pm',
+  })
 
   const [tasks, setTasks] = useState<Task[]>(seedTasks)
   const [activeTab, setActiveTab] = useState<'board' | 'overview'>('board')

@@ -1,3 +1,4 @@
+import { useMeta } from '../hooks/useMeta'
 import { Hero } from '../sections/Hero'
 import { InnovativeSolutions } from '../sections/InnovativeSolutions'
 import { EnterpriseAnalytics } from '../sections/EnterpriseAnalytics'
@@ -11,6 +12,13 @@ import { Faq } from '../sections/Faq'
 import { Contact } from '../sections/Contact'
 
 export function HomePage() {
+  useMeta({
+    title: 'Valtara AI | Enterprise AI Solutions & Automation Platform',
+    description:
+      "Transform your business with Valtara's enterprise AI solutions. Streamline operations, enhance productivity, and drive growth with intelligent automation.",
+    canonicalPath: '/',
+  })
+
   return (
     <>
       <Hero />

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Container } from '../../components/Container'
-import { useDocumentTitle } from '../../hooks/useDocumentTitle'
+import { useMeta } from '../../hooks/useMeta'
 import {
   getDemographicBreakdown,
   getInsightsSnapshot,
@@ -20,7 +20,13 @@ import { PostsTable } from './components/PostsTable'
 import { ForecastCallout } from './components/ForecastCallout'
 
 export function InsightsPrototype() {
-  useDocumentTitle('Valtara Insights — Live Prototype | Valtara AI')
+  useMeta({
+    title: 'Valtara Insights — Live Prototype | Valtara AI',
+    description:
+      'Interactive prototype of Valtara Insights, a content creation and social analytics dashboard. Demo data — not a live product.',
+    robots: 'noindex, follow',
+    canonicalPath: '/suites/insights',
+  })
 
   const [timeRange, setTimeRange] = useState<TimeRange>('30d')
   const [platform, setPlatform] = useState<Platform>('all')

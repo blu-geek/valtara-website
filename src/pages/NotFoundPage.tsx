@@ -1,7 +1,16 @@
+import { useLocation } from 'react-router-dom'
 import { Container } from '../components/Container'
 import { Button } from '../components/Button'
+import { useMeta } from '../hooks/useMeta'
 
 export function NotFoundPage() {
+  const { pathname } = useLocation()
+  useMeta({
+    title: 'Page Not Found | Valtara AI',
+    robots: 'noindex, nofollow',
+    canonicalPath: pathname,
+  })
+
   return (
     <section className="flex min-h-[60vh] items-center py-32">
       <Container className="text-center">

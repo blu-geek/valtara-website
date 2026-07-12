@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Container } from '../../components/Container'
-import { useDocumentTitle } from '../../hooks/useDocumentTitle'
+import { useMeta } from '../../hooks/useMeta'
 import {
   demandMultiplier,
   occupancyTrend,
@@ -20,7 +20,13 @@ import { RevenueByRoomTypeChart } from './components/RevenueByRoomTypeChart'
 import { UpcomingBookingsPanel } from './components/UpcomingBookingsPanel'
 
 export function HospitalityPrototype() {
-  useDocumentTitle('Valt Hospitality Suite — Live Prototype | Valtara AI')
+  useMeta({
+    title: 'Valt Hospitality Suite — Live Prototype | Valtara AI',
+    description:
+      'Interactive prototype of Valt Hospitality Suite, a property management dashboard with dynamic pricing and occupancy analytics. Demo data — not a live product.',
+    robots: 'noindex, follow',
+    canonicalPath: '/suites/hospitality',
+  })
 
   const [rooms, setRooms] = useState<Room[]>(seedRooms)
   const [demand, setDemand] = useState<Demand>('medium')

@@ -1,12 +1,35 @@
+import { Suspense, lazy } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { ScrollToTop } from './components/ScrollToTop'
 import { MarketingLayout } from './layouts/MarketingLayout'
 import { PrototypeLayout } from './layouts/PrototypeLayout'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
-import { InsightsPrototype } from './prototypes/insights/InsightsPrototype'
-import { PmPrototype } from './prototypes/pm/PmPrototype'
-import { HospitalityPrototype } from './prototypes/hospitality/HospitalityPrototype'
+
+// Code-split the 3 product prototypes — each pulls in its own chart/dnd-kit
+// code, none of which the marketing homepage (the page most visitors and
+// crawlers land on) needs to download up front.
+const InsightsPrototype = lazy(() =>
+  import('./prototypes/insights/InsightsPrototype').then((m) => ({
+    default: m.InsightsPrototype,
+  })),
+)
+const PmPrototype = lazy(() =>
+  import('./prototypes/pm/PmPrototype').then((m) => ({ default: m.PmPrototype })),
+)
+const HospitalityPrototype = lazy(() =>
+  import('./prototypes/hospitality/HospitalityPrototype').then((m) => ({
+    default: m.HospitalityPrototype,
+  })),
+)
+
+function PrototypeFallback() {
+  return (
+    <div className="flex min-h-[60vh] items-center justify-center text-black/40">
+      Loading…
+    </div>
+  )
+}
 
 function App() {
   return (
@@ -18,9 +41,30 @@ function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Route>
         <Route path="suites" element={<PrototypeLayout />}>
-          <Route path="insights" element={<InsightsPrototype />} />
-          <Route path="pm" element={<PmPrototype />} />
-          <Route path="hospitality" element={<HospitalityPrototype />} />
+          <Route
+            path="insights"
+            element={
+              <Suspense fallback={<PrototypeFallback />}>
+                <InsightsPrototype />
+              </Suspense>
+            }
+          />
+          <Route
+            path="pm"
+            element={
+              <Suspense fallback={<PrototypeFallback />}>
+                <PmPrototype />
+              </Suspense>
+            }
+          />
+          <Route
+            path="hospitality"
+            element={
+              <Suspense fallback={<PrototypeFallback />}>
+                <HospitalityPrototype />
+              </Suspense>
+            }
+          />
         </Route>
       </Routes>
     </BrowserRouter>
