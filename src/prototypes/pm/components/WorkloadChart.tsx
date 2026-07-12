@@ -30,7 +30,7 @@ export function WorkloadChart({ data, theme }: WorkloadChartProps) {
   }, [])
 
   return (
-    <div className="flex items-center gap-6">
+    <div className="flex flex-wrap items-center gap-6">
       <svg
         viewBox={`0 0 ${SIZE} ${SIZE}`}
         className="h-[160px] w-[160px] shrink-0 -rotate-90"
