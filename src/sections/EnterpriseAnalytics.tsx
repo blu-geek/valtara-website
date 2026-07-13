@@ -6,8 +6,12 @@ export function EnterpriseAnalytics() {
   const [lead, ...rest] = enterpriseSolutions
 
   return (
-    <section className="bg-black py-32 text-white">
-      <Container>
+    <section className="relative overflow-hidden bg-black py-32 text-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-1/4 h-96 w-96 -translate-y-1/2 rounded-full bg-accent-purple/20 blur-3xl"
+      />
+      <Container className="relative">
         <SectionHeading title="Discover our AI-driven solutions" />
         <div className="mt-16 grid gap-8 lg:grid-cols-2">
           <div className="flex flex-col overflow-hidden rounded-2xl bg-white/5">

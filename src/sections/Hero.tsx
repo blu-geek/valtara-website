@@ -45,6 +45,11 @@ export function Hero() {
         />
       ))}
 
+      {/* Secondary brand accent — purple glow, echoing the neon dashboard
+          glow already present in the source imagery. Blended with
+          mix-blend-screen so it adds color without flattening the image. */}
+      <div className="absolute inset-0 bg-gradient-to-bl from-accent-purple/35 via-transparent to-transparent mix-blend-screen" />
+
       {/* Legibility scrim */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
 

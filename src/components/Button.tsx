@@ -3,12 +3,13 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from 'react'
 type Variant = 'primary' | 'ghost'
 
 const variantClasses: Record<Variant, string> = {
-  primary: 'bg-brand-blue text-white hover:bg-brand-blue/90',
+  primary:
+    'bg-brand-blue text-white hover:bg-brand-blue/90 hover:shadow-[0_0_24px_-4px_rgba(56,152,236,0.6),0_0_18px_-4px_rgba(124,77,255,0.4)]',
   ghost: 'border border-white/40 text-white hover:bg-white/10',
 }
 
 const baseClasses =
-  'inline-flex items-center justify-center rounded-full px-5 py-2.5 text-base font-body font-normal transition-colors'
+  'inline-flex items-center justify-center rounded-full px-5 py-2.5 text-base font-body font-normal transition-all'
 
 interface ButtonAsLink extends AnchorHTMLAttributes<HTMLAnchorElement> {
   variant?: Variant

@@ -33,7 +33,7 @@ export function Nav() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div className="mx-auto mt-4 max-w-[1280px] px-4" ref={navRef}>
         <nav
-          className={`flex items-center justify-between rounded-full border border-white/15 px-6 py-3 text-white shadow-lg shadow-black/10 backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 ${
+          className={`flex items-center justify-between rounded-full border border-white/15 px-6 py-3 text-white backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 shadow-[0_0_20px_-6px_rgba(56,152,236,0.5),0_0_30px_-8px_rgba(124,77,255,0.4)] ${
             scrolled ? 'bg-black/75' : 'bg-black/30'
           }`}
         >
@@ -71,7 +71,7 @@ export function Nav() {
                 </button>
 
                 {openMenu === menu.label && (
-                  <div className="absolute top-full left-1/2 mt-3 w-[560px] -translate-x-1/2 rounded-2xl border border-white/10 bg-black/70 p-6 shadow-xl backdrop-blur-xl">
+                  <div className="absolute top-full left-1/2 mt-3 w-[560px] -translate-x-1/2 rounded-2xl border border-white/10 bg-black/70 p-6 shadow-[0_10px_40px_-12px_rgba(124,77,255,0.35)] backdrop-blur-xl">
                     <div className="grid grid-cols-2 gap-6">
                       {menu.groups.map((group) => (
                         <div key={group.heading}>
@@ -153,7 +153,7 @@ export function Nav() {
 
         {/* Mobile menu panel */}
         {mobileOpen && (
-          <div className="mt-2 rounded-2xl border border-white/10 bg-black/70 p-6 text-white shadow-xl backdrop-blur-xl md:hidden">
+          <div className="mt-2 rounded-2xl border border-white/10 bg-black/70 p-6 text-white shadow-[0_10px_40px_-12px_rgba(124,77,255,0.35)] backdrop-blur-xl md:hidden">
             {navMenus.map((menu) => (
               <div key={menu.label} className="mb-4">
                 <p className="mb-2 text-xs tracking-wide text-white/50 uppercase">

@@ -2,8 +2,12 @@ import { Container } from '../components/Container'
 
 export function WhyWeDiffer() {
   return (
-    <section className="bg-black py-32 text-white">
-      <Container className="max-w-4xl text-center">
+    <section className="relative overflow-hidden bg-black py-32 text-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-purple/15 blur-3xl"
+      />
+      <Container className="relative max-w-4xl text-center">
         <p className="text-brand-blue text-sm tracking-wide uppercase">
           Why We Differ
         </p>

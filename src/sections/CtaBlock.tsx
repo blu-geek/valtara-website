@@ -9,8 +9,16 @@ const bullets = [
 
 export function CtaBlock() {
   return (
-    <section className="bg-black py-32 text-white">
-      <Container>
+    <section className="relative overflow-hidden bg-black py-32 text-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 -right-32 h-96 w-96 rounded-full bg-accent-purple/25 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-brand-blue/20 blur-3xl"
+      />
+      <Container className="relative">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
             <h2 className="text-[45.28px] leading-[47.09px]">

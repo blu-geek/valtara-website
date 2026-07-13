@@ -66,8 +66,9 @@ const socials: FooterLink[] = [
 
 export function Footer() {
   return (
-    <footer className="bg-black py-20 text-white">
-      <Container>
+    <footer className="bg-black text-white">
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-accent-purple/60 to-transparent" />
+      <Container className="py-20">
         <div className="grid gap-12 md:grid-cols-[2fr_1fr_1fr_1fr]">
           <div>
             <a href="/" className="flex items-center gap-2">
