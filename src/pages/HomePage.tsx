@@ -3,6 +3,7 @@ import { Hero } from '../sections/Hero'
 import { InnovativeSolutions } from '../sections/InnovativeSolutions'
 import { Services } from '../sections/Services'
 import { FlagshipProducts } from '../sections/FlagshipProducts'
+import { Industries } from '../sections/Industries'
 import { EnterpriseAnalytics } from '../sections/EnterpriseAnalytics'
 import { ProductSuites } from '../sections/ProductSuites'
 import { ThinkBuildShip } from '../sections/ThinkBuildShip'
@@ -27,6 +28,7 @@ export function HomePage() {
       <InnovativeSolutions />
       <Services />
       <FlagshipProducts />
+      <Industries />
       <EnterpriseAnalytics />
       <ProductSuites />
       <ThinkBuildShip />

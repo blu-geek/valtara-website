@@ -1,9 +1,15 @@
 import { Container } from '../components/Container'
 import { SectionHeading } from '../components/SectionHeading'
 import { Button } from '../components/Button'
+import { GlowCard } from '../components/GlowCard'
 import { OfferingsCarousel } from '../components/OfferingsCarousel'
 import { services } from '../data/services'
 
+// Credential framing is deliberately institutional, not personal — same
+// principle as the Footer trust strip (real AWS/GCP certifications stated
+// as fact, not "our founder chose AWS"). Our Think | Build | Ship process
+// (see ThinkBuildShip.tsx) is grounded in CPMAI and Agile methodology; the
+// badges below state that alignment, not an individual's certification.
 export function Services() {
   return (
     <section id="services" className="bg-surface py-32">
@@ -11,33 +17,35 @@ export function Services() {
         <SectionHeading
           eyebrow="Advisory Services"
           title="Beyond Software — AI Done Right"
-          description="Led by Francis Ogbogu — CPMAI & AITP (AI Transformation Professional) Certified."
+          description="Our Think · Build · Ship process is grounded in CPMAI — the industry standard for AI project management — and Agile delivery practices, so every engagement moves fast without cutting corners."
         />
         <div className="mt-6 flex justify-center gap-3">
           <span className="rounded-full bg-accent-lime/30 px-3 py-1 text-xs text-black/70">
-            CPMAI Certified
+            CPMAI-Aligned
           </span>
           <span className="rounded-full bg-accent-lime/30 px-3 py-1 text-xs text-black/70">
-            AITP Certified
+            Agile-Driven
           </span>
         </div>
 
         <div className="mt-16 flex flex-col gap-12">
           {services.map((service) => (
-            <div
+            <GlowCard
               key={service.id}
               id={`services-${service.id}`}
-              className="grid gap-8 rounded-2xl border border-border bg-white p-8 lg:grid-cols-2 lg:p-10"
+              innerClassName="p-8 lg:p-10"
             >
-              <div>
-                <h3 className="font-heading text-3xl">{service.name}</h3>
-                <p className="mt-2 text-brand-blue">{service.tagline}</p>
-                <p className="mt-4 text-sm leading-relaxed text-black/70">
-                  {service.description}
-                </p>
+              <div className="grid gap-8 lg:grid-cols-2">
+                <div>
+                  <h3 className="font-heading text-3xl">{service.name}</h3>
+                  <p className="mt-2 text-brand-blue">{service.tagline}</p>
+                  <p className="mt-4 text-sm leading-relaxed text-black/70">
+                    {service.description}
+                  </p>
+                </div>
+                <OfferingsCarousel offerings={service.offerings} />
               </div>
-              <OfferingsCarousel offerings={service.offerings} />
-            </div>
+            </GlowCard>
           ))}
         </div>
 

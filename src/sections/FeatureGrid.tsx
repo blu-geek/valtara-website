@@ -1,5 +1,6 @@
 import { Container } from '../components/Container'
 import { Button } from '../components/Button'
+import { GlowCard } from '../components/GlowCard'
 import { features } from '../data/featureGrid'
 
 export function FeatureGrid() {
@@ -8,10 +9,7 @@ export function FeatureGrid() {
       <Container>
         <div className="grid gap-6 sm:grid-cols-3">
           {features.map((feature) => (
-            <div
-              key={feature.title}
-              className="border-border flex flex-col rounded-2xl border bg-white p-8"
-            >
+            <GlowCard key={feature.title} innerClassName="p-8">
               <h3 className="text-xl leading-snug">{feature.title}</h3>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-black/70">
                 {feature.body}
@@ -28,7 +26,7 @@ export function FeatureGrid() {
                   </Button>
                 </div>
               )}
-            </div>
+            </GlowCard>
           ))}
         </div>
       </Container>

@@ -1,5 +1,6 @@
 import { Container } from '../components/Container'
 import { SectionHeading } from '../components/SectionHeading'
+import { GlowCard } from '../components/GlowCard'
 import { flagshipProducts } from '../data/flagshipProducts'
 
 export function FlagshipProducts() {
@@ -13,12 +14,11 @@ export function FlagshipProducts() {
         />
         <div className="mt-16 grid gap-8 md:grid-cols-2">
           {flagshipProducts.map((product) => (
-            <a
+            <GlowCard
               key={product.name}
               href={product.href}
               target="_blank"
               rel="noreferrer"
-              className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition-shadow hover:shadow-xl"
             >
               <img
                 src={product.image}
@@ -46,7 +46,7 @@ export function FlagshipProducts() {
                   Explore {product.name} →
                 </span>
               </div>
-            </a>
+            </GlowCard>
           ))}
         </div>
       </Container>

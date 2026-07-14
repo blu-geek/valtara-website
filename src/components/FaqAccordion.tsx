@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { GlowCard } from './GlowCard'
 import { faqItems } from '../data/faq'
 
 export function FaqAccordion() {
@@ -9,10 +10,7 @@ export function FaqAccordion() {
       {faqItems.map((item, i) => {
         const isOpen = openIndex === i
         return (
-          <div
-            key={item.question}
-            className="overflow-hidden rounded-2xl border border-border bg-white"
-          >
+          <GlowCard key={item.question}>
             <button
               onClick={() => setOpenIndex(isOpen ? null : i)}
               aria-expanded={isOpen}
@@ -39,7 +37,7 @@ export function FaqAccordion() {
                 {item.answer}
               </p>
             )}
-          </div>
+          </GlowCard>
         )
       })}
     </div>

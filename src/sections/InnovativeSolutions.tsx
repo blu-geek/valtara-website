@@ -1,6 +1,7 @@
 import { Container } from '../components/Container'
 import { SectionHeading } from '../components/SectionHeading'
 import { Button } from '../components/Button'
+import { GlowCard } from '../components/GlowCard'
 import { innovativeSolutions } from '../data/innovativeSolutions'
 
 export function InnovativeSolutions() {
@@ -13,10 +14,7 @@ export function InnovativeSolutions() {
         />
         <div className="mt-16 grid gap-8 md:grid-cols-3">
           {innovativeSolutions.map((card) => (
-            <div
-              key={card.title}
-              className="border-border flex flex-col overflow-hidden rounded-2xl border bg-white"
-            >
+            <GlowCard key={card.title}>
               {card.image && (
                 <img
                   src={card.image}
@@ -41,7 +39,7 @@ export function InnovativeSolutions() {
                   </Button>
                 </div>
               </div>
-            </div>
+            </GlowCard>
           ))}
         </div>
       </Container>
