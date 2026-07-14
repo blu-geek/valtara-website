@@ -32,7 +32,7 @@ export function CookieConsentBanner() {
   if (!visible) return null
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 p-4">
+    <div className="fixed inset-x-0 bottom-48 z-50 p-4 md:bottom-0">
       <div className="mx-auto max-w-[1280px] rounded-2xl border border-white/10 bg-black/85 p-6 text-white shadow-xl backdrop-blur-xl">
         {!settingsOpen ? (
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -55,7 +55,7 @@ export function CookieConsentBanner() {
                 </a>
               </p>
             </div>
-            <div className="flex shrink-0 flex-wrap gap-2">
+            <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:flex-wrap">
               <button
                 onClick={() => save({ analytics: false, marketing: false })}
                 className="rounded-full border border-white/30 px-5 py-2.5 text-sm transition-colors hover:bg-white/10"

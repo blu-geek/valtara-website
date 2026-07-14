@@ -9,7 +9,7 @@ export function InnovativeSolutions() {
       <Container>
         <SectionHeading
           eyebrow="Innovative AI Solutions"
-          title="Transforming Business with AI"
+          title="What We Build"
         />
         <div className="mt-16 grid gap-8 md:grid-cols-3">
           {innovativeSolutions.map((card) => (

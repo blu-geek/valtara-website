@@ -12,19 +12,12 @@ export interface Feature {
 //   Webflow template leftover — replaced with "Human-in-the-Loop by Design",
 //   drawn from Valtara's core positioning (compliance, explainability,
 //   precision) already stated in the hero.
+// - "Enterprise AI" / "Workflow Automation" / "Predictive Analytics &
+//   Dashboards" cards removed (final-touches pass) — the same three concepts
+//   were already covered, with more visual weight, by InnovativeSolutions
+//   and EnterpriseAnalytics above; keeping them here made the same pitch a
+//   third time in one continuous scroll.
 export const features: Feature[] = [
-  {
-    title: 'Enterprise AI',
-    body: 'AI-driven insights and automation tailored to your operations — built to enhance productivity from day one and evolve with your business.',
-  },
-  {
-    title: 'Workflow Automation',
-    body: 'Simplify complex processes and cut manual effort. Intuitive automation tools that deliver efficiency you can measure.',
-  },
-  {
-    title: 'Predictive Analytics & Dashboards',
-    body: 'Make informed decisions before the market moves. Data-driven forecasts and at-a-glance monitoring that show what your AI is doing and where to optimize.',
-  },
   {
     title: 'Valtbot Communication Widget',
     body: 'Your AI-powered assistant, on every channel. Seamless interaction and support for your customers and your team.',
