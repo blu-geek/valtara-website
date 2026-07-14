@@ -22,6 +22,9 @@ export function CookieConsentBanner() {
 
   function save(choice: Consent) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(choice))
+    window.dispatchEvent(
+      new CustomEvent('valtara-consent-updated', { detail: choice }),
+    )
     setVisible(false)
     setSettingsOpen(false)
   }

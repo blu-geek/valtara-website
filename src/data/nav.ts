@@ -140,7 +140,7 @@ export const navMenus: NavMenu[] = [
 ]
 
 export const navCta: NavItem = {
-  label: 'Get Started',
+  label: 'Book a Demo',
   href: 'https://www.calendly.com/f_o/30min',
   external: true,
 }

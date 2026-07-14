@@ -58,8 +58,9 @@ export function ProductSuites() {
     <section id="ai-suites" className="bg-surface overflow-hidden py-32">
       <Container>
         <SectionHeading
-          eyebrow="Discover the Future of AI"
-          title="Valtara | AI Suites"
+          eyebrow="Capability Demos"
+          title="More We Can Build"
+          description="Functional prototypes and reference builds showing what Valtara can stand up for your business — built and shipped on request."
         />
       </Container>
       <div className="group mt-16" aria-label="Valtara AI product suites">
@@ -72,10 +73,10 @@ export function ProductSuites() {
       <Container>
         <div className="mt-16 flex justify-center">
           <Button
-            href="mailto:info@valtara.ai?subject=Request%20for%20Demo"
+            href="mailto:info@valtara.ai?subject=Request%20a%20Build"
             variant="primary"
           >
-            Request Demo
+            Request a Build
           </Button>
         </div>
       </Container>

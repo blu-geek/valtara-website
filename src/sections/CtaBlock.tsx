@@ -29,14 +29,17 @@ export function CtaBlock() {
                 <li key={line}>{line}</li>
               ))}
             </ul>
-            <div className="mt-10">
+            <div className="mt-10 flex flex-wrap gap-3">
               <Button
                 href="https://www.calendly.com/f_o/30min"
                 target="_blank"
                 rel="noreferrer"
                 variant="primary"
               >
-                Book Call
+                Book a Demo
+              </Button>
+              <Button href="mailto:info@valtara.ai" variant="ghost">
+                Contact Sales
               </Button>
             </div>
           </div>

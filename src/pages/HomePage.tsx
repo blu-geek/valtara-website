@@ -1,6 +1,7 @@
 import { useMeta } from '../hooks/useMeta'
 import { Hero } from '../sections/Hero'
 import { InnovativeSolutions } from '../sections/InnovativeSolutions'
+import { FlagshipProducts } from '../sections/FlagshipProducts'
 import { EnterpriseAnalytics } from '../sections/EnterpriseAnalytics'
 import { ProductSuites } from '../sections/ProductSuites'
 import { ThinkBuildShip } from '../sections/ThinkBuildShip'
@@ -23,6 +24,7 @@ export function HomePage() {
     <>
       <Hero />
       <InnovativeSolutions />
+      <FlagshipProducts />
       <EnterpriseAnalytics />
       <ProductSuites />
       <ThinkBuildShip />

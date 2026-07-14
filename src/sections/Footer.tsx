@@ -1,4 +1,5 @@
 import { Container } from '../components/Container'
+import { TrustStrip } from '../components/TrustStrip'
 
 interface FooterLink {
   label: string
@@ -115,7 +116,11 @@ export function Footer() {
           ))}
         </div>
 
-        <p className="mt-16 border-t border-white/10 pt-8 text-center text-sm text-white/50">
+        <div className="mt-16">
+          <TrustStrip />
+        </div>
+
+        <p className="mt-8 text-center text-sm text-white/50">
           © {new Date().getFullYear()}. Valtara Inc. All Rights Reserved.
         </p>
       </Container>

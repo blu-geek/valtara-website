@@ -2,6 +2,7 @@ import { Outlet } from 'react-router-dom'
 import { Nav } from '../components/Nav'
 import { Footer } from '../sections/Footer'
 import { CookieConsentBanner } from '../components/CookieConsentBanner'
+import { ThirdPartyScripts } from '../components/ThirdPartyScripts'
 
 export function MarketingLayout() {
   return (
@@ -18,6 +19,7 @@ export function MarketingLayout() {
       </main>
       <Footer />
       <CookieConsentBanner />
+      <ThirdPartyScripts />
     </>
   )
 }

@@ -64,8 +64,13 @@ export function Hero() {
           solution tailored to your use case regardless of domain.
         </p>
         <div className="mt-8">
-          <Button href="#solutions" variant="primary">
-            Deploy
+          <Button
+            href="https://www.calendly.com/f_o/30min"
+            target="_blank"
+            rel="noreferrer"
+            variant="primary"
+          >
+            Book a Demo
           </Button>
         </div>
       </div>
