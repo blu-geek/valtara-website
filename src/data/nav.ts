@@ -81,6 +81,32 @@ export const navMenus: NavMenu[] = [
     ],
   },
   {
+    label: 'Services',
+    groups: [
+      {
+        heading: 'Advisory Services',
+        items: [
+          {
+            label: 'AI Enablement',
+            description: 'Get your organization ready to actually use AI.',
+            href: '/#services-enablement',
+          },
+          {
+            label: 'AI Governance',
+            description: 'Deploy AI you can explain, control, and defend.',
+            href: '/#services-governance',
+          },
+          {
+            label: 'AI Transformation',
+            description:
+              'Move from isolated pilots to AI woven into how you operate.',
+            href: '/#services-transformation',
+          },
+        ],
+      },
+    ],
+  },
+  {
     label: 'Explore',
     groups: [
       {
