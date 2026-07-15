@@ -70,7 +70,7 @@ export function CookieConsentBanner() {
               </button>
               <button
                 onClick={() => save({ analytics: true, marketing: true })}
-                className="bg-brand-blue hover:bg-brand-blue/90 rounded-full px-5 py-2.5 text-sm transition-colors"
+                className="rounded-full bg-gradient-to-r from-brand-blue to-accent-purple px-5 py-2.5 text-sm text-white ring-1 ring-white/25 shadow-[0_0_18px_-4px_rgba(124,77,255,0.6),0_0_12px_-4px_rgba(56,152,236,0.5)] transition-all hover:shadow-[0_0_28px_-4px_rgba(124,77,255,0.8),0_0_20px_-4px_rgba(56,152,236,0.65)] hover:ring-white/40"
               >
                 Accept All
               </button>
@@ -117,7 +117,7 @@ export function CookieConsentBanner() {
               </button>
               <button
                 onClick={() => save(consent)}
-                className="bg-brand-blue hover:bg-brand-blue/90 rounded-full px-5 py-2.5 text-sm transition-colors"
+                className="rounded-full bg-gradient-to-r from-brand-blue to-accent-purple px-5 py-2.5 text-sm text-white ring-1 ring-white/25 shadow-[0_0_18px_-4px_rgba(124,77,255,0.6),0_0_12px_-4px_rgba(56,152,236,0.5)] transition-all hover:shadow-[0_0_28px_-4px_rgba(124,77,255,0.8),0_0_20px_-4px_rgba(56,152,236,0.65)] hover:ring-white/40"
               >
                 Save Settings
               </button>

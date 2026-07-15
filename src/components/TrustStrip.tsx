@@ -6,7 +6,7 @@
 // carries real, audited certifications.
 export function TrustStrip() {
   return (
-    <div className="flex flex-col items-center gap-4 border-t border-white/10 pt-8 text-center sm:flex-row sm:justify-between sm:text-left">
+    <div className="flex flex-col items-center gap-4 border-t border-white/10 pt-8 text-center">
       <p className="text-sm text-white/50">
         Hosted on AWS and Google Cloud — SOC 2 Type II and ISO 27001 certified
         infrastructure.

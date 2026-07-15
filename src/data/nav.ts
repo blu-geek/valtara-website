@@ -18,7 +18,7 @@ export interface NavMenu {
 }
 
 // Base copy per audit/site-audit.md — Nav section, with Francis's live edits:
-// Sectors point at current product properties (afri-cura.com, finsyt, heirwise.ca)
+// Sectors point at current product properties (curanatics.com, finsyt, heirwise.ca)
 // instead of the audited placeholder items.
 export const navMenus: NavMenu[] = [
   {
@@ -46,7 +46,7 @@ export const navMenus: NavMenu[] = [
             label: 'Health',
             description:
               'Revolutionize care with Telemedicine, AI Diagnostics, and Personalized Treatment.',
-            href: 'https://afri-cura.com',
+            href: 'https://curanatics.com',
             external: true,
           },
           {

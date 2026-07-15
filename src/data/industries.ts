@@ -10,7 +10,9 @@ export interface Industry {
 // plus a catch-all for the advisory services and capability-demo products
 // that aren't tied to one specific regulated vertical. Regulatory references
 // are real and specific to where each product actually operates — not
-// generic "we take compliance seriously" language.
+// generic "we take compliance seriously" language. This list is
+// illustrative, not exhaustive (see the section intro copy) — 6 cards here,
+// not a ceiling on what Valtara can build for.
 export const industries: Industry[] = [
   {
     name: 'Financial Services',
@@ -32,9 +34,9 @@ export const industries: Industry[] = [
     name: 'Healthcare',
     compliance: 'Privacy-Engineered Data Orchestration',
     description:
-      'Our health suite integrates predictive clinical analytics and care pathway optimization with patient data handling built around privacy-by-design, not bolted on after the fact.',
-    href: 'https://afri-cura.com',
-    linkLabel: 'See Health Suite',
+      'Curanatics integrates predictive clinical analytics and care pathway optimization with patient data handling built around privacy-by-design, not bolted on after the fact.',
+    href: 'https://curanatics.com',
+    linkLabel: 'See Curanatics',
   },
   {
     name: 'Agriculture & Livestock',
@@ -43,6 +45,14 @@ export const industries: Industry[] = [
       'Livestockr runs order pipelines, herd tracking, and Halal-certified processing workflows for Canadian Prairie farms and abattoirs, with full traceability from intake to delivery.',
     href: 'https://livestockr.ca',
     linkLabel: 'See Livestockr',
+  },
+  {
+    name: 'Document & Business Intelligence',
+    compliance: '100% On-Prem Deployment · RBAC · SharePoint Integration',
+    description:
+      'Valt IntelliDoc and Valtara Insights turn contracts, records, and raw organizational data into searchable, auditable intelligence — deployable fully on-prem where data can\'t leave the building.',
+    href: '/suites/insights',
+    linkLabel: 'See Valtara Insights',
   },
   {
     name: 'Enterprise & Professional Services',

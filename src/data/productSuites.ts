@@ -11,7 +11,7 @@ export interface ProductSuite {
 // "forcasting" → "forecasting"; product names normalized to Title Case for
 // consistency, per Francis's audit-response request).
 //
-// Finance (finsyt.valtara.ai) and Health (afri-cura.com) have been promoted
+// Finance (finsyt.valtara.ai) and Health (curanatics.com) have been promoted
 // to src/data/flagshipProducts.ts — they're real, live products, not
 // capability demos. The remaining 10 here (7 external + the 3 in-app
 // interactive prototypes) are framed as "capability demos" — things Valtara

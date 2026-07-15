@@ -44,13 +44,13 @@ export const flagshipProducts: FlagshipProduct[] = [
     href: 'https://livestockr.ca',
   },
   {
-    name: 'Valt Health Suite',
+    name: 'Curanatics',
     tagline: 'End-to-End Healthcare Intelligence',
     description:
       'An end-to-end healthcare intelligence ecosystem integrating predictive clinical analytics, privacy-engineered data orchestration, and automated care pathway optimization. Prevents avoidable hospital readmissions and improves treatment adherence through real-time decision support.',
     badges: [],
     image: '/images/suites/health.webp',
-    imageAlt: 'Valt Health Suite product interface',
-    href: 'https://afri-cura.com',
+    imageAlt: 'Curanatics product interface',
+    href: 'https://curanatics.com',
   },
 ]

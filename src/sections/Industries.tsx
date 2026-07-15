@@ -10,12 +10,14 @@ export function Industries() {
         <SectionHeading
           eyebrow="Industries We Serve"
           title="Built for Regulated, Real-World Operations"
-          description="Not generic AI for everyone — each product is built around the specific compliance and operational realities of the industry it serves."
+          description="Not generic AI for everyone — each product is built around the specific compliance and operational realities of the industry it serves. The sectors below are a few of the industries we serve, among others."
         />
         <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {industries.map((industry) => {
             const cardProps = industry.href
-              ? { href: industry.href, target: '_blank', rel: 'noreferrer' }
+              ? industry.href.startsWith('http')
+                ? { href: industry.href, target: '_blank', rel: 'noreferrer' }
+                : { href: industry.href }
               : {}
             return (
               <GlowCard key={industry.name} innerClassName="p-8" {...cardProps}>
