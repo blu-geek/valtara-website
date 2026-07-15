@@ -77,7 +77,9 @@ export function ProductSuites() {
       <Container>
         <div className="mt-16 flex justify-center">
           <Button
-            href="mailto:info@valtara.ai?subject=Request%20a%20Build"
+            href="https://faq.valtara.ai/contact"
+            target="_blank"
+            rel="noreferrer"
             variant="primary"
           >
             Request a Build

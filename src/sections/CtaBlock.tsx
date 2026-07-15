@@ -38,7 +38,7 @@ export function CtaBlock() {
               >
                 Book a Demo
               </Button>
-              <Button href="mailto:info@valtara.ai" variant="ghost">
+              <Button href="#contact" variant="ghost">
                 Contact Sales
               </Button>
             </div>

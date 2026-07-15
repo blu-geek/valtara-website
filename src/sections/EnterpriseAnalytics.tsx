@@ -1,21 +1,53 @@
+import { useState } from 'react'
 import { Container } from '../components/Container'
 import { SectionHeading } from '../components/SectionHeading'
-import {
-  OrchestrationGraphic,
-  PipelineGraphic,
-  ForecastGraphic,
-} from '../components/ConceptGraphics'
+import { Modal } from '../components/Modal'
 import { enterpriseSolutions } from '../data/innovativeSolutions'
+import type { SolutionCard } from '../data/innovativeSolutions'
 
-const graphics = {
-  'enterprise-ai': OrchestrationGraphic,
-  'workflow-automation': PipelineGraphic,
-  'predictive-analytics': ForecastGraphic,
+function DetailModal({
+  card,
+  onClose,
+}: {
+  card: SolutionCard | null
+  onClose: () => void
+}) {
+  return (
+    <Modal open={card !== null} onClose={onClose}>
+      {card && (
+        <>
+          {card.image && (
+            <img
+              src={card.image}
+              alt={card.imageAlt ?? ''}
+              className="-mx-8 -mt-8 mb-6 h-40 w-[calc(100%+4rem)] object-cover"
+            />
+          )}
+          <h3 className="font-heading text-2xl">{card.title}</h3>
+          <p className="mt-3 text-sm leading-relaxed text-black/70">
+            {card.body}
+          </p>
+          {card.offerings && (
+            <ul className="mt-6 flex flex-col gap-4">
+              {card.offerings.map((offering) => (
+                <li key={offering.title}>
+                  <p className="font-heading text-sm">{offering.title}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-black/70">
+                    {offering.description}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
+      )}
+    </Modal>
+  )
 }
 
 export function EnterpriseAnalytics() {
   const [lead, ...rest] = enterpriseSolutions
-  const LeadGraphic = graphics[lead.id as keyof typeof graphics]
+  const [openCard, setOpenCard] = useState<SolutionCard | null>(null)
 
   return (
     <section className="relative overflow-hidden bg-black py-32 text-white">
@@ -30,78 +62,60 @@ export function EnterpriseAnalytics() {
             id={lead.id}
             className="flex flex-col overflow-hidden rounded-2xl bg-white/5"
           >
-            <div className="h-64 w-full p-8 text-white/80">
-              {LeadGraphic && <LeadGraphic />}
-            </div>
-            <div className="flex flex-1 flex-col justify-between p-10 pt-0">
+            {lead.image && (
+              <img
+                src={lead.image}
+                alt={lead.imageAlt ?? ''}
+                loading="lazy"
+                className="h-64 w-full object-cover"
+              />
+            )}
+            <div className="flex flex-1 flex-col justify-between p-10">
               <div>
                 <h3 className="text-3xl">{lead.title}</h3>
                 <p className="mt-4 leading-relaxed text-white/70">
                   {lead.body}
                 </p>
-                {lead.concepts && (
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {lead.concepts.map((concept) => (
-                      <li
-                        key={concept}
-                        className="rounded-full bg-white/10 px-3 py-1 text-xs text-white/70"
-                      >
-                        {concept}
-                      </li>
-                    ))}
-                  </ul>
-                )}
               </div>
-              <a
-                href={lead.href}
-                className="text-brand-blue mt-8 self-start transition-colors hover:text-white"
+              <button
+                onClick={() => setOpenCard(lead)}
+                className="text-brand-blue mt-8 self-start text-left transition-colors hover:text-white"
               >
                 {lead.cta} →
-              </a>
+              </button>
             </div>
           </div>
           <div className="flex flex-col gap-8">
-            {rest.map((card) => {
-              const CardGraphic = graphics[card.id as keyof typeof graphics]
-              return (
-                <div
-                  key={card.title}
-                  id={card.id}
-                  className="flex overflow-hidden rounded-2xl bg-white/5"
-                >
-                  {CardGraphic && (
-                    <div className="hidden w-40 shrink-0 p-4 text-white/80 sm:block">
-                      <CardGraphic />
-                    </div>
-                  )}
-                  <div className="p-10">
-                    <h3 className="text-2xl">{card.title}</h3>
-                    <p className="mt-3 text-white/70">{card.body}</p>
-                    {card.concepts && (
-                      <ul className="mt-3 flex flex-wrap gap-2">
-                        {card.concepts.map((concept) => (
-                          <li
-                            key={concept}
-                            className="rounded-full bg-white/10 px-3 py-1 text-xs text-white/70"
-                          >
-                            {concept}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    <a
-                      href={card.href}
-                      className="text-brand-blue mt-5 inline-block transition-colors hover:text-white"
-                    >
-                      {card.cta} →
-                    </a>
-                  </div>
+            {rest.map((card) => (
+              <div
+                key={card.title}
+                id={card.id}
+                className="flex overflow-hidden rounded-2xl bg-white/5"
+              >
+                {card.image && (
+                  <img
+                    src={card.image}
+                    alt={card.imageAlt ?? ''}
+                    loading="lazy"
+                    className="hidden w-40 shrink-0 object-cover sm:block"
+                  />
+                )}
+                <div className="p-10">
+                  <h3 className="text-2xl">{card.title}</h3>
+                  <p className="mt-3 text-white/70">{card.body}</p>
+                  <button
+                    onClick={() => setOpenCard(card)}
+                    className="text-brand-blue mt-5 inline-block text-left transition-colors hover:text-white"
+                  >
+                    {card.cta} →
+                  </button>
                 </div>
-              )
-            })}
+              </div>
+            ))}
           </div>
         </div>
       </Container>
+      <DetailModal card={openCard} onClose={() => setOpenCard(null)} />
     </section>
   )
 }
