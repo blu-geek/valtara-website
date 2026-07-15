@@ -22,7 +22,7 @@ export function CtaBlock() {
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
             <h2 className="text-[45.28px] leading-[47.09px]">
-              Unleash AI's Potential
+              Unlock AI's Potential
             </h2>
             <ul className="mt-8 flex flex-col gap-2 text-white/70">
               {bullets.map((line) => (

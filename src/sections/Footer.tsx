@@ -14,7 +14,7 @@ const columns: { heading: string; links: FooterLink[] }[] = [
     heading: 'Explore',
     links: [
       { label: 'Software', href: '/#ai-suites' },
-      { label: 'Industries', href: '/#ai-suites' },
+      { label: 'Industries', href: '/#industries' },
       { label: 'Contact', href: '/#contact' },
       { label: 'Blog', href: 'https://blog.valtara.ai', external: true },
     ],
@@ -22,8 +22,8 @@ const columns: { heading: string; links: FooterLink[] }[] = [
   {
     heading: 'Discover',
     links: [
-      { label: 'Enterprise AI', href: '/#solutions' },
-      { label: 'Analytics', href: '/#solutions' },
+      { label: 'Enterprise AI', href: '/#enterprise-ai' },
+      { label: 'Analytics', href: '/#predictive-analytics' },
       { label: 'Testimonials', href: '/#testimonials' },
       {
         label: 'Careers',

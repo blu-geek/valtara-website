@@ -75,9 +75,19 @@ export function Nav() {
                     <div className="grid grid-cols-2 gap-6">
                       {menu.groups.map((group) => (
                         <div key={group.heading}>
-                          <p className="mb-2 text-xs tracking-wide text-white/50 uppercase">
-                            {group.heading}
-                          </p>
+                          {group.href ? (
+                            <a
+                              href={group.href}
+                              onClick={() => setOpenMenu(null)}
+                              className="mb-2 block text-xs tracking-wide text-white/50 uppercase transition-colors hover:text-white"
+                            >
+                              {group.heading}
+                            </a>
+                          ) : (
+                            <p className="mb-2 text-xs tracking-wide text-white/50 uppercase">
+                              {group.heading}
+                            </p>
+                          )}
                           <ul className="flex flex-col gap-1">
                             {group.items.map((item) => (
                               <li key={item.label}>
@@ -160,7 +170,17 @@ export function Nav() {
                   {menu.label}
                 </p>
                 {menu.groups.map((group) => (
-                  <ul key={group.heading} className="mb-2 flex flex-col gap-1">
+                  <div key={group.heading} className="mb-2">
+                    {group.href && (
+                      <a
+                        href={group.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="mb-1 block px-2 text-[11px] tracking-wide text-white/40 uppercase transition-colors hover:text-white"
+                      >
+                        {group.heading}
+                      </a>
+                    )}
+                    <ul className="flex flex-col gap-1">
                     {group.items.map((item) => (
                       <li key={item.label}>
                         <a
@@ -175,7 +195,8 @@ export function Nav() {
                         </a>
                       </li>
                     ))}
-                  </ul>
+                    </ul>
+                  </div>
                 ))}
               </div>
             ))}

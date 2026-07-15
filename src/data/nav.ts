@@ -7,6 +7,8 @@ export interface NavItem {
 
 export interface NavGroup {
   heading: string
+  /** Optional — makes the group heading itself a clickable link. */
+  href?: string
   items: NavItem[]
 }
 
@@ -62,22 +64,6 @@ export const navMenus: NavMenu[] = [
           },
         ],
       },
-      {
-        heading: 'Knowledge Hub',
-        items: [
-          {
-            label: 'Articles',
-            description: 'Explore AI advancements.',
-            href: 'https://blog.valtara.ai',
-            external: true,
-          },
-          {
-            label: 'Interactive',
-            description: 'Experience our demos.',
-            href: '/#solutions',
-          },
-        ],
-      },
     ],
   },
   {
@@ -104,17 +90,44 @@ export const navMenus: NavMenu[] = [
           },
         ],
       },
+      {
+        heading: 'Platform Capabilities',
+        items: [
+          {
+            label: 'Enterprise AI',
+            description: 'AI that plugs into the systems you already run.',
+            href: '/#enterprise-ai',
+          },
+          {
+            label: 'Workflow Automation',
+            description: 'Automate the repetitive, keep humans on the judgment calls.',
+            href: '/#workflow-automation',
+          },
+          {
+            label: 'Predictive Analytics',
+            description: 'Forecast what happens next from what already happened.',
+            href: '/#predictive-analytics',
+          },
+        ],
+      },
     ],
   },
   {
     label: 'Explore',
     groups: [
       {
-        heading: 'Portfolio',
+        heading: 'Knowledge Hub',
+        href: '/#ai-suites',
         items: [
           {
-            label: 'AI Suites',
-            description: 'Discover the Valtara | AI Suites.',
+            label: 'Articles',
+            description: 'Explore AI advancements.',
+            href: 'https://blog.valtara.ai',
+            external: true,
+          },
+          {
+            label: 'Interactive',
+            description: 'Experience our demos.',
             href: '/#ai-suites',
           },
         ],

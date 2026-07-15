@@ -6,6 +6,10 @@ export interface SolutionCard {
   tag?: string
   image?: string
   imageAlt?: string
+  /** Anchor id for cards that are themselves a nav/CTA destination. */
+  id?: string
+  /** Minimalist granular tags — specific services/algorithms/concepts. */
+  concepts?: string[]
 }
 
 // Copy per audit/site-audit.md — "Innovative AI Solutions block" (verbatim).
@@ -38,31 +42,48 @@ export const innovativeSolutions: SolutionCard[] = [
   },
 ]
 
-// Copy per audit — "Enterprise AI / Analytics block" (verbatim).
-// Images ported from the live site's Webflow CDN (audit follow-up).
+// Copy per audit — "Enterprise AI / Analytics block" — expanded with
+// industry-specific granular content and each card's own anchor per
+// Francis's request. Graphics are hand-rolled SVG diagrams (see
+// ConceptGraphics.tsx) depicting the actual concept, not stock photos.
+// Each card is now also a nav destination (see data/nav.ts's "Platform
+// Capabilities" group), so `href` points to its own anchor instead of the
+// shared #ai-suites target all three used previously.
 export const enterpriseSolutions: SolutionCard[] = [
   {
+    id: 'enterprise-ai',
     title: 'Enterprise AI',
-    body: 'Transform your business with AI that evolves with you. Access our specialized AI solution packages tailored to advance your organization toward sophisticated artificial intelligence capabilities.',
+    body: 'AI that plugs into the systems you already run — CRM, ERP, data warehouse, and internal APIs — instead of forcing a rip-and-replace.',
     cta: 'Explore now',
-    href: '#ai-suites',
-    image: '/images/enterprise/office-space.avif',
-    imageAlt: 'Interactive office space',
+    href: '#enterprise-ai',
+    concepts: [
+      'Multi-Model Orchestration',
+      'Enterprise Data Integration',
+      'Custom Model Fine-Tuning',
+    ],
   },
   {
+    id: 'workflow-automation',
     title: 'Workflow Automation',
-    body: 'Enhance efficiency with our smart automation tools.',
+    body: 'Automate the repetitive steps, keep a human in the loop where judgment matters — not a black box making decisions unsupervised.',
     cta: 'Find out more',
-    href: '#ai-suites',
-    image: '/images/enterprise/robot.avif',
-    imageAlt: 'A handy robot',
+    href: '#workflow-automation',
+    concepts: [
+      'Robotic Process Automation',
+      'Event-Driven Triggers',
+      'Human-in-the-Loop Approval Gates',
+    ],
   },
   {
+    id: 'predictive-analytics',
     title: 'Predictive Analytics',
-    body: 'Anticipate trends and make data-driven decisions.',
+    body: 'Forecast what happens next from what already happened — trend projection and anomaly detection built on your own historical data.',
     cta: 'Start today',
-    href: '#ai-suites',
-    image: '/images/enterprise/interactive-page.avif',
-    imageAlt: 'Interactive page',
+    href: '#predictive-analytics',
+    concepts: [
+      'Time-Series Forecasting',
+      'Anomaly Detection',
+      'Regression & Classification Models',
+    ],
   },
 ]
