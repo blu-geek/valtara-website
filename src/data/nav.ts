@@ -30,7 +30,7 @@ export const navMenus: NavMenu[] = [
           {
             label: 'AI Suite',
             description: 'Transform operations with AI insights.',
-            href: '/#ai-suites',
+            href: '/demos',
           },
           {
             label: 'Dashboard Analytics',
@@ -117,7 +117,7 @@ export const navMenus: NavMenu[] = [
     groups: [
       {
         heading: 'Knowledge Hub',
-        href: '/#ai-suites',
+        href: '/demos',
         items: [
           {
             label: 'Articles',
@@ -128,7 +128,7 @@ export const navMenus: NavMenu[] = [
           {
             label: 'Interactive',
             description: 'Experience our demos.',
-            href: '/#ai-suites',
+            href: '/demos',
           },
         ],
       },

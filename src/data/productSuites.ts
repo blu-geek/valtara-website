@@ -4,6 +4,15 @@ export interface ProductSuite {
   href: string
   image: string
   imageAlt: string
+  /** Industries this demo serves — chips on the /demos page. */
+  industries: string[]
+  /** Shown in the slimmed homepage marquee (full list lives at /demos). */
+  featured?: boolean
+}
+
+/** The subset shown in the homepage marquee — the full set lives at /demos. */
+export function featuredSuites(): ProductSuite[] {
+  return productSuites.filter((suite) => suite.featured)
 }
 
 // Copy per audit/site-audit.md — "Product Suites" section (verbatim; two
@@ -24,6 +33,8 @@ export const productSuites: ProductSuite[] = [
     description:
       'An advanced conversational AI system that handles both inbound and outbound communication across multiple channels, delivering natural language understanding and precise responses for seamless customer service, sales support, and internal communications',
     href: 'https://omni.valtara.ai',
+    industries: ['Customer Service', 'Sales & Outreach', 'Enterprise Communications'],
+    featured: true,
   },
   {
     name: 'Valt HR Suite',
@@ -32,6 +43,8 @@ export const productSuites: ProductSuite[] = [
     description:
       'A complete human resources management solution that streamlines recruitment, onboarding, performance reviews, and talent development through intelligent automation, predictive analytics, and personalized employee experiences.',
     href: 'https://hr-suite.valtara.ai',
+    industries: ['Human Resources', 'Recruitment', 'Professional Services'],
+    featured: true,
   },
   {
     name: 'Valt Legal Suite',
@@ -40,6 +53,8 @@ export const productSuites: ProductSuite[] = [
     description:
       'An intelligent legal operations platform that automates document review, contract analysis, and compliance monitoring while providing case management tools and predictive insights to optimize legal strategy and resource allocation.',
     href: 'https://legaly.valtara.ai',
+    industries: ['Legal', 'Compliance', 'Professional Services'],
+    featured: true,
   },
   {
     name: 'Valt LMs',
@@ -48,6 +63,7 @@ export const productSuites: ProductSuite[] = [
     description:
       'An adaptive learning management system that personalizes educational content delivery based on individual learning patterns, automates administrative tasks, and provides comprehensive analytics on learning outcomes and engagement metrics.',
     href: 'https://lms.valtara.ai',
+    industries: ['Education', 'Corporate Training', 'Non-Profit'],
   },
   {
     name: 'Valt Fleet Suite',
@@ -56,6 +72,8 @@ export const productSuites: ProductSuite[] = [
     description:
       'An AI-powered fleet management solution, maintenance and demand forecasting platform using predictive analytics with a dedicated multi-channel omni-agent which automates requests to achieve cost savings along with real-time sync for channel conflict resolution',
     href: 'https://fleet.valtara.ai',
+    industries: ['Logistics', 'Field Services', 'Distribution'],
+    featured: true,
   },
   {
     name: 'Valtara Insights',
@@ -64,6 +82,7 @@ export const productSuites: ProductSuite[] = [
     description:
       'A powerful business intelligence platform that transforms raw organizational data into actionable insights through automated data processing, advanced predictive modeling, and intuitive visualization tools for strategic decision-making.',
     href: '/suites/insights',
+    industries: ['Business Intelligence', 'Finance', 'Operations'],
   },
   {
     name: 'Valt Hospitality Suite',
@@ -72,6 +91,7 @@ export const productSuites: ProductSuite[] = [
     description:
       'An integrated hospitality management solution that personalizes guest experiences, optimizes operational efficiency through intelligent resource allocation, and maximizes revenue through dynamic pricing and demand forecasting analytics.',
     href: '/suites/hospitality',
+    industries: ['Hospitality', 'Hotels & Resorts', 'Travel'],
   },
   {
     name: 'Valt PM Suite',
@@ -80,6 +100,7 @@ export const productSuites: ProductSuite[] = [
     description:
       'A sophisticated project management solution with predictive modeling that optimizes resource allocation, automatically identifies potential bottlenecks, and provides real-time progress tracking with intelligent recommendations for project success.',
     href: '/suites/pm',
+    industries: ['Project Management', 'Construction', 'Agencies & Consultancies'],
   },
   {
     name: 'Valt IntelliDoc Suite',
@@ -88,6 +109,8 @@ export const productSuites: ProductSuite[] = [
     description:
       'A comprehensive 100% on-prem document intelligence with enterprise-grade capabilities powered by secure advanced AI, compliant AI assistance, and smart document analysis for organizations. Enterprise-ready with a SharePoint integration and RBAC',
     href: 'https://intellidoc.valtara.ai',
+    industries: ['Document Intelligence', 'Government & Public Sector', 'Enterprise'],
+    featured: true,
   },
   {
     name: 'Valt Realtor Suite',
@@ -96,5 +119,7 @@ export const productSuites: ProductSuite[] = [
     description:
       'A sophisticated real estate platform that combines market analysis, client matching algorithms, and automated marketing tools to streamline property transactions, optimize pricing strategies, and enhance client relationship management.',
     href: 'https://realtor.valtara.ai',
+    industries: ['Real Estate', 'Property Management', 'Brokerages'],
+    featured: true,
   },
 ]

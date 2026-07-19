@@ -1,8 +1,9 @@
+import { Link } from 'react-router-dom'
 import { Container } from '../components/Container'
 import { SectionHeading } from '../components/SectionHeading'
-import { Button } from '../components/Button'
+import { buttonClasses } from '../components/buttonClasses'
 import { SuiteCard } from '../components/SuiteCard'
-import { productSuites } from '../data/productSuites'
+import { featuredSuites } from '../data/productSuites'
 
 const cardShellClasses = 'w-[340px] shrink-0 sm:w-[380px]'
 
@@ -20,12 +21,13 @@ export function ProductSuites() {
         <SectionHeading
           eyebrow="Capability Demos"
           title="More We Can Build"
-          description="Functional prototypes and reference builds showing what Valtara can stand up for your business — built and shipped on request."
+          description="A sample of the functional prototypes and reference builds Valtara can stand up for your business — see the full collection on the demos page."
         />
       </Container>
       <div className="group/marquee mt-16" aria-label="Valtara AI product suites">
-        <div className="animate-marquee flex w-max gap-6 pr-6 group-hover/marquee:[animation-play-state:paused] motion-reduce:animate-none">
-          {[...productSuites, ...productSuites].map((suite, i) => (
+        {/* 48s (not the token's 80s): the strip is 6 cards now, not 10 — same px/s speed. */}
+        <div className="animate-marquee flex w-max gap-6 pr-6 [animation-duration:48s] group-hover/marquee:[animation-play-state:paused] motion-reduce:animate-none">
+          {[...featuredSuites(), ...featuredSuites()].map((suite, i) => (
             <SuiteCard
               key={`${suite.name}-${i}`}
               suite={suite}
@@ -35,15 +37,18 @@ export function ProductSuites() {
         </div>
       </div>
       <Container>
-        <div className="mt-16 flex justify-center">
-          <Button
+        <div className="mt-16 flex flex-wrap justify-center gap-4">
+          <Link to="/demos" className={buttonClasses('primary')}>
+            View All Demos →
+          </Link>
+          <a
             href="https://faq.valtara.ai/contact"
             target="_blank"
             rel="noreferrer"
-            variant="primary"
+            className="font-body inline-flex items-center justify-center rounded-full border border-black/25 px-5 py-2.5 text-base font-normal text-black transition-colors hover:bg-black/5"
           >
             Request a Build
-          </Button>
+          </a>
         </div>
       </Container>
     </section>
