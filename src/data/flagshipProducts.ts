@@ -45,12 +45,12 @@ export const flagshipProducts: FlagshipProduct[] = [
   },
   {
     name: 'Curanatics',
-    tagline: 'End-to-End Healthcare Intelligence',
+    tagline: 'Mental Health & Neuropsychiatric Care — Across Africa',
     description:
-      'An end-to-end healthcare intelligence ecosystem integrating predictive clinical analytics, privacy-engineered data orchestration, and automated care pathway optimization. Prevents avoidable hospital readmissions and improves treatment adherence through real-time decision support.',
-    badges: [],
-    image: '/images/suites/health.webp',
-    imageAlt: 'Curanatics product interface',
+      'Connects patients with verified African psychiatrists, psychologists, and neurodivergence specialists — AI mental health screening, telepsychiatry, real-time translation across six languages, hypertension monitoring, and longitudinal health records.',
+    badges: ['Live Platform', 'Across Africa'],
+    image: '/images/flagship/curanatics.webp',
+    imageAlt: 'Curanatics mental health care platform homepage',
     href: 'https://curanatics.com',
   },
 ]

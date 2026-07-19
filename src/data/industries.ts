@@ -32,9 +32,9 @@ export const industries: Industry[] = [
   },
   {
     name: 'Healthcare',
-    compliance: 'Privacy-Engineered Data Orchestration',
+    compliance: 'NDPR & GDPR-Aligned Patient Data Handling',
     description:
-      'Curanatics integrates predictive clinical analytics and care pathway optimization with patient data handling built around privacy-by-design, not bolted on after the fact.',
+      'Curanatics delivers mental health and neuropsychiatric care across Africa — AI screening, telepsychiatry with verified specialists, real-time translation across six languages, and longitudinal health records.',
     href: 'https://curanatics.com',
     linkLabel: 'See Curanatics',
   },

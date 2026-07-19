@@ -45,7 +45,7 @@ export const navMenus: NavMenu[] = [
           {
             label: 'Health',
             description:
-              'Revolutionize care with Telemedicine, AI Diagnostics, and Personalized Treatment.',
+              'Mental health & neuropsychiatric care across Africa — telepsychiatry, AI screening, and real-time translation.',
             href: 'https://curanatics.com',
             external: true,
           },
