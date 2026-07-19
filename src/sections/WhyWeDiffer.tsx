@@ -12,20 +12,13 @@ export function WhyWeDiffer() {
           Why We Differ
         </p>
         <blockquote className="font-heading mt-8 text-2xl leading-relaxed sm:text-3xl">
-          “At Valtara | AI, innovation intersects with AI. Our agents are
-          designed to seamlessly integrate with major platforms, providing you
-          with cutting-edge solutions for your firm's needs. Explore our
-          offerings and discover how we can transform your operations with
-          intelligent automation.”
+          “Their Think · Build · Ship process is real — clear scope, fast
+          iterations, and agents that plug straight into the platforms we
+          already run. We came to Valtara with a workflow problem and walked
+          away with a product our sales team actually uses every day.”
         </blockquote>
         <div className="mt-8 flex items-center justify-center gap-3">
-          <img
-            src="/images/people/karyn-buggs.webp"
-            alt="Karyn Buggs"
-            loading="lazy"
-            className="h-12 w-12 rounded-full object-cover"
-          />
-          <p className="text-white/60">Karyn Buggs | CFO</p>
+          <p className="text-white/60">Ernesto Mateo | VP Sales, Sorelle</p>
         </div>
       </Container>
     </section>
