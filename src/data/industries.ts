@@ -55,7 +55,7 @@ export const industries: Industry[] = [
     linkLabel: 'See Valtara Insights',
   },
   {
-    name: 'Enterprise & Professional Services',
+    name: 'Enterprise AI Enablement',
     compliance: 'AI Governance · NIST AI RMF-Aligned Practices',
     description:
       'For HR, legal, project management, and other professional service functions, our advisory practice applies the same governance discipline — explainable, auditable AI, not a black box.',
