@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Container } from '../components/Container'
 import { SectionHeading } from '../components/SectionHeading'
 import { Modal } from '../components/Modal'
@@ -38,6 +39,15 @@ function DetailModal({
                 </li>
               ))}
             </ul>
+          )}
+          {card.id && (
+            <Link
+              to={`/solutions/${card.id}`}
+              onClick={onClose}
+              className="text-brand-blue mt-8 inline-block text-sm transition-colors hover:text-accent-purple"
+            >
+              View full details →
+            </Link>
           )}
         </>
       )}

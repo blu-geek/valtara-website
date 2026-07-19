@@ -4,6 +4,7 @@ import { ScrollToTop } from './components/ScrollToTop'
 import { MarketingLayout } from './layouts/MarketingLayout'
 import { PrototypeLayout } from './layouts/PrototypeLayout'
 import { HomePage } from './pages/HomePage'
+import { SolutionPage } from './pages/SolutionPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 
 // Code-split the 3 product prototypes — each pulls in its own chart/dnd-kit
@@ -38,6 +39,7 @@ function App() {
       <Routes>
         <Route element={<MarketingLayout />}>
           <Route index element={<HomePage />} />
+          <Route path="solutions/:slug" element={<SolutionPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
         <Route path="suites" element={<PrototypeLayout />}>

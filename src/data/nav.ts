@@ -96,17 +96,17 @@ export const navMenus: NavMenu[] = [
           {
             label: 'Enterprise AI',
             description: 'AI that plugs into the systems you already run.',
-            href: '/#enterprise-ai',
+            href: '/solutions/enterprise-ai',
           },
           {
             label: 'Workflow Automation',
             description: 'Automate the repetitive, keep humans on the judgment calls.',
-            href: '/#workflow-automation',
+            href: '/solutions/workflow-automation',
           },
           {
             label: 'Predictive Analytics',
             description: 'Forecast what happens next from what already happened.',
-            href: '/#predictive-analytics',
+            href: '/solutions/predictive-analytics',
           },
         ],
       },

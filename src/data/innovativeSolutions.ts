@@ -9,39 +9,54 @@ export interface SolutionCard {
   cta: string
   href: string
   tag?: string
+  /** Small label above the title — used by the sticky fold panels. */
+  eyebrow?: string
   image?: string
   imageAlt?: string
-  /** Anchor id — lets nav scroll directly to this card. */
+  /** Anchor id — lets nav scroll directly to this card. Doubles as the
+   *  /solutions/:slug route param for cards that have a detail page. */
   id?: string
-  /** Granular offerings shown in the detail modal opened by the CTA. */
+  /** Granular offerings shown in the detail modal and the /solutions page. */
   offerings?: SolutionOffering[]
+  /** One-line hero tagline for the /solutions/:slug page. */
+  heroTagline?: string
+  /** Industries this capability serves — chips on the /solutions page. */
+  industries?: string[]
+  /** Names matching src/data/productSuites.ts entries — "see it in action". */
+  relatedDemos?: string[]
 }
 
-// Copy per audit/site-audit.md — "Innovative AI Solutions block" (verbatim).
+// Copy per audit/site-audit.md — "Innovative AI Solutions block" (verbatim,
+// including the per-card eyebrows from the original sticky-fold section).
 // Images ported from the live site's Webflow CDN (audit follow-up).
+// Each card navigates to its capability's /solutions page (shared with the
+// Enterprise AI / Workflow / Predictive trio below).
 export const innovativeSolutions: SolutionCard[] = [
   {
     title: 'Transforming Business with AI',
+    eyebrow: 'Innovative AI Solutions',
     body: 'Discover how we tweak systems and operations to streamline operations, enhance productivity, and drive growth with smart systems.',
     cta: 'Explore',
-    href: '#ai-suites',
+    href: '/solutions/enterprise-ai',
     image: '/images/solutions/command-centre.avif',
     imageAlt: 'A futuristic command centre',
   },
   {
     title: 'Revolutionize Your Workflow',
+    eyebrow: 'Cutting-Edge Technology',
     body: 'Leverage AI to automate tasks and unlock new efficiencies in your business processes.',
     cta: 'Engage',
-    href: '#contact',
+    href: '/solutions/workflow-automation',
     tag: 'Think | Build | Ship',
     image: '/images/solutions/holographic-phone.avif',
     imageAlt: 'A holographic phone',
   },
   {
     title: 'Predictive Analytics for Success',
+    eyebrow: 'AI-Driven Insights',
     body: 'Harness the power of data to make informed decisions and stay ahead of the competition.',
     cta: 'Delve',
-    href: '#ai-suites',
+    href: '/solutions/predictive-analytics',
     image: '/images/solutions/futuristic-office.avif',
     imageAlt: 'A futuristic office',
   },
@@ -62,6 +77,15 @@ export const enterpriseSolutions: SolutionCard[] = [
     href: '#enterprise-ai',
     image: '/images/enterprise/office-space.avif',
     imageAlt: 'Interactive office space',
+    heroTagline:
+      'Production-grade AI wired into your CRM, ERP, and data stack — governed, logged, and access-controlled from day one.',
+    industries: [
+      'Financial Services',
+      'Healthcare',
+      'Insurance & Estate Planning',
+      'Enterprise & Professional Services',
+    ],
+    relatedDemos: ['Valt Omni Agent', 'Valt IntelliDoc Suite', 'Valtara Insights'],
     offerings: [
       {
         title: 'Multi-Model Orchestration',
@@ -98,6 +122,15 @@ export const enterpriseSolutions: SolutionCard[] = [
     href: '#workflow-automation',
     image: '/images/enterprise/robot.avif',
     imageAlt: 'A handy robot',
+    heroTagline:
+      'Automate the repetitive steps and keep humans on the judgment calls — with approval gates, exception routing, and full visibility.',
+    industries: [
+      'Financial Services',
+      'Agriculture & Livestock',
+      'Legal & Professional Services',
+      'Real Estate',
+    ],
+    relatedDemos: ['Valt HR Suite', 'Valt Fleet Suite', 'Valt Legal Suite'],
     offerings: [
       {
         title: 'Robotic Process Automation',
@@ -134,6 +167,15 @@ export const enterpriseSolutions: SolutionCard[] = [
     href: '#predictive-analytics',
     image: '/images/enterprise/interactive-page.avif',
     imageAlt: 'Interactive page',
+    heroTagline:
+      'Forecasts, anomaly flags, and drift monitoring built on your own historical data — with stated confidence, not false precision.',
+    industries: [
+      'Financial Services',
+      'Healthcare',
+      'Hospitality',
+      'Agriculture & Livestock',
+    ],
+    relatedDemos: ['Valtara Insights', 'Valt Hospitality Suite', 'Valt PM Suite'],
     offerings: [
       {
         title: 'Time-Series Forecasting',
