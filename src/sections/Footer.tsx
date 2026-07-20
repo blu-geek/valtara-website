@@ -1,10 +1,24 @@
+import type { ComponentType, SVGProps } from 'react'
 import { Container } from '../components/Container'
 import { TrustStrip } from '../components/TrustStrip'
+import {
+  FacebookIcon,
+  InstagramIcon,
+  LinkedInIcon,
+  YouTubeIcon,
+  XIcon,
+} from '../components/icons/SocialIcons'
 
 interface FooterLink {
   label: string
   href: string
   external?: boolean
+}
+
+interface SocialLink {
+  label: string
+  href: string
+  Icon: ComponentType<SVGProps<SVGSVGElement>>
 }
 
 // Links per audit/site-audit.md — Footer section. Internal labels map to
@@ -54,15 +68,28 @@ const columns: { heading: string; links: FooterLink[] }[] = [
   },
 ]
 
-const socials: FooterLink[] = [
+const socials: SocialLink[] = [
   {
     label: 'Facebook',
     href: 'https://www.facebook.com/profile.php?id=61575683022969',
+    Icon: FacebookIcon,
   },
-  { label: 'Instagram', href: 'https://www.instagram.com/valtaraai/' },
-  { label: 'LinkedIn', href: 'https://linkedin.com/company/valtara-ai' },
-  { label: 'YouTube', href: 'https://www.youtube.com/@valtaraAI' },
-  { label: 'X', href: 'https://x.com/@valtara_ai' },
+  {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/valtaraai/',
+    Icon: InstagramIcon,
+  },
+  {
+    label: 'LinkedIn',
+    href: 'https://linkedin.com/company/valtara-ai',
+    Icon: LinkedInIcon,
+  },
+  {
+    label: 'YouTube',
+    href: 'https://www.youtube.com/@valtaraAI',
+    Icon: YouTubeIcon,
+  },
+  { label: 'X', href: 'https://x.com/@valtara_ai', Icon: XIcon },
 ]
 
 export function Footer() {
@@ -83,9 +110,10 @@ export function Footer() {
                     href={s.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-sm text-white/60 transition-colors hover:text-white"
+                    className="text-white/60 transition-colors hover:text-white"
                   >
-                    {s.label}
+                    <s.Icon className="h-4 w-4" />
+                    <span className="sr-only">{s.label}</span>
                   </a>
                 </li>
               ))}

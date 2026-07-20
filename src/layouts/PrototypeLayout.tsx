@@ -1,4 +1,12 @@
+import type { ComponentType, SVGProps } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
+import {
+  FacebookIcon,
+  InstagramIcon,
+  LinkedInIcon,
+  YouTubeIcon,
+  XIcon,
+} from '../components/icons/SocialIcons'
 
 const suiteNames: Record<string, string> = {
   '/suites/insights': 'Valtara Insights',
@@ -6,15 +14,32 @@ const suiteNames: Record<string, string> = {
   '/suites/hospitality': 'Valt Hospitality Suite',
 }
 
-const socials = [
+const socials: {
+  label: string
+  href: string
+  Icon: ComponentType<SVGProps<SVGSVGElement>>
+}[] = [
   {
     label: 'Facebook',
     href: 'https://www.facebook.com/profile.php?id=61575683022969',
+    Icon: FacebookIcon,
   },
-  { label: 'Instagram', href: 'https://www.instagram.com/valtaraai/' },
-  { label: 'LinkedIn', href: 'https://linkedin.com/company/valtara-ai' },
-  { label: 'YouTube', href: 'https://www.youtube.com/@valtaraAI' },
-  { label: 'X', href: 'https://x.com/@valtara_ai' },
+  {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/valtaraai/',
+    Icon: InstagramIcon,
+  },
+  {
+    label: 'LinkedIn',
+    href: 'https://linkedin.com/company/valtara-ai',
+    Icon: LinkedInIcon,
+  },
+  {
+    label: 'YouTube',
+    href: 'https://www.youtube.com/@valtaraAI',
+    Icon: YouTubeIcon,
+  },
+  { label: 'X', href: 'https://x.com/@valtara_ai', Icon: XIcon },
 ]
 
 export function PrototypeLayout() {
@@ -67,7 +92,8 @@ export function PrototypeLayout() {
                   rel="noreferrer"
                   className="hover:text-brand-blue transition-colors"
                 >
-                  {s.label}
+                  <s.Icon className="h-4 w-4" />
+                  <span className="sr-only">{s.label}</span>
                 </a>
               </li>
             ))}
