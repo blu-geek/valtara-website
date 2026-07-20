@@ -1,7 +1,13 @@
 export interface ProductSuite {
   name: string
   description: string
+  /** "Learn more" destination — the product's landing page for the 3
+   *  in-site prototypes, or the external demo URL for the rest. */
   href: string
+  /** The actual live interactive route (/suites/:slug) — only set for the
+   *  3 in-site prototypes. DemosPage's "Launch Interactive Demo" button
+   *  uses this directly, bypassing the landing page. */
+  demoHref?: string
   image: string
   imageAlt: string
   /** Industries this demo serves — chips on the /demos page. */
@@ -81,7 +87,8 @@ export const productSuites: ProductSuite[] = [
     imageAlt: 'Valtara Insights product interface',
     description:
       'A powerful business intelligence platform that transforms raw organizational data into actionable insights through automated data processing, advanced predictive modeling, and intuitive visualization tools for strategic decision-making.',
-    href: '/suites/insights',
+    href: '/products/insights',
+    demoHref: '/suites/insights',
     industries: ['Business Intelligence', 'Finance', 'Operations'],
   },
   {
@@ -90,7 +97,8 @@ export const productSuites: ProductSuite[] = [
     imageAlt: 'Valt Hospitality Suite product interface',
     description:
       'An integrated hospitality management solution that personalizes guest experiences, optimizes operational efficiency through intelligent resource allocation, and maximizes revenue through dynamic pricing and demand forecasting analytics.',
-    href: '/suites/hospitality',
+    href: '/products/hospitality',
+    demoHref: '/suites/hospitality',
     industries: ['Hospitality', 'Hotels & Resorts', 'Travel'],
   },
   {
@@ -99,7 +107,8 @@ export const productSuites: ProductSuite[] = [
     imageAlt: 'Valt PM Suite product interface',
     description:
       'A sophisticated project management solution with predictive modeling that optimizes resource allocation, automatically identifies potential bottlenecks, and provides real-time progress tracking with intelligent recommendations for project success.',
-    href: '/suites/pm',
+    href: '/products/pm',
+    demoHref: '/suites/pm',
     industries: ['Project Management', 'Construction', 'Agencies & Consultancies'],
   },
   {

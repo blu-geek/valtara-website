@@ -32,6 +32,9 @@ const ROUTES = [
   '/solutions/enterprise-ai',
   '/solutions/workflow-automation',
   '/solutions/predictive-analytics',
+  '/products/insights',
+  '/products/pm',
+  '/products/hospitality',
 ]
 
 function replaceTag(html, matcher, tag) {

@@ -8,21 +8,27 @@ import type { ProductSuite } from '../data/productSuites'
 
 // Full capability-demo collection — the homepage marquee shows a sample and
 // points here. One demo per row: snapshot left, description + the industries
-// it serves right. The 3 in-app prototypes launch their /suites routes; the
-// rest open their live demo sites.
+// it serves right. The 3 in-app prototypes have their own landing page
+// (suite.href) plus a direct launch into the live /suites route
+// (suite.demoHref); the rest just open their live demo sites via suite.href.
 function DemoRow({ suite }: { suite: ProductSuite }) {
-  const isInteractive = suite.href.startsWith('/')
+  const isInteractive = !!suite.demoHref
 
   return (
     <div className="grid items-center gap-8 md:grid-cols-2 lg:gap-14">
-      <div className="from-accent-purple/60 via-brand-blue/40 to-accent-purple/60 rounded-2xl bg-gradient-to-br p-px shadow-[0_0_28px_-10px_rgba(56,152,236,0.4),0_0_22px_-12px_rgba(124,77,255,0.35)]">
+      <Link
+        to={isInteractive ? suite.href : '#'}
+        aria-hidden={!isInteractive}
+        tabIndex={isInteractive ? undefined : -1}
+        className={`from-accent-purple/60 via-brand-blue/40 to-accent-purple/60 rounded-2xl bg-gradient-to-br p-px shadow-[0_0_28px_-10px_rgba(56,152,236,0.4),0_0_22px_-12px_rgba(124,77,255,0.35)] ${isInteractive ? '' : 'pointer-events-none'}`}
+      >
         <img
           src={suite.image}
           alt={suite.imageAlt}
           loading="lazy"
           className="aspect-[16/10] w-full rounded-[15px] object-cover object-top"
         />
-      </div>
+      </Link>
       <div className="flex flex-col items-start">
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="text-2xl leading-snug uppercase">{suite.name}</h2>
@@ -44,9 +50,17 @@ function DemoRow({ suite }: { suite: ProductSuite }) {
           ))}
         </div>
         {isInteractive ? (
-          <Link to={suite.href} className={buttonClasses('primary', 'mt-8')}>
-            Launch Interactive Demo
-          </Link>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <Link to={suite.demoHref!} className={buttonClasses('primary')}>
+              Launch Interactive Demo
+            </Link>
+            <Link
+              to={suite.href}
+              className="text-brand-blue text-sm transition-colors hover:text-accent-purple"
+            >
+              Product page →
+            </Link>
+          </div>
         ) : (
           <Button
             href={suite.href}

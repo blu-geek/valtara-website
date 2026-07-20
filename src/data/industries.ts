@@ -51,7 +51,7 @@ export const industries: Industry[] = [
     compliance: '100% On-Prem Deployment · RBAC · SharePoint Integration',
     description:
       'Valt IntelliDoc and Valtara Insights turn contracts, records, and raw organizational data into searchable, auditable intelligence — deployable fully on-prem where data can\'t leave the building.',
-    href: '/suites/insights',
+    href: '/products/insights',
     linkLabel: 'See Valtara Insights',
   },
   {
