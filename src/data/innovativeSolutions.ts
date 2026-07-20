@@ -35,7 +35,7 @@ export const innovativeSolutions: SolutionCard[] = [
   {
     title: 'Transforming Business with AI',
     eyebrow: 'Innovative AI Solutions',
-    body: 'Discover how we tweak systems and operations to streamline operations, enhance productivity, and drive growth with smart systems.',
+    body: 'Your systems already hold the answer — we build the AI that finds it, automates around it, and turns it into growth.',
     cta: 'Explore',
     href: '/solutions/enterprise-ai',
     image: '/images/solutions/command-centre.avif',

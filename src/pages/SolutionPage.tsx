@@ -33,6 +33,7 @@ function SolutionDetail({
     title: `${card.title} | Valtara AI`,
     description: card.heroTagline ?? card.body,
     canonicalPath: `/solutions/${card.id}`,
+    image: `/images/og/${card.id}.jpg`,
   })
 
   const relatedSuites = productSuites.filter((suite) =>
