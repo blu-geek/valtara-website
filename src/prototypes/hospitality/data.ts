@@ -61,6 +61,52 @@ export const occupancyTrend: ChartPoint[] = [
   { label: 'Sun', value: 80 },
 ]
 
+export interface GuestHistoryEntry {
+  guestName: string
+  loyaltyTier: 'Silver' | 'Gold' | 'Platinum'
+  totalStays: number
+  lastStay: string
+}
+
+// Past guests not currently checked in — combined with occupied rooms'
+// guestName/loyaltyTier (seedRooms) to make the full guest directory.
+export const pastGuests: GuestHistoryEntry[] = [
+  { guestName: 'E. Cheng', loyaltyTier: 'Gold', totalStays: 5, lastStay: 'Jun 2, 2026' },
+  { guestName: 'H. Okonkwo', loyaltyTier: 'Silver', totalStays: 2, lastStay: 'May 14, 2026' },
+  { guestName: 'F. Ibarra', loyaltyTier: 'Platinum', totalStays: 11, lastStay: 'Jul 1, 2026' },
+]
+
+export type HousekeepingPriority = 'high' | 'normal'
+
+export interface HousekeepingTask {
+  roomNumber: string
+  assignedTo: string
+  priority: HousekeepingPriority
+  note: string
+}
+
+export const housekeepingStaff = ['Priya S.', 'Marcus D.', 'Yuki T.']
+
+export const housekeepingNotes: Record<string, string> = {
+  '103': 'Standard turnover clean',
+  '203': 'Deep clean requested — previous guest smoking complaint',
+  '304': 'Standard turnover clean',
+}
+
+export interface Channel {
+  name: string
+  commissionPct: number
+  roomsBooked: number
+  avgNightlyRate: number
+}
+
+export const channels: Channel[] = [
+  { name: 'Direct', commissionPct: 0, roomsBooked: 6, avgNightlyRate: 214 },
+  { name: 'Booking.com', commissionPct: 15, roomsBooked: 4, avgNightlyRate: 198 },
+  { name: 'Expedia', commissionPct: 18, roomsBooked: 2, avgNightlyRate: 205 },
+  { name: 'Airbnb', commissionPct: 14, roomsBooked: 1, avgNightlyRate: 189 },
+]
+
 export interface UpcomingBooking {
   guestName: string
   roomType: RoomType

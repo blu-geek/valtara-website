@@ -187,6 +187,54 @@ export function getDemographicBreakdown(platform: Platform): Breakdown[] {
   return raw.map((r) => ({ label: r.label, value: Math.round((r.value / total) * 100) }))
 }
 
+export interface ScheduledPost {
+  id: string
+  platform: Exclude<Platform, 'all'>
+  title: string
+  date: string
+  time: string
+  status: 'scheduled' | 'draft' | 'needs-approval'
+}
+
+export const seedScheduledPosts: ScheduledPost[] = [
+  { id: 's1', platform: 'linkedin', title: 'Announcing the HeirWise GTM launch', date: 'Jul 22, 2026', time: '9:00 AM', status: 'scheduled' },
+  { id: 's2', platform: 'instagram', title: 'Behind the scenes: Chessmass grant reapplication', date: 'Jul 23, 2026', time: '12:30 PM', status: 'draft' },
+  { id: 's3', platform: 'x', title: 'Thread: what a 30-day AI build sprint actually looks like', date: 'Jul 24, 2026', time: '10:00 AM', status: 'needs-approval' },
+  { id: 's4', platform: 'youtube', title: 'Cognitive Code Ep. 15 — Grant writing with AI', date: 'Jul 25, 2026', time: '2:00 PM', status: 'scheduled' },
+  { id: 's5', platform: 'facebook', title: 'Free-Build Campaign: week 3 recap', date: 'Jul 27, 2026', time: '11:00 AM', status: 'scheduled' },
+]
+
+export interface Campaign {
+  id: string
+  name: string
+  status: 'active' | 'scheduled' | 'completed'
+  posts: number
+  totalEngagement: number
+  totalClicks: number
+  startDate: string
+}
+
+export const seedCampaigns: Campaign[] = [
+  { id: 'c1', name: 'Free-Build Campaign Launch', status: 'active', posts: 6, totalEngagement: 4820, totalClicks: 1240, startDate: 'Jun 20, 2026' },
+  { id: 'c2', name: 'Cognitive Code Podcast Push', status: 'active', posts: 4, totalEngagement: 2110, totalClicks: 780, startDate: 'Jul 1, 2026' },
+  { id: 'c3', name: 'HeirWise GTM Teaser', status: 'scheduled', posts: 3, totalEngagement: 0, totalClicks: 0, startDate: 'Jul 22, 2026' },
+  { id: 'c4', name: 'Q2 Recap', status: 'completed', posts: 5, totalEngagement: 3660, totalClicks: 990, startDate: 'Jun 1, 2026' },
+]
+
+export interface AutomationRule {
+  id: string
+  name: string
+  description: string
+  enabled: boolean
+}
+
+export const seedAutomations: AutomationRule[] = [
+  { id: 'a1', name: 'Auto-share new blog posts', description: 'Automatically post to LinkedIn and X when a new article publishes on the blog.', enabled: true },
+  { id: 'a2', name: 'Boost high performers', description: 'Flag any post exceeding a 5% engagement rate for a paid boost review.', enabled: true },
+  { id: 'a3', name: 'Cross-post YouTube uploads', description: 'Share a teaser clip to Instagram and X within an hour of a new YouTube upload.', enabled: false },
+  { id: 'a4', name: 'Weekly performance digest', description: 'Send a summary of top posts and KPIs to the team every Monday at 9am.', enabled: true },
+]
+
 export const seedPosts: Post[] = [
   { id: 'p1', platform: 'linkedin', title: 'How AI is reshaping estate planning workflows', date: 'Jul 8, 2026', likes: 342, reposts: 58, comments: 41, clicks: 890 },
   { id: 'p2', platform: 'instagram', title: 'Behind the build: shipping Valt Omni Agent', date: 'Jul 7, 2026', likes: 1204, reposts: 96, comments: 87, clicks: 410 },

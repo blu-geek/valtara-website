@@ -12,19 +12,31 @@ import { Container } from '../../components/Container'
 import { useMeta } from '../../hooks/useMeta'
 import {
   BOTTLENECK_THRESHOLD,
+  TODAY,
   columnMeta,
   completionTrend,
   seedTasks,
 } from './data'
 import type { ColumnId, Task } from './data'
 import { ThemeToggle } from './components/ThemeToggle'
-import { TabNav } from './components/TabNav'
+import { Sidebar } from './components/Sidebar'
 import { KanbanColumn } from './components/KanbanColumn'
 import { AddTaskForm } from './components/AddTaskForm'
 import { RecommendationBanner } from './components/RecommendationBanner'
 import { CompletionTrendChart } from './components/CompletionTrendChart'
 import { WorkloadChart } from './components/WorkloadChart'
 import { PriorityBreakdown } from './components/PriorityBreakdown'
+import { TimelineView } from './components/TimelineView'
+import { TeamView } from './components/TeamView'
+import { RisksView } from './components/RisksView'
+
+const sidebarItems = [
+  { id: 'board', label: 'Board', icon: '🗂️' },
+  { id: 'overview', label: 'Overview', icon: '📊' },
+  { id: 'timeline', label: 'Timeline', icon: '📅' },
+  { id: 'team', label: 'Team', icon: '👥' },
+  { id: 'risks', label: 'Risks', icon: '⚠️' },
+]
 
 const KpiTile = ({
   label,
@@ -58,9 +70,10 @@ export function PmPrototype() {
   })
 
   const [tasks, setTasks] = useState<Task[]>(seedTasks)
-  const [activeTab, setActiveTab] = useState<'board' | 'overview'>('board')
+  const [activeTab, setActiveTab] = useState('board')
   const [theme, setTheme] = useState<'light' | 'dark'>('light')
   const isDark = theme === 'dark'
+  const borderClass = isDark ? 'border-white/10' : 'border-border'
 
   const sensors = useSensors(
     useSensor(PointerSensor),
@@ -113,7 +126,7 @@ export function PmPrototype() {
     ? Math.round((tasksByColumn.done.length / totalTasks) * 100)
     : 0
   const overdueCount = tasks.filter(
-    (t) => t.dueDate && t.columnId !== 'done' && new Date(t.dueDate) < new Date(),
+    (t) => t.dueDate && t.columnId !== 'done' && new Date(t.dueDate) < TODAY,
   ).length
   const avgCycleTimeDays = 3.4 // fixed mock — no real historical timestamps in a demo
 
@@ -139,102 +152,119 @@ export function PmPrototype() {
 
   return (
     <div className={isDark ? 'bg-black text-white' : 'bg-white text-black'}>
-      <Container className="py-16">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <p className="text-sm tracking-wide text-brand-blue uppercase">
-              Project Management
-            </p>
-            <h1 className="mt-2 font-heading text-4xl">Valt PM Suite</h1>
-            <p className={`mt-2 max-w-xl text-sm ${isDark ? 'text-white/60' : 'text-black/60'}`}>
-              Predictive resource allocation, automatic bottleneck detection,
-              and real-time progress tracking for every project.
-            </p>
-          </div>
-          <ThemeToggle theme={theme} onToggle={() => setTheme(isDark ? 'light' : 'dark')} />
-        </div>
+      <div className="mx-auto flex max-w-[1440px] flex-col sm:flex-row">
+        <Sidebar items={sidebarItems} active={activeTab} onChange={setActiveTab} theme={theme} />
 
-        <div className="mt-8">
-          <TabNav
-            tabs={[
-              { id: 'board', label: 'Board' },
-              { id: 'overview', label: 'Overview' },
-            ]}
-            active={activeTab}
-            onChange={(id) => setActiveTab(id as 'board' | 'overview')}
-            theme={theme}
-          />
-        </div>
+        <div className="min-w-0 flex-1">
+          <Container className="py-10 sm:py-16">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <p className="text-brand-blue text-sm tracking-wide uppercase">
+                  Project Management
+                </p>
+                <h1 className="mt-2 font-heading text-4xl">Valt PM Suite</h1>
+                <p className={`mt-2 max-w-xl text-sm ${isDark ? 'text-white/60' : 'text-black/60'}`}>
+                  Predictive resource allocation, automatic bottleneck detection,
+                  and real-time progress tracking for every project.
+                </p>
+              </div>
+              <ThemeToggle theme={theme} onToggle={() => setTheme(isDark ? 'light' : 'dark')} />
+            </div>
 
-        {activeTab === 'board' ? (
-          <div className="mt-8 flex flex-col gap-6">
-            <RecommendationBanner isBottlenecked={isBottlenecked} theme={theme} />
-            <AddTaskForm onAdd={handleAddTask} theme={theme} />
-            <DndContext sensors={sensors} onDragEnd={handleDragEnd}>
-              <div className="grid gap-6 md:grid-cols-3">
-                {columnMeta.map((col) => (
-                  <KanbanColumn
-                    key={col.id}
-                    id={col.id}
-                    title={col.title}
-                    tasks={tasksByColumn[col.id]}
+            {activeTab === 'board' && (
+              <div className="mt-8 flex flex-col gap-6">
+                <RecommendationBanner isBottlenecked={isBottlenecked} theme={theme} />
+                <AddTaskForm onAdd={handleAddTask} theme={theme} />
+                <DndContext sensors={sensors} onDragEnd={handleDragEnd}>
+                  <div className="grid gap-6 md:grid-cols-3">
+                    {columnMeta.map((col) => (
+                      <KanbanColumn
+                        key={col.id}
+                        id={col.id}
+                        title={col.title}
+                        tasks={tasksByColumn[col.id]}
+                        theme={theme}
+                      />
+                    ))}
+                  </div>
+                </DndContext>
+                <p className={`text-sm ${isDark ? 'text-white/50' : 'text-black/50'}`}>
+                  {tasksByColumn.todo.length} To Do · {tasksByColumn.inProgress.length} In
+                  Progress · {tasksByColumn.done.length} Done · {completionRatePct}% complete
+                </p>
+              </div>
+            )}
+
+            {activeTab === 'overview' && (
+              <div className="mt-8 flex flex-col gap-8">
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  <KpiTile label="Total Tasks" value={String(totalTasks)} theme={theme} />
+                  <KpiTile
+                    label="Completion Rate"
+                    value={`${completionRatePct}%`}
                     theme={theme}
                   />
-                ))}
+                  <KpiTile label="Overdue Tasks" value={String(overdueCount)} theme={theme} />
+                  <KpiTile
+                    label="Avg. Cycle Time"
+                    value={`${avgCycleTimeDays}d`}
+                    theme={theme}
+                  />
+                </div>
+                <div className="grid gap-8 lg:grid-cols-2">
+                  <div className={`rounded-2xl border p-6 ${borderClass}`}>
+                    <p className="mb-4 text-sm font-normal">Tasks completed per day</p>
+                    <CompletionTrendChart data={completionTrend} theme={theme} />
+                  </div>
+                  <div className={`rounded-2xl border p-6 ${borderClass}`}>
+                    <p className="mb-4 text-sm font-normal">
+                      Workload by assignee (resource allocation)
+                    </p>
+                    {workloadData.length > 0 ? (
+                      <WorkloadChart data={workloadData} theme={theme} />
+                    ) : (
+                      <p className={isDark ? 'text-white/50' : 'text-black/50'}>
+                        No assigned tasks yet.
+                      </p>
+                    )}
+                  </div>
+                </div>
+                <div className={`rounded-2xl border p-6 ${borderClass}`}>
+                  <p className="mb-4 text-sm font-normal">Tasks by priority</p>
+                  <PriorityBreakdown data={priorityData} theme={theme} />
+                </div>
               </div>
-            </DndContext>
-            <p className={`text-sm ${isDark ? 'text-white/50' : 'text-black/50'}`}>
-              {tasksByColumn.todo.length} To Do · {tasksByColumn.inProgress.length} In
-              Progress · {tasksByColumn.done.length} Done · {completionRatePct}% complete
-            </p>
-          </div>
-        ) : (
-          <div className="mt-8 flex flex-col gap-8">
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <KpiTile label="Total Tasks" value={String(totalTasks)} theme={theme} />
-              <KpiTile
-                label="Completion Rate"
-                value={`${completionRatePct}%`}
-                theme={theme}
-              />
-              <KpiTile label="Overdue Tasks" value={String(overdueCount)} theme={theme} />
-              <KpiTile
-                label="Avg. Cycle Time"
-                value={`${avgCycleTimeDays}d`}
-                theme={theme}
-              />
-            </div>
-            <div className="grid gap-8 lg:grid-cols-2">
-              <div
-                className={`rounded-2xl border p-6 ${isDark ? 'border-white/10' : 'border-border'}`}
-              >
-                <p className="mb-4 text-sm font-normal">Tasks completed per day</p>
-                <CompletionTrendChart data={completionTrend} theme={theme} />
-              </div>
-              <div
-                className={`rounded-2xl border p-6 ${isDark ? 'border-white/10' : 'border-border'}`}
-              >
-                <p className="mb-4 text-sm font-normal">
-                  Workload by assignee (resource allocation)
+            )}
+
+            {activeTab === 'timeline' && (
+              <div className="mt-8">
+                <p className={`mb-4 text-sm ${isDark ? 'text-white/60' : 'text-black/60'}`}>
+                  Every task with a due date, ordered soonest first.
                 </p>
-                {workloadData.length > 0 ? (
-                  <WorkloadChart data={workloadData} theme={theme} />
-                ) : (
-                  <p className={isDark ? 'text-white/50' : 'text-black/50'}>
-                    No assigned tasks yet.
-                  </p>
-                )}
+                <TimelineView tasks={tasks} theme={theme} />
               </div>
-            </div>
-            <div
-              className={`rounded-2xl border p-6 ${isDark ? 'border-white/10' : 'border-border'}`}
-            >
-              <p className="mb-4 text-sm font-normal">Tasks by priority</p>
-              <PriorityBreakdown data={priorityData} theme={theme} />
-            </div>
-          </div>
-        )}
-      </Container>
+            )}
+
+            {activeTab === 'team' && (
+              <div className="mt-8">
+                <p className={`mb-4 text-sm ${isDark ? 'text-white/60' : 'text-black/60'}`}>
+                  Workload and status breakdown per team member.
+                </p>
+                <TeamView tasks={tasks} theme={theme} />
+              </div>
+            )}
+
+            {activeTab === 'risks' && (
+              <div className="mt-8">
+                <p className={`mb-4 text-sm ${isDark ? 'text-white/60' : 'text-black/60'}`}>
+                  Tasks that are overdue or high-priority and stuck in progress.
+                </p>
+                <RisksView tasks={tasks} theme={theme} />
+              </div>
+            )}
+          </Container>
+        </div>
+      </div>
     </div>
   )
 }
