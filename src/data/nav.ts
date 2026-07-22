@@ -25,16 +25,6 @@ export const navMenus: NavMenu[] = [
     label: 'Discover',
     groups: [
       {
-        heading: 'AI Innovations',
-        items: [
-          {
-            label: 'AI Suite',
-            description: 'Transform operations with AI insights.',
-            href: '/demos',
-          },
-        ],
-      },
-      {
         heading: 'Sectors',
         items: [
           {
