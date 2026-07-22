@@ -32,11 +32,6 @@ export const navMenus: NavMenu[] = [
             description: 'Transform operations with AI insights.',
             href: '/demos',
           },
-          {
-            label: 'Dashboard Analytics',
-            description: 'Predict trends with data intelligence.',
-            href: '/#solutions',
-          },
         ],
       },
       {

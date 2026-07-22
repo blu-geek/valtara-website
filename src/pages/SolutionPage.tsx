@@ -76,11 +76,11 @@ function SolutionDetail({
               </Link>
             </div>
           </div>
-          {card.image && (
+          {(card.detailImage ?? card.image) && (
             <div className="from-accent-purple/60 via-brand-blue/40 to-accent-purple/60 rounded-2xl bg-gradient-to-br p-px shadow-[0_0_40px_-8px_rgba(56,152,236,0.45),0_0_30px_-10px_rgba(124,77,255,0.4)]">
               <img
-                src={card.image}
-                alt={card.imageAlt ?? ''}
+                src={card.detailImage ?? card.image}
+                alt={card.detailImageAlt ?? card.imageAlt ?? ''}
                 className="aspect-[3/2] w-full rounded-[15px] object-cover"
               />
             </div>

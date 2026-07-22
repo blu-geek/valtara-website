@@ -13,6 +13,11 @@ export interface SolutionCard {
   eyebrow?: string
   image?: string
   imageAlt?: string
+  /** Distinct image for the /solutions/:slug hero — the homepage card and
+   *  its detail modal share `image`, but the full detail page should look
+   *  like its own destination, not a third repeat of the same photo. */
+  detailImage?: string
+  detailImageAlt?: string
   /** Anchor id — lets nav scroll directly to this card. Doubles as the
    *  /solutions/:slug route param for cards that have a detail page. */
   id?: string
@@ -77,6 +82,8 @@ export const enterpriseSolutions: SolutionCard[] = [
     href: '#enterprise-ai',
     image: '/images/enterprise/office-space.avif',
     imageAlt: 'Interactive office space',
+    detailImage: '/images/solutions/command-centre.avif',
+    detailImageAlt: 'A futuristic command centre',
     heroTagline:
       'Production-grade AI wired into your CRM, ERP, and data stack — governed, logged, and access-controlled from day one.',
     industries: [
@@ -122,6 +129,8 @@ export const enterpriseSolutions: SolutionCard[] = [
     href: '#workflow-automation',
     image: '/images/enterprise/robot.avif',
     imageAlt: 'A handy robot',
+    detailImage: '/images/solutions/holographic-phone.avif',
+    detailImageAlt: 'A holographic phone',
     heroTagline:
       'Automate the repetitive steps and keep humans on the judgment calls — with approval gates, exception routing, and full visibility.',
     industries: [
@@ -167,6 +176,8 @@ export const enterpriseSolutions: SolutionCard[] = [
     href: '#predictive-analytics',
     image: '/images/enterprise/interactive-page.avif',
     imageAlt: 'Interactive page',
+    detailImage: '/images/solutions/futuristic-office.avif',
+    detailImageAlt: 'A futuristic office',
     heroTagline:
       'Forecasts, anomaly flags, and drift monitoring built on your own historical data — with stated confidence, not false precision.',
     industries: [
