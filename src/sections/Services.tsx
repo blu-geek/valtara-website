@@ -42,6 +42,17 @@ export function Services() {
                   <p className="mt-4 text-sm leading-relaxed text-black/70">
                     {service.description}
                   </p>
+                  <div className="mt-5 flex flex-wrap items-center gap-2">
+                    <span className="text-xs text-black/40">CPMAI phases:</span>
+                    {service.cpmaiPhases.map((phase) => (
+                      <span
+                        key={phase}
+                        className="bg-brand-blue/10 text-brand-blue rounded-full px-2.5 py-1 text-xs"
+                      >
+                        {phase}
+                      </span>
+                    ))}
+                  </div>
                 </div>
                 <OfferingsCarousel offerings={service.offerings} />
               </div>

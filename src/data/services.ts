@@ -8,6 +8,8 @@ export interface Service {
   name: string
   tagline: string
   description: string
+  /** CPMAI lifecycle phases this service line is anchored in. */
+  cpmaiPhases: string[]
   offerings: ServiceOffering[]
 }
 
@@ -24,7 +26,8 @@ export const services: Service[] = [
     name: 'AI Enablement',
     tagline: 'Get your organization ready to actually use AI.',
     description:
-      'Most AI initiatives stall before they start — not from a lack of ambition, but a lack of readiness. We assess where you stand, close the gaps, and stand up your first working pilots.',
+      'Most AI initiatives stall before they start — not from a lack of ambition, but a lack of readiness. This is where the CPMAI lifecycle begins: business understanding before build, and an honest read of whether your data can support the outcome you want. We assess where you stand, close the gaps, and stand up your first working pilots.',
+    cpmaiPhases: ['Business Understanding', 'Data Understanding', 'Data Preparation'],
     offerings: [
       {
         title: 'AI Readiness Assessment',
@@ -58,7 +61,8 @@ export const services: Service[] = [
     name: 'AI Governance',
     tagline: 'Deploy AI you can explain, control, and defend.',
     description:
-      "AI without governance is a liability waiting to surface — in an audit, a regulator's inquiry, or a customer's complaint. We build the policy and oversight layer before it becomes a problem.",
+      "AI without governance is a liability waiting to surface — in an audit, a regulator's inquiry, or a customer's complaint. Governance is why CPMAI treats model evaluation as its own phase, not a checkbox: every model is measured against the business goal it was built for before it goes anywhere near production. We build that policy and oversight layer before it becomes a problem.",
+    cpmaiPhases: ['Model Building', 'Model Evaluation'],
     offerings: [
       {
         title: 'AI Risk & Compliance Framework',
@@ -92,7 +96,8 @@ export const services: Service[] = [
     name: 'AI Transformation',
     tagline: 'Move from isolated pilots to AI woven into how you operate.',
     description:
-      'A successful pilot is not a transformation. We help you take what works and scale it — across teams, processes, and the business itself.',
+      'A successful pilot is not a transformation. The last CPMAI phase — model operationalization — is where most initiatives quietly die, because deploying a model and running it as part of the business are different disciplines. We help you take what works and scale it: across teams, processes, and the business itself.',
+    cpmaiPhases: ['Model Operationalization'],
     offerings: [
       {
         title: 'AI Strategy & Roadmapping',

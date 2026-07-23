@@ -29,7 +29,21 @@ export interface SolutionCard {
   industries?: string[]
   /** Names matching src/data/productSuites.ts entries — "see it in action". */
   relatedDemos?: string[]
+  /** CPMAI phases this capability leans on hardest — highlighted in the
+   *  lifecycle strip on its /solutions page; the other phases still show,
+   *  dimmed, since every build runs the full lifecycle. */
+  cpmaiEmphasis?: string[]
 }
+
+/** The six CPMAI lifecycle phases, in delivery order. */
+export const cpmaiPhases = [
+  'Business Understanding',
+  'Data Understanding',
+  'Data Preparation',
+  'Model Building',
+  'Model Evaluation',
+  'Model Operationalization',
+]
 
 // Copy per audit/site-audit.md — "Innovative AI Solutions block" (verbatim,
 // including the per-card eyebrows from the original sticky-fold section).
@@ -93,6 +107,7 @@ export const enterpriseSolutions: SolutionCard[] = [
       'Enterprise & Professional Services',
     ],
     relatedDemos: ['Valt Omni Agent', 'Valt IntelliDoc Suite', 'Valtara Insights'],
+    cpmaiEmphasis: ['Business Understanding', 'Data Preparation', 'Model Operationalization'],
     offerings: [
       {
         title: 'Multi-Model Orchestration',
@@ -140,6 +155,7 @@ export const enterpriseSolutions: SolutionCard[] = [
       'Real Estate',
     ],
     relatedDemos: ['Valt HR Suite', 'Valt Fleet Suite', 'Valt Legal Suite'],
+    cpmaiEmphasis: ['Business Understanding', 'Model Building', 'Model Operationalization'],
     offerings: [
       {
         title: 'Robotic Process Automation',
@@ -187,6 +203,7 @@ export const enterpriseSolutions: SolutionCard[] = [
       'Agriculture & Livestock',
     ],
     relatedDemos: ['Valtara Insights', 'Valt Hospitality Suite', 'Valt PM Suite'],
+    cpmaiEmphasis: ['Data Understanding', 'Data Preparation', 'Model Evaluation'],
     offerings: [
       {
         title: 'Time-Series Forecasting',

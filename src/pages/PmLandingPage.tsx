@@ -170,6 +170,11 @@ export function PmLandingPage() {
           <p className={`mt-6 text-xs ${mutedText}`}>
             Interactive prototype with demo data — not a live product.
           </p>
+          <p className={`mt-2 text-xs ${mutedText}`}>
+            Built the CPMAI way: the bottleneck detection you see here started
+            as a business-understanding question — "where does work actually
+            stall?" — before it became a model.
+          </p>
         </Container>
       </section>
     </div>

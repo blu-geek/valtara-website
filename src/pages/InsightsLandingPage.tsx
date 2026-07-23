@@ -176,6 +176,11 @@ export function InsightsLandingPage() {
           <p className={`mt-6 text-xs ${mutedText}`}>
             Interactive prototype with demo data — not a live product.
           </p>
+          <p className={`mt-2 text-xs ${mutedText}`}>
+            Built the CPMAI way: data understanding and preparation first, so
+            every metric on this dashboard traces back to a defined business
+            question.
+          </p>
         </Container>
       </section>
     </div>

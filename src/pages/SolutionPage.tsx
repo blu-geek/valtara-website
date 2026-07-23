@@ -6,7 +6,7 @@ import { buttonClasses } from '../components/buttonClasses'
 import { GlowCard } from '../components/GlowCard'
 import { SuiteCard } from '../components/SuiteCard'
 import { useMeta } from '../hooks/useMeta'
-import { enterpriseSolutions } from '../data/innovativeSolutions'
+import { cpmaiPhases, enterpriseSolutions } from '../data/innovativeSolutions'
 import { productSuites } from '../data/productSuites'
 import { navCta } from '../data/nav'
 import { NotFoundPage } from './NotFoundPage'
@@ -85,6 +85,38 @@ function SolutionDetail({
               />
             </div>
           )}
+        </Container>
+      </section>
+
+      <section className="bg-white py-16">
+        <Container>
+          <p className="text-center text-sm text-black/50">
+            Delivered through the full CPMAI lifecycle — the phases this
+            capability leans on hardest are highlighted.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-3">
+            {cpmaiPhases.map((phase, i) => {
+              const emphasized = card.cpmaiEmphasis?.includes(phase)
+              return (
+                <span key={phase} className="flex items-center gap-2">
+                  <span
+                    className={`rounded-full px-3.5 py-1.5 text-sm ${
+                      emphasized
+                        ? 'from-brand-blue to-accent-purple bg-gradient-to-r text-white'
+                        : 'border-border border bg-white text-black/45'
+                    }`}
+                  >
+                    {phase}
+                  </span>
+                  {i < cpmaiPhases.length - 1 && (
+                    <span aria-hidden="true" className="text-black/25">
+                      →
+                    </span>
+                  )}
+                </span>
+              )
+            })}
+          </div>
         </Container>
       </section>
 
