@@ -27,7 +27,7 @@ export const flagshipProducts: FlagshipProduct[] = [
     name: 'HeirWise',
     tagline: 'The Estate Planning Pipeline for Canadian Agents',
     description:
-      'Automates lead discovery, AI-personalized outreach emails and video, and estate readiness assessments for licensed Canadian insurance agents.',
+      'Automates lead discovery, AI-personalized outreach emails and video, and estate readiness assessments for licensed Canadian insurance agents and estate planning consultants.',
     badges: ['Live Platform', 'FSRA-Aware'],
     image: '/images/flagship/heirwise.webp',
     imageAlt: 'HeirWise estate planning pipeline homepage',
