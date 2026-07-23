@@ -26,7 +26,7 @@ export const industries: Industry[] = [
     name: 'Insurance & Estate Planning',
     compliance: 'FSRA-Aware Guardrails · Licensed Agent Compliance',
     description:
-      'HeirWise automates lead discovery and outreach for licensed Canadian insurance agents, with every AI-generated message kept inside FSRA communication guidelines by design.',
+      'HeirWise automates lead discovery and outreach for licensed Canadian insurance agents and estate planning consultants, with every AI-generated message kept inside FSRA communication guidelines by design.',
     href: 'https://heirwise.ca',
     linkLabel: 'See HeirWise',
   },
