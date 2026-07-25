@@ -24,14 +24,14 @@ export const flagshipProducts: FlagshipProduct[] = [
     href: 'https://finsyt.valtara.ai',
   },
   {
-    name: 'HeirWise',
+    name: 'Bequesta',
     tagline: 'The Estate Planning Pipeline for Canadian Agents',
     description:
       'Automates lead discovery, AI-personalized outreach emails and video, and estate readiness assessments for licensed Canadian insurance agents and estate planning consultants.',
     badges: ['Live Platform', 'FSRA-Aware'],
-    image: '/images/flagship/heirwise.webp',
-    imageAlt: 'HeirWise estate planning pipeline homepage',
-    href: 'https://heirwise.ca',
+    image: '/images/flagship/bequesta.webp',
+    imageAlt: 'Bequesta estate planning pipeline homepage',
+    href: 'https://bequesta.ca',
   },
   {
     name: 'Livestockr',

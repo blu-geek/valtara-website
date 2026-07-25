@@ -18,7 +18,7 @@ export interface NavMenu {
 }
 
 // Base copy per audit/site-audit.md — Nav section, with Francis's live edits:
-// Sectors point at current product properties (curanatics.com, finsyt, heirwise.ca)
+// Sectors point at current product properties (curanatics.com, finsyt, bequesta.ca)
 // instead of the audited placeholder items.
 export const navMenus: NavMenu[] = [
   {
@@ -90,7 +90,7 @@ export const navMenus: NavMenu[] = [
             label: 'Estate Planning',
             description:
               'Outreach Engine, AI Qualification and Email Generation, Personalized Video and CRM Integration.',
-            href: 'https://heirwise.ca',
+            href: 'https://bequesta.ca',
             external: true,
           },
         ],

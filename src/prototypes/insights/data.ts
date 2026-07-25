@@ -197,7 +197,7 @@ export interface ScheduledPost {
 }
 
 export const seedScheduledPosts: ScheduledPost[] = [
-  { id: 's1', platform: 'linkedin', title: 'Announcing the HeirWise GTM launch', date: 'Jul 22, 2026', time: '9:00 AM', status: 'scheduled' },
+  { id: 's1', platform: 'linkedin', title: 'Announcing the Bequesta GTM launch', date: 'Jul 22, 2026', time: '9:00 AM', status: 'scheduled' },
   { id: 's2', platform: 'instagram', title: 'Behind the scenes: Chessmass grant reapplication', date: 'Jul 23, 2026', time: '12:30 PM', status: 'draft' },
   { id: 's3', platform: 'x', title: 'Thread: what a 30-day AI build sprint actually looks like', date: 'Jul 24, 2026', time: '10:00 AM', status: 'needs-approval' },
   { id: 's4', platform: 'youtube', title: 'Cognitive Code Ep. 15 — Grant writing with AI', date: 'Jul 25, 2026', time: '2:00 PM', status: 'scheduled' },
@@ -217,7 +217,7 @@ export interface Campaign {
 export const seedCampaigns: Campaign[] = [
   { id: 'c1', name: 'Free-Build Campaign Launch', status: 'active', posts: 6, totalEngagement: 4820, totalClicks: 1240, startDate: 'Jun 20, 2026' },
   { id: 'c2', name: 'Cognitive Code Podcast Push', status: 'active', posts: 4, totalEngagement: 2110, totalClicks: 780, startDate: 'Jul 1, 2026' },
-  { id: 'c3', name: 'HeirWise GTM Teaser', status: 'scheduled', posts: 3, totalEngagement: 0, totalClicks: 0, startDate: 'Jul 22, 2026' },
+  { id: 'c3', name: 'Bequesta GTM Teaser', status: 'scheduled', posts: 3, totalEngagement: 0, totalClicks: 0, startDate: 'Jul 22, 2026' },
   { id: 'c4', name: 'Q2 Recap', status: 'completed', posts: 5, totalEngagement: 3660, totalClicks: 990, startDate: 'Jun 1, 2026' },
 ]
 
