@@ -14,16 +14,6 @@ export interface FlagshipProduct {
 // which 4 are the actual flagships.
 export const flagshipProducts: FlagshipProduct[] = [
   {
-    name: 'FinSyt',
-    tagline: 'The Financial Intelligence Platform for Emerging Markets',
-    description:
-      'Live, production-deployed KYC, fraud detection, transaction monitoring, and BVN-linked credit scoring for banks and MFBs across Nigeria and West Africa.',
-    badges: ['Live & Deployed', '8 Intelligence Modules'],
-    image: '/images/flagship/finsyt.webp',
-    imageAlt: 'FinSyt financial intelligence platform homepage',
-    href: 'https://finsyt.valtara.ai',
-  },
-  {
     name: 'Bequesta',
     tagline: 'The Estate Planning Pipeline for Canadian Agents',
     description:
@@ -38,10 +28,20 @@ export const flagshipProducts: FlagshipProduct[] = [
     tagline: 'Livestock Processing, Simplified',
     description:
       'One platform for orders, herd tracking, feed monitoring, and customer updates — built for Canadian Prairie farms and abattoirs.',
-    badges: ['1,978+ Orders Processed', '98% On-Time Delivery'],
+    badges: ['OCAS Principle', 'CFIA Traceability', 'Prairie-Scale Ready'],
     image: '/images/flagship/livestockr.webp',
     imageAlt: 'Livestockr livestock processing platform homepage',
     href: 'https://livestockr.ca',
+  },
+  {
+    name: 'FinSyt',
+    tagline: 'The Financial Intelligence Platform for Emerging Markets',
+    description:
+      'Live, production-deployed KYC, fraud detection, transaction monitoring, and BVN-linked credit scoring for banks and MFBs across Nigeria and West Africa.',
+    badges: ['Live & Deployed', '8 Intelligence Modules'],
+    image: '/images/flagship/finsyt.webp',
+    imageAlt: 'FinSyt financial intelligence platform homepage',
+    href: 'https://finsyt.valtara.ai',
   },
   {
     name: 'Curanatics',
