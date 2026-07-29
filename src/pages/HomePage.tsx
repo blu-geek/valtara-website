@@ -10,6 +10,7 @@ import { ThinkBuildShip } from '../sections/ThinkBuildShip'
 import { WhyWeDiffer } from '../sections/WhyWeDiffer'
 import { FeatureGrid } from '../sections/FeatureGrid'
 import { Testimonial } from '../sections/Testimonial'
+import { EnablementTestimonial } from '../sections/EnablementTestimonial'
 import { CtaBlock } from '../sections/CtaBlock'
 import { Faq } from '../sections/Faq'
 import { Contact } from '../sections/Contact'
@@ -35,6 +36,7 @@ export function HomePage() {
       <WhyWeDiffer />
       <FeatureGrid />
       <Testimonial />
+      <EnablementTestimonial />
       <CtaBlock />
       <Faq />
       <Contact />
