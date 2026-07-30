@@ -28,6 +28,7 @@ export function HomePage() {
       <Hero />
       <InnovativeSolutions />
       <Services />
+      <EnablementTestimonial />
       <FlagshipProducts />
       <Industries />
       <EnterpriseAnalytics />
@@ -36,7 +37,6 @@ export function HomePage() {
       <WhyWeDiffer />
       <FeatureGrid />
       <Testimonial />
-      <EnablementTestimonial />
       <CtaBlock />
       <Faq />
       <Contact />
