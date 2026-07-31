@@ -98,6 +98,7 @@ export function PrototypeLayout() {
               </li>
             ))}
           </ul>
+          <p>&copy; {new Date().getFullYear()} Valtara Inc.</p>
         </div>
       </footer>
     </div>
