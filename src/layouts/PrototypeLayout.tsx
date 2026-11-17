@@ -55,8 +55,8 @@ export function PrototypeLayout() {
         Skip to content
       </a>
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border bg-white px-6 py-4">
-        <div className="flex items-center gap-4">
-          <Link to="/" className="flex items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 sm:gap-4">
+          <Link to="/" className="flex shrink-0 items-center gap-2">
             <img src="/logo.webp" alt="Valtara AI" className="h-8 w-8" />
             <span className="font-heading text-lg">Valtara | AI</span>
           </Link>

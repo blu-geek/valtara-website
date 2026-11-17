@@ -165,7 +165,7 @@ export function CookieConsentBanner() {
           <button
             type="button"
             onClick={() => setSettingsOpen(true)}
-            className="text-white underline decoration-white/40 underline-offset-2 hover:decoration-white"
+            className="-mx-1 -my-3 inline-block px-1 py-3 text-white underline decoration-white/40 underline-offset-2 hover:decoration-white"
           >
             Settings
           </button>
@@ -174,7 +174,7 @@ export function CookieConsentBanner() {
             href={POLICY_URL}
             target="_blank"
             rel="noreferrer"
-            className="text-brand-blue underline-offset-2 hover:underline"
+            className="-mx-1 -my-3 inline-block px-1 py-3 text-brand-blue underline-offset-2 hover:underline"
           >
             Policy
           </a>

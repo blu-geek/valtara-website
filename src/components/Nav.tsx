@@ -163,7 +163,7 @@ export function Nav() {
 
         {/* Mobile menu panel */}
         {mobileOpen && (
-          <div className="mt-2 rounded-2xl border border-white/10 bg-black/70 p-6 text-white shadow-[0_10px_40px_-12px_rgba(124,77,255,0.35)] backdrop-blur-xl md:hidden">
+          <div className="mt-2 max-h-[calc(100svh-6.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-black/90 p-6 text-white shadow-[0_10px_40px_-12px_rgba(124,77,255,0.35)] backdrop-blur-xl md:hidden">
             {navMenus.map((menu) => (
               <div key={menu.label} className="mb-4">
                 <p className="mb-2 text-xs tracking-wide text-white/50 uppercase">

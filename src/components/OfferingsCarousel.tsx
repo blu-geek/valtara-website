@@ -53,17 +53,21 @@ export function OfferingsCarousel({ offerings }: OfferingsCarouselProps) {
         ))}
       </div>
 
-      <div className="mt-6 flex gap-2">
+      <div className="mt-3 flex gap-2">
         {offerings.map((offering, i) => (
           <button
             key={offering.title}
             onClick={() => setActiveIndex(i)}
             aria-label={`Show ${offering.title}`}
             aria-current={i === activeIndex}
-            className={`h-2 flex-1 rounded-full transition-colors ${
-              i === activeIndex ? 'bg-brand-blue' : 'bg-border'
-            }`}
-          />
+            className="group flex-1 py-3"
+          >
+            <span
+              className={`block h-2 rounded-full transition-colors ${
+                i === activeIndex ? 'bg-brand-blue' : 'bg-border'
+              }`}
+            />
+          </button>
         ))}
       </div>
     </div>

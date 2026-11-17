@@ -109,14 +109,14 @@ export function Footer() {
               <img src="/logo.webp" alt="Valtara AI" className="h-9 w-9" />
               <span className="font-heading text-xl">Valtara | AI</span>
             </a>
-            <ul className="mt-6 flex flex-wrap gap-4">
+            <ul className="mt-4 -ml-3 flex flex-wrap gap-1">
               {socials.map((s) => (
                 <li key={s.label}>
                   <a
                     href={s.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-white/60 transition-colors hover:text-white"
+                    className="inline-flex h-11 w-11 items-center justify-center text-white/60 transition-colors hover:text-white"
                   >
                     <s.Icon className="h-4 w-4" />
                     <span className="sr-only">{s.label}</span>
@@ -131,7 +131,7 @@ export function Footer() {
               <p className="text-sm tracking-wide text-white/50 uppercase">
                 {col.heading}
               </p>
-              <ul className="mt-4 flex flex-col gap-2">
+              <ul className="mt-3 flex flex-col">
                 {col.links.map((link) => (
                   <li key={link.label}>
                     <a
@@ -139,7 +139,7 @@ export function Footer() {
                       {...(link.external
                         ? { target: '_blank', rel: 'noreferrer' }
                         : {})}
-                      className="text-sm text-white/70 transition-colors hover:text-white"
+                      className="inline-block py-2 text-sm text-white/70 transition-colors hover:text-white"
                     >
                       {link.label}
                     </a>
@@ -153,7 +153,7 @@ export function Footer() {
                     <button
                       type="button"
                       onClick={openCookieSettings}
-                      className="text-left text-sm text-white/70 transition-colors hover:text-white"
+                      className="py-2 text-left text-sm text-white/70 transition-colors hover:text-white"
                     >
                       Cookie settings
                     </button>
