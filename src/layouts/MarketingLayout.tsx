@@ -3,6 +3,7 @@ import { Nav } from '../components/Nav'
 import { Footer } from '../sections/Footer'
 import { CookieConsentBanner } from '../components/CookieConsentBanner'
 import { ThirdPartyScripts } from '../components/ThirdPartyScripts'
+import { ClientOnly } from '../components/ClientOnly'
 
 export function MarketingLayout() {
   return (
@@ -18,8 +19,12 @@ export function MarketingLayout() {
         <Outlet />
       </main>
       <Footer />
-      <CookieConsentBanner />
-      <ThirdPartyScripts />
+      {/* Browser-only: the banner reads localStorage and the scripts inject
+          third-party tags, so neither is part of the build-time HTML. */}
+      <ClientOnly>
+        <CookieConsentBanner />
+        <ThirdPartyScripts />
+      </ClientOnly>
     </>
   )
 }

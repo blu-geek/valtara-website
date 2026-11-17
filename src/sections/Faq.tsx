@@ -1,6 +1,7 @@
 import { Container } from '../components/Container'
 import { Button } from '../components/Button'
 import { FaqAccordion } from '../components/FaqAccordion'
+import { JsonLd } from '../components/JsonLd'
 import { faqItems } from '../data/faq'
 
 // 5 real answers shown directly on-page (better for SEO rich snippets and
@@ -24,7 +25,7 @@ const faqSchema = {
 export function Faq() {
   return (
     <section id="faqs" className="bg-surface py-32">
-      <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+      <JsonLd data={faqSchema} />
       <Container className="max-w-3xl text-center">
         <p className="text-brand-blue text-sm tracking-wide uppercase">
           FAQs
