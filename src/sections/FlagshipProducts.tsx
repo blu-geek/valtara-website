@@ -9,7 +9,7 @@ import { flagshipProducts } from '../data/flagshipProducts'
 // so each gets real editorial weight instead of a uniform card grid.
 export function FlagshipProducts() {
   return (
-    <section className="bg-white py-32">
+    <section id="products" className="bg-white py-32">
       <Container>
         <SectionHeading
           eyebrow="Live Products"

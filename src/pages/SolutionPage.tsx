@@ -36,8 +36,8 @@ function SolutionDetail({
     image: `/images/og/${card.id}.jpg`,
   })
 
-  const relatedSuites = productSuites.filter((suite) =>
-    card.relatedDemos?.includes(suite.name),
+  const relatedSuites = productSuites.filter(
+    (suite) => !suite.unavailable && card.relatedDemos?.includes(suite.name),
   )
 
   return (

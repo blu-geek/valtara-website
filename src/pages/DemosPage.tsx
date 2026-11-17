@@ -37,6 +37,11 @@ function DemoRow({ suite }: { suite: ProductSuite }) {
               Live Interactive
             </span>
           )}
+          {suite.unavailable && (
+            <span className="border-border rounded-full border bg-white px-2.5 py-1 text-xs text-black/60">
+              Demo temporarily offline
+            </span>
+          )}
         </div>
         <p className="mt-4 leading-relaxed text-black/70">{suite.description}</p>
         <div className="mt-5 flex flex-wrap gap-2">
@@ -61,6 +66,18 @@ function DemoRow({ suite }: { suite: ProductSuite }) {
               Product page →
             </Link>
           </div>
+        ) : suite.unavailable ? (
+          <p className="mt-8 text-sm text-black/60">
+            The live demo is down for maintenance.{' '}
+            <a
+              href="https://faq.valtara.ai/contact"
+              target="_blank"
+              rel="noreferrer"
+              className="text-brand-blue transition-colors hover:text-accent-purple"
+            >
+              Ask us for a walkthrough →
+            </a>
+          </p>
         ) : (
           <Button
             href={suite.href}
