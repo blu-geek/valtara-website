@@ -27,6 +27,19 @@ const HospitalityPrototype = lazy(() =>
   })),
 )
 
+// Insights pages are split out too: they carry the article data
+// (src/data/insights.json), which the homepage bundle doesn't need.
+const InsightsIndexPage = lazy(() =>
+  import('./pages/InsightsIndexPage').then((m) => ({
+    default: m.InsightsIndexPage,
+  })),
+)
+const InsightArticlePage = lazy(() =>
+  import('./pages/InsightArticlePage').then((m) => ({
+    default: m.InsightArticlePage,
+  })),
+)
+
 function PrototypeFallback() {
   return (
     <div className="flex min-h-[60vh] items-center justify-center text-black/40">
@@ -46,6 +59,22 @@ function App() {
           <Route path="products/:slug" element={<ProductLandingPage />} />
           <Route path="demos" element={<DemosPage />} />
           <Route path="case-studies/:slug" element={<CaseStudyPage />} />
+          <Route
+            path="insights"
+            element={
+              <Suspense fallback={<PrototypeFallback />}>
+                <InsightsIndexPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="insights/:slug"
+            element={
+              <Suspense fallback={<PrototypeFallback />}>
+                <InsightArticlePage />
+              </Suspense>
+            }
+          />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
         <Route path="suites" element={<PrototypeLayout />}>
