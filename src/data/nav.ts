@@ -33,6 +33,12 @@ export const navMenus: NavMenu[] = [
             href: '/#services-enablement',
           },
           {
+            label: 'Readiness Diagnostic & Pilot',
+            description:
+              'Start here: a two-week diagnostic, then a 30-day pilot.',
+            href: '/#start-here',
+          },
+          {
             label: 'AI Governance',
             description: 'Deploy AI you can explain, control, and defend.',
             href: '/#services-governance',
