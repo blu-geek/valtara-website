@@ -10,7 +10,7 @@ export function Industries() {
         <SectionHeading
           eyebrow="Industries We Serve"
           title="Built for Regulated, Real-World Operations"
-          description="Not generic AI for everyone — each product is built around the specific compliance and operational realities of the industry it serves. The sectors below are a few of the industries we serve, among others."
+          description="Not generic AI for everyone — each product is built around the specific compliance and operational realities of the industry it serves. The sectors below are a few of the industries we build for, among others."
         />
         <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {industries.map((industry) => {

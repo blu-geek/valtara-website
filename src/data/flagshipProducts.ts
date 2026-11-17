@@ -28,7 +28,7 @@ export const flagshipProducts: FlagshipProduct[] = [
     tagline: 'Livestock Processing, Simplified',
     description:
       'One platform for orders, herd tracking, feed monitoring, and customer updates — built for Canadian Prairie farms and abattoirs.',
-    badges: ['OCAS Principle', 'CFIA Traceability', 'Prairie-Scale Ready'],
+    badges: ['OCAS Principle', 'CFIA Traceability Support', 'Prairie-Scale Ready'],
     image: '/images/flagship/livestockr.webp',
     imageAlt: 'Livestockr livestock processing platform homepage',
     href: 'https://livestockr.ca',
@@ -37,8 +37,8 @@ export const flagshipProducts: FlagshipProduct[] = [
     name: 'FinSyt',
     tagline: 'The Financial Intelligence Platform for Emerging Markets',
     description:
-      'Live, production-deployed KYC, fraud detection, transaction monitoring, and BVN-linked credit scoring for banks and MFBs across Nigeria and West Africa.',
-    badges: ['Live & Deployed', '8 Intelligence Modules'],
+      'KYC, fraud detection, transaction monitoring, and BVN-linked credit scoring, built for banks and MFBs across Nigeria and West Africa.',
+    badges: ['Live Platform', '8 Intelligence Modules'],
     image: '/images/flagship/finsyt.webp',
     imageAlt: 'FinSyt financial intelligence platform homepage',
     href: 'https://finsyt.valtara.ai',
