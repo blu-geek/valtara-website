@@ -32,7 +32,10 @@ export const heroVariants = {
     headline: 'Governed AI agents, from readiness to production.',
     subhead:
       'Start with a two-week readiness diagnostic. Prove value in a 30-day pilot. Scale on the CPMAI lifecycle, human-in-the-loop by design.',
-    primaryCta: { label: 'Start with a Readiness Diagnostic', href: START_HERE },
+    primaryCta: {
+      label: 'Start with a Readiness Diagnostic',
+      href: START_HERE,
+    },
     secondaryCta: { label: 'Book a 30-min call', href: CALENDLY },
   },
 
@@ -58,8 +61,11 @@ export const heroVariants = {
     eyebrow: 'Agentic workflows, measured in outcomes',
     headline: 'Stop buying AI potential. Ship measurable outcomes.',
     subhead:
-      'We design, build and govern agentic workflows tied to one measurable outcome, the same way we run our own four live products. Human-in-the-loop by design.',
-    primaryCta: { label: 'Start with a Readiness Diagnostic', href: START_HERE },
+      'We design, build and govern agentic workflows tied to one measurable outcome, the same way we build our own four products. Human-in-the-loop by design.',
+    primaryCta: {
+      label: 'Start with a Readiness Diagnostic',
+      href: START_HERE,
+    },
     secondaryCta: { label: 'Book a 30-min call', href: CALENDLY },
   },
 } satisfies Record<string, HeroVariant>
@@ -72,5 +78,8 @@ export const activeHeroVariant: HeroVariant = heroVariants.governed
 export const heroTrustLine = [
   'Based in Saskatchewan',
   'Human-in-the-loop by design',
-  '4 live products',
+  // Livestockr is not badged 'Live Platform' in flagshipProducts.ts, so
+  // "4 live products" would overstate; this mirrors the Live Products
+  // section's own wording ("live or launching now").
+  '4 products live or launching',
 ]

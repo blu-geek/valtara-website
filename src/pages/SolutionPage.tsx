@@ -69,7 +69,7 @@ function SolutionDetail({
                 rel="noreferrer"
                 variant="primary"
               >
-                Book a Demo
+                {navCta.label}
               </Button>
               <Link to="/#contact" className={buttonClasses('ghost')}>
                 Talk to Us

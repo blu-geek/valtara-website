@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
+import {
+  NO_CONSENT,
+  OPEN_SETTINGS_EVENT,
+  STORAGE_KEY,
+  readStoredConsent,
+  type Consent,
+} from './cookieConsent'
 
-const STORAGE_KEY = 'valtara-cookie-consent'
 const POLICY_URL = 'https://legal.valtara.ai/cookies-policy'
-
-interface Consent {
-  analytics: boolean
-  marketing: boolean
-}
 
 // Accept and Reject share one style on purpose: consent guidance (GDPR /
 // ePrivacy regulators, Quebec Law 25, PIPEDA meaningful-consent guidelines)
@@ -24,7 +25,7 @@ const primaryButton =
 //
 // Layout: on phones it is a slim bar flush to the bottom edge (~56px), kept
 // under the hero's 64px bottom offset so it never covers the H1 or the
-// "Book a Demo" CTA. From md up it is a compact card in the bottom-right
+// hero CTAs. From md up it is a compact card in the bottom-right
 // corner (the desktop hero content sits bottom-left).
 //
 // SSR-safe: renders nothing on the server and on the first client render;
@@ -32,33 +33,56 @@ const primaryButton =
 export function CookieConsentBanner() {
   const [visible, setVisible] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
-  const [consent, setConsent] = useState<Consent>({
-    analytics: true,
-    marketing: true,
-  })
+  // Optional categories start OFF: nothing non-essential is pre-ticked until
+  // the visitor opts in. A returning visitor's stored choice replaces this.
+  const [consent, setConsent] = useState<Consent>(NO_CONSENT)
 
   useEffect(() => {
-    let stored: string | null = null
-    try {
-      stored = localStorage.getItem(STORAGE_KEY)
-    } catch {
-      // storage blocked — treat as no choice made yet
-    }
+    const stored = readStoredConsent()
     // eslint-disable-next-line react-hooks/set-state-in-effect -- must read storage after mount to stay SSR-identical
-    if (!stored) setVisible(true)
+    if (stored) setConsent(stored)
+    else setVisible(true)
+
+    // Footer "Cookie settings" link: reopen the panel showing the current
+    // choice, so withdrawing consent is as easy as giving it.
+    function onOpenSettings() {
+      setConsent(readStoredConsent() ?? NO_CONSENT)
+      setVisible(true)
+      setSettingsOpen(true)
+    }
+    window.addEventListener(OPEN_SETTINGS_EVENT, onOpenSettings)
+    return () => window.removeEventListener(OPEN_SETTINGS_EVENT, onOpenSettings)
   }, [])
 
   function save(choice: Consent) {
+    const previous = readStoredConsent()
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(choice))
     } catch {
       // storage blocked — the choice still applies for this page view
+    }
+    // Withdrawal: GA4 and the chat widget can't be cleanly unloaded once
+    // injected, so reload — ThirdPartyScripts then only loads what the new
+    // choice allows.
+    const withdrawn =
+      (previous?.analytics && !choice.analytics) ||
+      (previous?.marketing && !choice.marketing)
+    if (withdrawn) {
+      window.location.reload()
+      return
     }
     window.dispatchEvent(
       new CustomEvent('valtara-consent-updated', { detail: choice }),
     )
     setVisible(false)
     setSettingsOpen(false)
+  }
+
+  function closeSettings() {
+    setSettingsOpen(false)
+    // Reopened from the footer by a visitor who already chose: closing
+    // without saving shouldn't leave the first-visit bar behind.
+    if (readStoredConsent()) setVisible(false)
   }
 
   if (!visible) return null
@@ -76,7 +100,7 @@ export function CookieConsentBanner() {
               Cookie Settings
             </p>
             <button
-              onClick={() => setSettingsOpen(false)}
+              onClick={closeSettings}
               aria-label="Close cookie settings"
               className="h-8 w-8 rounded-full text-xl leading-none text-white/60 hover:text-white"
             >
@@ -114,10 +138,7 @@ export function CookieConsentBanner() {
             </a>
           </p>
           <div className="mt-4 flex justify-end gap-2">
-            <button
-              onClick={() => setSettingsOpen(false)}
-              className={choiceButton}
-            >
+            <button onClick={closeSettings} className={choiceButton}>
               Cancel
             </button>
             <button onClick={() => save(consent)} className={primaryButton}>

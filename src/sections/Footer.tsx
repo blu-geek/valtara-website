@@ -1,6 +1,7 @@
 import type { ComponentType, SVGProps } from 'react'
 import { Container } from '../components/Container'
 import { TrustStrip } from '../components/TrustStrip'
+import { openCookieSettings } from '../components/cookieConsent'
 import {
   FacebookIcon,
   InstagramIcon,
@@ -100,7 +101,7 @@ const socials: SocialLink[] = [
 export function Footer() {
   return (
     <footer className="bg-black text-white">
-      <div className="h-px w-full bg-gradient-to-r from-transparent via-accent-purple/60 to-transparent" />
+      <div className="via-accent-purple/60 h-px w-full bg-gradient-to-r from-transparent to-transparent" />
       <Container className="py-20">
         <div className="grid gap-12 md:grid-cols-[2fr_1fr_1fr_1fr]">
           <div>
@@ -144,6 +145,20 @@ export function Footer() {
                     </a>
                   </li>
                 ))}
+                {col.heading === 'Navigate' && (
+                  <li>
+                    {/* A button, not a link: it only reopens the consent
+                        panel. Click handler only — nothing browser-only runs
+                        during render, so the SSR markup is unchanged. */}
+                    <button
+                      type="button"
+                      onClick={openCookieSettings}
+                      className="text-left text-sm text-white/70 transition-colors hover:text-white"
+                    >
+                      Cookie settings
+                    </button>
+                  </li>
+                )}
               </ul>
             </div>
           ))}
