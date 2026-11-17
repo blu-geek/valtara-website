@@ -1,5 +1,7 @@
 import type { ComponentType, SVGProps } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
+import { Analytics } from '@vercel/analytics/react'
+import { vercelAnalyticsEnabled } from '../data/analyticsFlags'
 import {
   FacebookIcon,
   InstagramIcon,
@@ -74,6 +76,9 @@ export function PrototypeLayout() {
       <main id="main-content" className="flex-1">
         <Outlet />
       </main>
+      {/* Vercel Web Analytics for the demo prototypes (same switch as the
+          marketing layout). */}
+      {vercelAnalyticsEnabled && <Analytics />}
 
       <footer className="border-t border-border bg-white px-6 py-4">
         <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-black/60">

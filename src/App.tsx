@@ -42,7 +42,7 @@ const InsightArticlePage = lazy(() =>
 
 function PrototypeFallback() {
   return (
-    <div className="flex min-h-[60vh] items-center justify-center text-black/40">
+    <div className="flex min-h-[100vh] items-center justify-center text-black/40 supports-[min-height:100svh]:min-h-svh">
       Loading…
     </div>
   )

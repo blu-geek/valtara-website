@@ -4,6 +4,9 @@ import { Footer } from '../sections/Footer'
 import { CookieConsentBanner } from '../components/CookieConsentBanner'
 import { ThirdPartyScripts } from '../components/ThirdPartyScripts'
 import { ClientOnly } from '../components/ClientOnly'
+import { ConversionTracking } from '../components/ConversionTracking'
+import { Analytics } from '@vercel/analytics/react'
+import { vercelAnalyticsEnabled } from '../data/analyticsFlags'
 
 export function MarketingLayout() {
   return (
@@ -24,6 +27,12 @@ export function MarketingLayout() {
       <ClientOnly>
         <CookieConsentBanner />
         <ThirdPartyScripts />
+        {/* GA4 conversion + AI-referral events (consent-gated, additive). */}
+        <ConversionTracking />
+        {/* Vercel Web Analytics: cookieless page views, independent of GA.
+            Off until VITE_VERCEL_ANALYTICS=true is set in Vercel (after
+            enabling Web Analytics there), so the script never 404s. */}
+        {vercelAnalyticsEnabled && <Analytics />}
       </ClientOnly>
     </>
   )

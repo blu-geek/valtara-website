@@ -39,7 +39,7 @@ export function Hero() {
     // cookie bar (only the trust line may sit behind it); md:pb-44 lifts
     // them above the bottom-right cookie card on tablets, where the card
     // and the left-aligned CTAs share the same horizontal band.
-    <section className="relative flex min-h-[100vh] w-full flex-col justify-end overflow-hidden bg-black supports-[min-height:100svh]:min-h-svh">
+    <section data-track-section="hero" className="relative flex min-h-[100vh] w-full flex-col justify-end overflow-hidden bg-black supports-[min-height:100svh]:min-h-svh">
       {/* Slideshow layer (future HLS video slot) */}
       {slides.map((src, i) => (
         <img
