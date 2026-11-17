@@ -153,7 +153,12 @@ export function Footer() {
           <TrustStrip />
         </div>
 
-        <p className="mt-8 text-center text-sm text-white/50">
+        {/* Year is baked in at build time; suppress the mismatch if a
+            visitor's clock has rolled into a new year since the deploy. */}
+        <p
+          className="mt-8 text-center text-sm text-white/50"
+          suppressHydrationWarning
+        >
           © {new Date().getFullYear()}. Valtara Inc. All Rights Reserved.
         </p>
       </Container>

@@ -32,11 +32,14 @@ export function FaqAccordion() {
                 />
               </svg>
             </button>
-            {isOpen && (
-              <p className="px-5 pb-5 text-sm leading-relaxed text-black/70">
-                {item.answer}
-              </p>
-            )}
+            {/* Always rendered (hidden when closed) so every answer is in
+                the static HTML that non-JS crawlers read. */}
+            <p
+              hidden={!isOpen}
+              className="px-5 pb-5 text-sm leading-relaxed text-black/70"
+            >
+              {item.answer}
+            </p>
           </GlowCard>
         )
       })}

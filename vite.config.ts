@@ -24,6 +24,9 @@ function stripDraftInsights(): Plugin {
 }
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [stripDraftInsights(), react(), tailwindcss()],
-})
+  // The SSR bundle (src/entry-server.tsx -> dist-ssr/, used only by
+  // scripts/prerender.mjs) doesn't need a second copy of public/.
+  build: { copyPublicDir: !isSsrBuild },
+}))

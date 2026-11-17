@@ -48,9 +48,12 @@ function PrototypeFallback() {
   )
 }
 
-function App() {
+// The route tree, without a router. App wraps it in BrowserRouter for the
+// client; src/entry-server.tsx wraps it in StaticRouter so the same tree is
+// rendered to static HTML at build time (see scripts/prerender.mjs).
+export function AppRoutes() {
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
       <Routes>
         <Route element={<MarketingLayout />}>
@@ -104,6 +107,14 @@ function App() {
           />
         </Route>
       </Routes>
+    </>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
     </BrowserRouter>
   )
 }

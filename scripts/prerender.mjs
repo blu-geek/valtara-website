@@ -1,51 +1,52 @@
-// Prerenders static HTML for every public marketing route so social
-// crawlers (LinkedIn, X, Facebook, Slack) get correct per-page title,
-// description, and image — those crawlers don't execute JS, so without
-// this every shared URL fell back to whatever vercel.json's catch-all
-// rewrite serves (dist/index.html — the homepage's tags, always).
+// Prerenders every public marketing route to static HTML: per-route meta
+// (title, description, canonical, Open Graph / Twitter image) in <head>,
+// and the fully rendered React page inside <div id="root">.
 //
-// This mirrors each route's useMeta() call (see src/pages/*.tsx and
-// src/data/{innovativeSolutions,prototypeLandings}.ts) as a static table
-// below, rather than booting a real browser to read them out of the DOM —
-// a prior version did that via Playwright + `vite preview`, but Vercel's
-// build container has no OS-level shared libraries for Chromium to launch
-// (no apt/root access to install them), so that approach only ever worked
-// locally. This version has zero runtime dependencies beyond Node itself,
-// so it can't fail that way. Keep this table in sync with the source
-// useMeta() calls per the contract noted in src/hooks/useMeta.ts.
+// Why: social unfurlers (LinkedIn, X, Facebook, Slack) and AI crawlers
+// (GPTBot, ClaudeBot, PerplexityBot) don't execute JS. Without this, every
+// route was meta tags around an empty #root, so the homepage had no
+// readable content for them.
 //
-// Runs as part of `npm run build` (see package.json) — Vercel's static
-// file serving checks the filesystem before applying vercel.json's SPA
-// rewrite, so these prerendered files take priority for their exact paths;
-// every other path (prototypes, unknown routes) still falls through to the
-// client-rendered index.html as before.
+// How: `npm run build` also compiles src/entry-server.tsx with
+// `vite build --ssr` into dist-ssr/. This script imports that bundle and
+// renders each route with react-dom/static in plain Node — no browser. (A
+// prior version used Playwright + `vite preview`, but Vercel's build
+// container has no OS-level shared libraries for Chromium to launch, so
+// that only ever worked locally. This approach needs nothing beyond Node.)
+// src/main.tsx then hydrates the markup (hydrateRoot) when the
+// data-ssr-route stamp on #root matches the URL being viewed.
 //
-// /insights is the one section that also gets its BODY prerendered, so AI
-// crawlers (GPTBot, ClaudeBot, PerplexityBot — none run JS) can read and
-// quote the articles. The article text is rendered as semantic HTML
-// *inside* <div id="root">. That's safe with the client app as written:
-// src/main.tsx uses createRoot(), not hydrateRoot(), and createRoot clears
-// whatever is already in the container on its first commit — so the static
-// markup is what crawlers and no-JS visitors see, and React simply replaces
-// it on mount (no hydration-mismatch risk, no change to main.tsx). The data
-// comes from src/data/insights.json, the same file the React pages import;
-// isPublished() and parseInline() below mirror src/data/insights.ts.
-// Drafts (draft: true) are skipped entirely: no HTML, no sitemap entry.
-// The sitemap (public/sitemap.xml, copied to dist by Vite) gets the
-// /insights URLs appended here, so it stays in step with what's published.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+// Content comes from the React components themselves, so copy changes in
+// src/ flow into the static HTML automatically. Meta still comes from the
+// PAGES table below, which mirrors each route's useMeta() call (see
+// src/pages/*.tsx and src/data/{innovativeSolutions,prototypeLandings}.ts)
+// — keep the two in sync per the contract in src/hooks/useMeta.ts. The
+// script fails the build if a route from entry-server's publicRoutes has no
+// meta here (or vice versa), so a new route can't ship half-prerendered.
+//
+// Vercel's static file serving checks the filesystem before applying
+// vercel.json's rewrite, so these files take priority for their exact
+// paths. Every other path (the /suites/* prototypes, unknown routes) is
+// rewritten to dist/spa.html — the untouched empty-#root shell — and
+// client-rendered as before.
+//
+// /insights: published articles also get Article JSON-LD. Drafts
+// (draft: true) are skipped entirely — no HTML, no sitemap entry.
+// dist/sitemap.xml is generated here from the same route list.
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)))
 const DIST = join(ROOT, 'dist')
 const TEMPLATE_PATH = join(DIST, 'index.html')
+const SPA_SHELL_PATH = join(DIST, 'spa.html')
+const SSR_ENTRY = join(ROOT, 'dist-ssr', 'entry-server.js')
 
 const SITE_URL = 'https://valtara.ai'
 const DEFAULT_IMAGE = '/og-image.jpg'
 const INSIGHTS_PATH = join(ROOT, 'src', 'data', 'insights.json')
 const SITEMAP_PATH = join(DIST, 'sitemap.xml')
-const PODCAST_URL = 'https://open.spotify.com/show/5QlCRINKbLxHgqUl51esZe'
 
 const PAGES = [
   {
@@ -148,7 +149,7 @@ function metaFor(page) {
   }
 }
 
-function renderPage(template, head, page = {}) {
+function renderPage(template, head, page, body) {
   let out = template
   out = out.replace(/<title>.*?<\/title>/s, `<title>${head.title}</title>`)
   out = replaceTag(out, /<meta\s+name="description"[^>]*>/, head.description)
@@ -177,82 +178,27 @@ function renderPage(template, head, page = {}) {
     const json = JSON.stringify(page.jsonLd).replace(/</g, '\\u003c')
     out = out.replace(
       '</head>',
-      `    <script type="application/ld+json">${json}</script>\n  </head>`,
+      () => `    <script type="application/ld+json">${json}</script>\n  </head>`,
     )
   }
-  if (page.body) {
-    out = out.replace('<div id="root"></div>', `<div id="root">${page.body}</div>`)
+  if (!out.includes('<div id="root"></div>')) {
+    throw new Error('dist/index.html has no empty <div id="root"></div> to fill')
   }
+  out = out.replace(
+    '<div id="root"></div>',
+    // Function replacement: rendered markup may contain "$&"-style patterns.
+    () => `<div id="root" data-ssr-route="${escapeHtml(page.route)}">${body}</div>`,
+  )
   return out
 }
 
 // ---------------------------------------------------------------------------
-// Insights: static article bodies, Article JSON-LD, sitemap entries
+// Insights: per-article meta + Article JSON-LD (bodies come from SSR)
 // ---------------------------------------------------------------------------
 
 // Mirrors isPublished() in src/data/insights.ts.
 function isPublished(insight) {
   return !insight.draft
-}
-
-// Mirrors parseInline() in src/data/insights.ts: [text](https://url) links.
-const LINK_PATTERN = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g
-
-function inlineHtml(paragraph) {
-  let out = ''
-  let last = 0
-  for (const match of paragraph.matchAll(LINK_PATTERN)) {
-    out += escapeHtml(paragraph.slice(last, match.index))
-    out += `<a href="${escapeHtml(match[2])}" target="_blank" rel="noreferrer" class="text-brand-blue underline">${escapeHtml(match[1])}</a>`
-    last = match.index + match[0].length
-  }
-  return out + escapeHtml(paragraph.slice(last))
-}
-
-function formatDate(date) {
-  return new Date(`${date}T00:00:00Z`).toLocaleDateString('en-CA', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    timeZone: 'UTC',
-  })
-}
-
-// Minimal site chrome for the no-JS view: a way home and a way back.
-const STATIC_HEADER = `<header class="bg-black px-4 py-4 text-white"><a href="/" class="font-heading text-lg">Valtara AI</a> <span aria-hidden="true">·</span> <a href="/insights" class="text-brand-blue">Insights</a></header>`
-const STATIC_FOOTER = `<footer class="bg-black px-4 py-8 text-sm text-white/60"><p>Valtara AI · <a href="mailto:info@valtara.ai">info@valtara.ai</a> · <a href="/">valtara.ai</a></p></footer>`
-
-function insightsIndexBody(published) {
-  const list =
-    published.length === 0
-      ? `<div class="border-border rounded-2xl border p-8"><h2 class="text-2xl">The first articles are in review.</h2><p class="mt-3 text-black/70">Until they publish, hear the same thinking on <a href="${PODCAST_URL}" target="_blank" rel="noreferrer" class="text-brand-blue underline">Cognitive Code</a>, the Valtara AI podcast.</p></div>`
-      : `<ul class="divide-border divide-y">${published
-          .map(
-            (insight) =>
-              `<li class="py-8 first:pt-0"><article><time datetime="${insight.date}" class="text-sm text-black/50">${formatDate(insight.date)}</time><h2 class="mt-2 text-2xl leading-snug"><a href="/insights/${insight.slug}">${escapeHtml(insight.title)}</a></h2><p class="mt-3 text-black/70">${escapeHtml(insight.description)}</p></article></li>`,
-          )
-          .join('')}</ul>`
-
-  return `${STATIC_HEADER}<main id="main-content"><section class="bg-black py-28 text-white md:py-36"><div class="mx-auto max-w-3xl px-4"><span class="font-body text-brand-blue text-sm tracking-wide uppercase">Insights</span><h1 class="mt-4 text-[45.28px] leading-[47.09px]">AI adoption, with the sources attached</h1><p class="mt-6 text-lg leading-relaxed text-white/70">Short, sourced analysis on how organizations actually adopt AI, from the team that builds it. Every statistic links to its source. No invented case studies.</p></div></section><section class="bg-white py-24"><div class="mx-auto max-w-3xl px-4">${list}</div></section></main>${STATIC_FOOTER}`
-}
-
-function insightArticleBody(insight) {
-  const sections = insight.sections
-    .map(
-      (section) =>
-        `<section class="mt-12 first:mt-0"><h2 class="text-3xl leading-tight">${escapeHtml(section.heading)}</h2>${section.paragraphs
-          .map((p) => `<p class="mt-4 leading-relaxed text-black/80">${inlineHtml(p)}</p>`)
-          .join('')}</section>`,
-    )
-    .join('')
-  const sources = insight.sources
-    .map(
-      (source) =>
-        `<li><a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer" class="text-brand-blue underline">${escapeHtml(source.label)}</a></li>`,
-    )
-    .join('')
-
-  return `${STATIC_HEADER}<main id="main-content"><article><header class="bg-black py-28 text-white md:py-36"><div class="mx-auto max-w-3xl px-4"><a href="/insights" class="font-body text-brand-blue text-sm tracking-wide uppercase">Insights</a><h1 class="mt-4 text-[45.28px] leading-[47.09px]">${escapeHtml(insight.title)}</h1><p class="mt-6 text-lg leading-relaxed text-white/70">${escapeHtml(insight.description)}</p><p class="mt-6 text-sm text-white/50">By <span>${escapeHtml(insight.author)}</span> · <time datetime="${insight.date}">${formatDate(insight.date)}</time></p></div></header><section class="bg-white py-24"><div class="mx-auto max-w-3xl px-4">${sections}<section class="border-border mt-16 border-t pt-10"><h2 class="text-2xl">Sources</h2><ol class="mt-4 list-decimal space-y-2 pl-5 text-sm text-black/70">${sources}</ol></section><p class="mt-16"><a href="/insights" class="text-brand-blue underline">← All insights</a></p></div></section></article></main>${STATIC_FOOTER}`
 }
 
 function articleJsonLd(insight) {
@@ -289,33 +235,49 @@ function insightsPages(published) {
       title: 'Insights | Valtara AI',
       description:
         'Short, sourced analysis on how organizations actually adopt AI, from the team that builds it. Every statistic links to its source.',
-      body: insightsIndexBody(published),
+      sitemap: { changefreq: 'weekly', priority: '0.7' },
     },
     ...published.map((insight) => ({
       route: `/insights/${insight.slug}`,
       title: `${insight.title} | Valtara AI`,
       description: insight.description,
       ogType: 'article',
-      body: insightArticleBody(insight),
       jsonLd: articleJsonLd(insight),
+      sitemap: {
+        lastmod: insight.updated ?? insight.date,
+        changefreq: 'monthly',
+        priority: '0.6',
+      },
     })),
   ]
 }
 
-function updateSitemap(published) {
-  const entries = [
-    `  <url>\n    <loc>${SITE_URL}/insights</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n  </url>`,
-    ...published.map(
-      (insight) =>
-        `  <url>\n    <loc>${SITE_URL}/insights/${insight.slug}</loc>\n    <lastmod>${insight.updated ?? insight.date}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>`,
-    ),
-  ]
-  const sitemap = readFileSync(SITEMAP_PATH, 'utf-8')
+// ---------------------------------------------------------------------------
+// Sitemap: one <url> per prerendered route
+// ---------------------------------------------------------------------------
+
+// Kept apart from PAGES so that table stays a pure mirror of useMeta().
+function sitemapHintsFor(route) {
+  if (route === '/') return { changefreq: 'weekly', priority: '1.0' }
+  if (route === '/demos') return { changefreq: 'weekly', priority: '0.8' }
+  if (route.startsWith('/solutions/')) return { changefreq: 'monthly', priority: '0.8' }
+  return { changefreq: 'monthly', priority: '0.7' }
+}
+
+function writeSitemap(pages) {
+  const entries = pages.map((page) => {
+    const hints = page.sitemap ?? sitemapHintsFor(page.route)
+    const lines = [`    <loc>${SITE_URL}${page.route}</loc>`]
+    if (hints.lastmod) lines.push(`    <lastmod>${hints.lastmod}</lastmod>`)
+    lines.push(`    <changefreq>${hints.changefreq}</changefreq>`)
+    lines.push(`    <priority>${hints.priority}</priority>`)
+    return `  <url>\n${lines.join('\n')}\n  </url>`
+  })
   writeFileSync(
     SITEMAP_PATH,
-    sitemap.replace('</urlset>', `${entries.join('\n')}\n</urlset>`),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`,
   )
-  console.log(`sitemap: appended ${entries.length} /insights URL(s) -> dist/sitemap.xml`)
+  console.log(`sitemap: ${entries.length} URL(s) -> dist/sitemap.xml`)
 }
 
 function outputPathFor(route) {
@@ -323,22 +285,42 @@ function outputPathFor(route) {
   return join(DIST, route.replace(/^\//, ''), 'index.html')
 }
 
-function main() {
+async function main() {
+  const { render, publicRoutes } = await import(pathToFileURL(SSR_ENTRY).href)
   const template = readFileSync(TEMPLATE_PATH, 'utf-8')
+  // Untouched client shell for routes that aren't prerendered (vercel.json
+  // rewrites everything else here).
+  copyFileSync(TEMPLATE_PATH, SPA_SHELL_PATH)
+
   const published = JSON.parse(readFileSync(INSIGHTS_PATH, 'utf-8'))
     .filter(isPublished)
     .sort((a, b) => b.date.localeCompare(a.date))
+  const pages = [...PAGES, ...insightsPages(published)]
 
-  for (const page of [...PAGES, ...insightsPages(published)]) {
-    const head = metaFor(page)
-    const rendered = renderPage(template, head, page)
+  // The app's route list and the meta table must agree exactly.
+  const metaRoutes = new Set(pages.map((page) => page.route))
+  const appRoutes = new Set(publicRoutes)
+  const missingMeta = publicRoutes.filter((route) => !metaRoutes.has(route))
+  const notInApp = pages.map((p) => p.route).filter((route) => !appRoutes.has(route))
+  if (missingMeta.length || notInApp.length) {
+    throw new Error(
+      `prerender route mismatch — no meta in PAGES for: [${missingMeta.join(', ')}]; ` +
+        `in PAGES but not a public app route: [${notInApp.join(', ')}]`,
+    )
+  }
+
+  for (const page of pages) {
+    const body = await render(page.route)
+    const rendered = renderPage(template, metaFor(page), page, body)
     const outPath = outputPathFor(page.route)
     mkdirSync(dirname(outPath), { recursive: true })
     writeFileSync(outPath, rendered)
-    console.log(`prerendered ${page.route} -> ${outPath.replace(ROOT + '/', '')}`)
+    console.log(
+      `prerendered ${page.route} -> ${outPath.replace(ROOT + '/', '')} (${(body.length / 1024).toFixed(1)} KB markup)`,
+    )
   }
 
-  updateSitemap(published)
+  writeSitemap(pages)
 }
 
-main()
+await main()

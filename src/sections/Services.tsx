@@ -3,7 +3,41 @@ import { SectionHeading } from '../components/SectionHeading'
 import { Button } from '../components/Button'
 import { GlowCard } from '../components/GlowCard'
 import { OfferingsCarousel } from '../components/OfferingsCarousel'
+import { JsonLd } from '../components/JsonLd'
 import { services } from '../data/services'
+
+// Service JSON-LD for the three advisory practices, built only from the
+// copy rendered below (src/data/services.ts). Deliberately no ratings,
+// reviews, prices, or certifications — nothing the page doesn't say.
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@graph': services.map((service) => ({
+    '@type': 'Service',
+    '@id': `https://valtara.ai/#services-${service.id}`,
+    name: service.name,
+    serviceType: service.name,
+    slogan: service.tagline,
+    description: service.description,
+    url: `https://valtara.ai/#services-${service.id}`,
+    provider: {
+      '@type': 'Organization',
+      name: 'Valtara AI',
+      url: 'https://valtara.ai',
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: `${service.name} offerings`,
+      itemListElement: service.offerings.map((offering) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: offering.title,
+          description: offering.description,
+        },
+      })),
+    },
+  })),
+}
 
 // Credential framing is deliberately institutional, not personal — same
 // principle as the Footer trust strip (real AWS/GCP certifications stated
@@ -13,6 +47,7 @@ import { services } from '../data/services'
 export function Services() {
   return (
     <section id="services" className="bg-surface py-32">
+      <JsonLd data={serviceSchema} />
       <Container>
         <SectionHeading
           eyebrow="Advisory Services"
