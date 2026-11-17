@@ -1,0 +1,76 @@
+// Homepage hero copy. Three variants, one active.
+// Rules: H1 ≤ 9 words, subhead ≤ 30 words, facts only (no certifications,
+// client counts or metrics). Swap `activeHeroVariant` to test another angle.
+// If you change the active variant, update the homepage meta title/description
+// in index.html and the '/' entry of PAGES in scripts/prerender.mjs to match.
+
+export interface HeroCta {
+  label: string
+  href: string
+}
+
+export interface HeroVariant {
+  id: string
+  eyebrow: string
+  headline: string
+  subhead: string
+  primaryCta: HeroCta
+  secondaryCta: HeroCta
+}
+
+const START_HERE = '/#start-here'
+const CALENDLY = 'https://www.calendly.com/f_o/30min'
+
+export const heroVariants = {
+  // A — Governance angle. One buyer: regulated Canadian businesses (finance,
+  // health, agriculture) who can't ship AI without oversight. Leads with what
+  // makes Valtara different (governed, human-in-the-loop, CPMAI) and walks the
+  // buyer down the entry ladder: diagnostic → pilot → production.
+  governed: {
+    id: 'governed',
+    eyebrow: 'For regulated Canadian businesses',
+    headline: 'Governed AI agents, from readiness to production.',
+    subhead:
+      'Start with a two-week readiness diagnostic. Prove value in a 30-day pilot. Scale on the CPMAI lifecycle, human-in-the-loop by design.',
+    primaryCta: { label: 'Start with a Readiness Diagnostic', href: START_HERE },
+    secondaryCta: { label: 'Book a 30-min call', href: CALENDLY },
+  },
+
+  // B — SME "start small, prove value" angle. One buyer: the Canadian SME
+  // owner who hasn't adopted AI yet (~81% per StatCan Q2 2026) because time and
+  // skills are short. Names the barrier, then offers the low-risk first step.
+  startSmall: {
+    id: 'startSmall',
+    eyebrow: 'For Canadian small and mid-sized businesses',
+    headline: 'Start small. Prove value in 30 days.',
+    subhead:
+      "Most Canadian businesses haven't adopted AI. Time and skills are the blockers. We bring both: a two-week readiness diagnostic, then a pilot scoped to one measurable outcome.",
+    primaryCta: { label: 'See the Diagnostic and Pilot', href: START_HERE },
+    secondaryCta: { label: 'Book a 30-min call', href: CALENDLY },
+  },
+
+  // C — Outcome / agent angle. One buyer: the operator or exec tired of AI
+  // demos who wants P&L impact. Rejects "AI potential", positions agentic
+  // workflows tied to a measurable outcome, and borrows credibility from the
+  // four products Valtara already runs.
+  outcome: {
+    id: 'outcome',
+    eyebrow: 'Agentic workflows, measured in outcomes',
+    headline: 'Stop buying AI potential. Ship measurable outcomes.',
+    subhead:
+      'We design, build and govern agentic workflows tied to one measurable outcome, the same way we run our own four live products. Human-in-the-loop by design.',
+    primaryCta: { label: 'Start with a Readiness Diagnostic', href: START_HERE },
+    secondaryCta: { label: 'Book a 30-min call', href: CALENDLY },
+  },
+} satisfies Record<string, HeroVariant>
+
+// A is active: it names the buyer and the differentiator in one line, matches
+// the audit's recommended direction, and maps 1:1 to the Start Here offers.
+export const activeHeroVariant: HeroVariant = heroVariants.governed
+
+// Optional trust line under the CTAs. True facts only.
+export const heroTrustLine = [
+  'Based in Saskatchewan',
+  'Human-in-the-loop by design',
+  '4 live products',
+]

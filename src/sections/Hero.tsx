@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Button } from '../components/Button'
+import { activeHeroVariant as hero, heroTrustLine } from '../data/hero'
 
 // The live site's interactive-hero gallery images, crossfading with a slow
 // Ken Burns zoom as the stand-in for the deferred HLS video background.
@@ -54,25 +55,30 @@ export function Hero() {
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
 
       {/* Bottom-left hero content */}
-      <div className="absolute bottom-16 left-4 max-w-2xl text-white sm:left-8 lg:left-16">
-        <h1 className="text-5xl leading-tight sm:text-6xl lg:text-[90.4px] lg:leading-[94px]">
-          Unleashing the Power of AI
-        </h1>
-        <p className="mt-6 max-w-xl text-white/80">
-          Our Human-in-the-Loop smart and scalable AI systems with a culture of
-          compliance, explainability and precision is a blueprint for every
-          solution tailored to your use case regardless of domain.
+      <div className="absolute bottom-16 left-4 right-4 max-w-2xl text-white lg:max-w-4xl sm:left-8 lg:left-16">
+        <p className="mb-4 text-sm uppercase tracking-[0.18em] text-white/70">
+          {hero.eyebrow}
         </p>
-        <div className="mt-8">
+        <h1 className="text-[2.5rem] leading-[1.1] sm:text-6xl sm:leading-tight lg:text-[90.4px] lg:leading-[94px]">
+          {hero.headline}
+        </h1>
+        <p className="mt-6 max-w-xl text-white/80">{hero.subhead}</p>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <Button href={hero.primaryCta.href} variant="primary">
+            {hero.primaryCta.label}
+          </Button>
           <Button
-            href="https://www.calendly.com/f_o/30min"
+            href={hero.secondaryCta.href}
             target="_blank"
             rel="noreferrer"
-            variant="primary"
+            variant="ghost"
           >
-            Book a Demo
+            {hero.secondaryCta.label}
           </Button>
         </div>
+        <p className="mt-6 text-sm text-white/60">
+          {heroTrustLine.join(' · ')}
+        </p>
       </div>
     </section>
   )

@@ -51,9 +51,9 @@ const SITEMAP_PATH = join(DIST, 'sitemap.xml')
 const PAGES = [
   {
     route: '/',
-    title: 'Valtara AI | Enterprise AI Solutions & Automation Platform',
+    title: 'Valtara AI | Governed AI for Regulated Canadian Businesses',
     description:
-      "Transform your business with Valtara's enterprise AI solutions. Streamline operations, enhance productivity, and drive growth with intelligent automation.",
+      'Governed AI agents for regulated Canadian businesses. Start with a two-week readiness diagnostic, prove value in a 30-day pilot, scale human-in-the-loop.',
   },
   {
     route: '/demos',
