@@ -27,14 +27,13 @@ export function Faq() {
       <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       <Container className="max-w-3xl text-center">
         <p className="text-brand-blue text-sm tracking-wide uppercase">
-          Discover the future of AI
+          FAQs
         </p>
         <h2 className="mt-4 text-[45.28px] leading-[47.09px]">
-          Grow Smarter with AI
+          Common Questions
         </h2>
         <p className="mt-6 text-black/70">
-          Explore how our AI solutions can revolutionize your operations,
-          enhance productivity, and drive innovation.
+          Straight answers on how we work and what we build.
         </p>
         <FaqAccordion />
         <div className="mt-10 flex justify-center">

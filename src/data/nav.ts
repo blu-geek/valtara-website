@@ -22,7 +22,7 @@ export interface NavMenu {
 // instead of the audited placeholder items.
 export const navMenus: NavMenu[] = [
   {
-    label: 'Services',
+    label: 'Advisory',
     groups: [
       {
         heading: 'Advisory Services',
@@ -68,26 +68,27 @@ export const navMenus: NavMenu[] = [
     ],
   },
   {
-    label: 'Discover',
+    label: 'Products',
     groups: [
       {
-        heading: 'Sectors',
+        heading: 'Live Products',
+        href: '/#products',
         items: [
           {
-            label: 'Health',
+            label: 'Curanatics (Health)',
             description:
               'Mental health & neuropsychiatric care across Africa — telepsychiatry, AI screening, and real-time translation.',
             href: 'https://curanatics.com',
             external: true,
           },
           {
-            label: 'Finance',
+            label: 'FinSyt (Finance)',
             description: 'AI-driven KYC, Fraud Detection, and Risk Assessment.',
             href: 'https://finsyt.valtara.ai',
             external: true,
           },
           {
-            label: 'Estate Planning',
+            label: 'Bequesta (Estate Planning)',
             description:
               'Outreach Engine, AI Qualification and Email Generation, Personalized Video and CRM Integration.',
             href: 'https://bequesta.ca',
@@ -98,7 +99,7 @@ export const navMenus: NavMenu[] = [
     ],
   },
   {
-    label: 'Explore',
+    label: 'Resources',
     groups: [
       {
         heading: 'Knowledge Hub',
@@ -111,8 +112,8 @@ export const navMenus: NavMenu[] = [
             external: true,
           },
           {
-            label: 'Interactive',
-            description: 'Experience our demos.',
+            label: 'Demos',
+            description: 'Try the AI agents and reference builds we have shipped.',
             href: '/demos',
           },
         ],

@@ -1,14 +1,11 @@
 import { useMeta } from '../hooks/useMeta'
 import { Hero } from '../sections/Hero'
-import { InnovativeSolutions } from '../sections/InnovativeSolutions'
 import { Services } from '../sections/Services'
 import { FlagshipProducts } from '../sections/FlagshipProducts'
-import { Industries } from '../sections/Industries'
 import { EnterpriseAnalytics } from '../sections/EnterpriseAnalytics'
 import { ProductSuites } from '../sections/ProductSuites'
 import { ThinkBuildShip } from '../sections/ThinkBuildShip'
 import { WhyWeDiffer } from '../sections/WhyWeDiffer'
-import { FeatureGrid } from '../sections/FeatureGrid'
 import { Testimonial } from '../sections/Testimonial'
 import { EnablementTestimonial } from '../sections/EnablementTestimonial'
 import { CtaBlock } from '../sections/CtaBlock'
@@ -26,16 +23,13 @@ export function HomePage() {
   return (
     <>
       <Hero />
-      <InnovativeSolutions />
       <Services />
       <EnablementTestimonial />
       <FlagshipProducts />
-      <Industries />
-      <EnterpriseAnalytics />
       <ProductSuites />
+      <EnterpriseAnalytics />
       <ThinkBuildShip />
       <WhyWeDiffer />
-      <FeatureGrid />
       <Testimonial />
       <CtaBlock />
       <Faq />

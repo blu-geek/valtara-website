@@ -66,7 +66,11 @@ export function EnterpriseAnalytics() {
         className="pointer-events-none absolute top-0 left-1/4 h-96 w-96 -translate-y-1/2 rounded-full bg-accent-purple/20 blur-3xl"
       />
       <Container className="relative">
-        <SectionHeading title="Discover our AI-driven solutions" />
+        <SectionHeading
+          eyebrow="Capabilities"
+          title="What We Build"
+          description="The three capabilities behind every Valtara product and agent. Open one for the detail, or read the full page."
+        />
         <div className="mt-16 grid gap-8 lg:grid-cols-2">
           <div
             id={lead.id}

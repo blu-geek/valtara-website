@@ -2,9 +2,9 @@ import { Container } from '../components/Container'
 import { Button } from '../components/Button'
 
 const bullets = [
-  'Craft smart solutions effortlessly.',
-  'Integrate seamlessly with leading platforms.',
-  'Boost efficiency with ease.',
+  'Bring the workflow or product idea you have in mind.',
+  'We scope it against our Think · Build · Ship process.',
+  'You leave with a clear next step: build, advise, or neither.',
 ]
 
 export function CtaBlock() {
@@ -22,7 +22,7 @@ export function CtaBlock() {
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
             <h2 className="text-[45.28px] leading-[47.09px]">
-              Unlock AI's Potential
+              Bring Us the Problem
             </h2>
             <ul className="mt-8 flex flex-col gap-2 text-white/70">
               {bullets.map((line) => (
@@ -39,7 +39,7 @@ export function CtaBlock() {
                 Book a Demo
               </Button>
               <Button href="#contact" variant="ghost">
-                Contact Sales
+                Contact Us
               </Button>
             </div>
           </div>

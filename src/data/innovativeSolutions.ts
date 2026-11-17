@@ -45,42 +45,6 @@ export const cpmaiPhases = [
   'Model Operationalization',
 ]
 
-// Copy per audit/site-audit.md — "Innovative AI Solutions block" (verbatim,
-// including the per-card eyebrows from the original sticky-fold section).
-// Images ported from the live site's Webflow CDN (audit follow-up).
-// Each card navigates to its capability's /solutions page (shared with the
-// Enterprise AI / Workflow / Predictive trio below).
-export const innovativeSolutions: SolutionCard[] = [
-  {
-    title: 'Transforming Business with AI',
-    eyebrow: 'Innovative AI Solutions',
-    body: 'Your systems already hold the answer — we build the AI that finds it, automates around it, and turns it into growth.',
-    cta: 'Explore',
-    href: '/solutions/enterprise-ai',
-    image: '/images/solutions/command-centre.avif',
-    imageAlt: 'A futuristic command centre',
-  },
-  {
-    title: 'Revolutionize Your Workflow',
-    eyebrow: 'Cutting-Edge Technology',
-    body: 'Leverage AI to automate tasks and unlock new efficiencies in your business processes.',
-    cta: 'Engage',
-    href: '/solutions/workflow-automation',
-    tag: 'Think | Build | Ship',
-    image: '/images/solutions/holographic-phone.avif',
-    imageAlt: 'A holographic phone',
-  },
-  {
-    title: 'Predictive Analytics for Success',
-    eyebrow: 'AI-Driven Insights',
-    body: 'Harness the power of data to make informed decisions and stay ahead of the competition.',
-    cta: 'Delve',
-    href: '/solutions/predictive-analytics',
-    image: '/images/solutions/futuristic-office.avif',
-    imageAlt: 'A futuristic office',
-  },
-]
-
 // Copy per audit — "Enterprise AI / Analytics block". Original photos
 // restored (per Francis — the idea was never to remove them). Each card's
 // CTA ("Explore now"/"Find out more"/"Start today") opens a detail modal

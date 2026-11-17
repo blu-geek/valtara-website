@@ -12,13 +12,22 @@ export interface ProductSuite {
   imageAlt: string
   /** Industries this demo serves — chips on the /demos page. */
   industries: string[]
-  /** Shown in the slimmed homepage marquee (full list lives at /demos). */
-  featured?: boolean
+  /** Homepage position (1 = first). Only set for the short "AI agents &
+   *  automations" sample — the full list lives at /demos. */
+  featured?: number
+  /** Short agent-framed pitch used on the homepage card instead of the
+   *  long product description. */
+  summary?: string
+  /** Demo site is down — shown on /demos without a link, never featured,
+   *  and filtered out of "see it in action" lists. */
+  unavailable?: boolean
 }
 
-/** The subset shown in the homepage marquee — the full set lives at /demos. */
+/** The homepage sample (in `featured` order) — the full set lives at /demos. */
 export function featuredSuites(): ProductSuite[] {
-  return productSuites.filter((suite) => suite.featured)
+  return productSuites
+    .filter((suite) => suite.featured && !suite.unavailable)
+    .sort((a, b) => (a.featured ?? 0) - (b.featured ?? 0))
 }
 
 // Copy per audit/site-audit.md — "Product Suites" section (verbatim; two
@@ -40,7 +49,9 @@ export const productSuites: ProductSuite[] = [
       'An advanced conversational AI system that handles both inbound and outbound communication across multiple channels, delivering natural language understanding and precise responses for seamless customer service, sales support, and internal communications',
     href: 'https://omni.valtara.ai',
     industries: ['Customer Service', 'Sales & Outreach', 'Enterprise Communications'],
-    featured: true,
+    featured: 1,
+    summary:
+      'A conversational AI agent that handles inbound and outbound conversations across multiple channels, for customer service, sales support, and internal communications.',
   },
   {
     name: 'Valt HR Suite',
@@ -50,7 +61,8 @@ export const productSuites: ProductSuite[] = [
       'A complete human resources management solution that streamlines recruitment, onboarding, performance reviews, and talent development through intelligent automation, predictive analytics, and personalized employee experiences.',
     href: 'https://hr-suite.valtara.ai',
     industries: ['Human Resources', 'Recruitment', 'Professional Services'],
-    featured: true,
+    // Demo site timing out (verified 2026-11-17) — no link until it's back.
+    unavailable: true,
   },
   {
     name: 'Valt Legal Suite',
@@ -60,7 +72,6 @@ export const productSuites: ProductSuite[] = [
       'An intelligent legal operations platform that automates document review, contract analysis, and compliance monitoring while providing case management tools and predictive insights to optimize legal strategy and resource allocation.',
     href: 'https://legaly.valtara.ai',
     industries: ['Legal', 'Compliance', 'Professional Services'],
-    featured: true,
   },
   {
     name: 'Valt LMs',
@@ -79,7 +90,9 @@ export const productSuites: ProductSuite[] = [
       'An AI-powered fleet management solution, maintenance and demand forecasting platform using predictive analytics with a dedicated multi-channel omni-agent which automates requests to achieve cost savings along with real-time sync for channel conflict resolution',
     href: 'https://fleet.valtara.ai',
     industries: ['Logistics', 'Field Services', 'Distribution'],
-    featured: true,
+    featured: 3,
+    summary:
+      'An automation agent for fleet operations: it forecasts maintenance and demand, and fields service requests across channels so dispatch stays in sync.',
   },
   {
     name: 'Valtara Insights',
@@ -119,7 +132,9 @@ export const productSuites: ProductSuite[] = [
       'A comprehensive 100% on-prem document intelligence with enterprise-grade capabilities powered by secure advanced AI, compliant AI assistance, and smart document analysis for organizations. Enterprise-ready with a SharePoint integration and RBAC',
     href: 'https://intellidoc.valtara.ai',
     industries: ['Document Intelligence', 'Government & Public Sector', 'Enterprise'],
-    featured: true,
+    featured: 2,
+    summary:
+      'A document AI agent that reads, searches, and answers questions across your contracts and records, deployed fully on-prem with SharePoint integration and role-based access.',
   },
   {
     name: 'Valt Realtor Suite',
@@ -129,6 +144,5 @@ export const productSuites: ProductSuite[] = [
       'A sophisticated real estate platform that combines market analysis, client matching algorithms, and automated marketing tools to streamline property transactions, optimize pricing strategies, and enhance client relationship management.',
     href: 'https://realtor.valtara.ai',
     industries: ['Real Estate', 'Property Management', 'Brokerages'],
-    featured: true,
   },
 ]
