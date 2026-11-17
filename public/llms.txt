@@ -1,0 +1,47 @@
+# Valtara AI
+
+> Valtara AI (Valtara Inc.) is a Canadian AI company based in Saskatchewan. It builds production AI software, including SaaS products, MVPs, and functional prototypes, for B2B and B2C clients, and it runs an AI advisory practice (enablement, governance, transformation) grounded in the CPMAI lifecycle for AI projects. Founder: Francis Ogbogu.
+
+Valtara delivers every engagement through the six-phase CPMAI (Cognitive Project Management for AI) lifecycle: Business Understanding, Data Understanding, Data Preparation, Model Building, Model Evaluation, and Model Operationalization. The aim is AI tied to a defined business outcome, evaluated before it ships, and monitored after it does.
+
+## Products
+
+- [Bequesta](https://bequesta.ca): Estate planning pipeline for licensed Canadian insurance agents and estate planning consultants. Lead discovery, AI-personalized outreach email and video, and estate readiness assessments.
+- [Livestockr](https://livestockr.ca): Livestock processing platform for Canadian Prairie farms and abattoirs. Orders, herd tracking, feed monitoring, and customer updates in one place.
+- [FinSyt](https://finsyt.valtara.ai): Financial intelligence platform for banks and microfinance banks in Nigeria and West Africa. KYC, fraud detection, transaction monitoring, and credit scoring.
+- [Curanatics](https://curanatics.com): Mental health and neuropsychiatric care platform across Africa. Verified clinicians, AI mental health screening, telepsychiatry, and real-time translation.
+
+## Capability demos
+
+- [All capability demos](https://valtara.ai/demos): Functional prototypes and reference builds across HR, legal, hospitality, real estate, fleet, document intelligence, and more.
+- [Valtara Insights](https://valtara.ai/products/insights): Cross-channel social analytics dashboard (posts, engagement, audience).
+- [Valt PM Suite](https://valtara.ai/products/pm): Drag-and-drop project board with work-in-progress overload alerts and workload analytics.
+- [Valt Hospitality Suite](https://valtara.ai/products/hospitality): Live room-status grid, demand-based repricing, and revenue analytics.
+
+## Platform capabilities
+
+- [Enterprise AI](https://valtara.ai/solutions/enterprise-ai): Production AI wired into existing CRM, ERP, and data systems, governed and access-controlled.
+- [Workflow Automation](https://valtara.ai/solutions/workflow-automation): Automation of repetitive steps with approval gates, exception routing, and humans on judgment calls.
+- [Predictive Analytics](https://valtara.ai/solutions/predictive-analytics): Forecasts, anomaly flags, and drift monitoring built on an organization's own historical data.
+
+## Advisory services
+
+- [AI Enablement](https://valtara.ai/#services-enablement): Readiness assessment, data and infrastructure audit, tool and vendor selection, team training, and pilot design.
+- [AI Governance](https://valtara.ai/#services-governance): AI risk and compliance frameworks, bias and fairness audits, regulatory alignment, and explainability standards.
+- [AI Transformation](https://valtara.ai/#services-transformation): AI strategy and roadmapping, process reengineering, change management, and scaling from pilot to production.
+- [AI readiness intake for organizations](https://enablement.valtara.ai): Starting point for an AI Enablement engagement.
+- [Free AI audit](https://apt.valtara.ai): Free business AI audit.
+
+## Insights and media
+
+- [Insights](https://valtara.ai/insights): Short, sourced analysis on AI adoption. Every statistic links to its source.
+- [Cognitive Code podcast](https://open.spotify.com/show/5QlCRINKbLxHgqUl51esZe): Analysis and debate on AI topics.
+- [Blog](https://blog.valtara.ai)
+
+## Contact
+
+- Email: info@valtara.ai
+- [Book a demo](https://www.calendly.com/f_o/30min)
+- [Contact form](https://faq.valtara.ai/contact)
+- [FAQ](https://faq.valtara.ai)
+- [LinkedIn](https://linkedin.com/company/valtara-ai)

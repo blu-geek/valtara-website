@@ -1,0 +1,138 @@
+[
+  {
+    "slug": "why-ai-pilots-stall-before-production",
+    "title": "Why AI pilots stall before production",
+    "description": "Most AI pilots don't fail in the model. They fail at the two ends of the lifecycle nobody budgets for: business understanding and operationalization.",
+    "date": "2026-11-17",
+    "author": "Francis Ogbogu",
+    "draft": true,
+    "sections": [
+      {
+        "heading": "The pilot works. The project doesn't.",
+        "paragraphs": [
+          "A pilot proves a model can work. Production proves a business can run on it. Those are different tests, and most teams only plan for the first.",
+          "[Gartner predicted in July 2024](https://www.gartner.com/en/newsroom/press-releases/2024-07-29-gartner-predicts-30-percent-of-generative-ai-projects-will-be-abandoned-after-proof-of-concept-by-end-of-2025) that at least 30% of generative AI projects would be abandoned after proof of concept by the end of 2025. The reasons it named: poor data quality, inadequate risk controls, escalating costs, and unclear business value.",
+          "Read that list again. Not one reason is that the model wasn't smart enough."
+        ]
+      },
+      {
+        "heading": "Where pilots actually break",
+        "paragraphs": [
+          "CPMAI, the AI project lifecycle [now run by PMI](https://www.pmi.org/blog/6-stages-to-run-a-successful-ai-project), moves in six phases. It starts with Business Understanding, spends two phases on data, builds and evaluates a model, and ends with Model Operationalization.",
+          "Map Gartner's four reasons onto that lifecycle. Unclear business value is a Business Understanding failure. Poor data quality is a Data Understanding and Data Preparation failure. Risk controls and running costs surface in Operationalization, the moment a pilot meets real load, real users, and real scrutiny.",
+          "Pilots skip the ends. They start at the model because that is the exciting part. They stop at the demo because that is where the budget stops."
+        ]
+      },
+      {
+        "heading": "Business Understanding: decide what success is worth",
+        "paragraphs": [
+          "A pilot without a defined business outcome can't be judged. It can only be admired.",
+          "Before any build, name three things: the decision or process the AI will change, the baseline it is measured against, and the result that justifies running it in production.",
+          "If nobody can write that result down, the project isn't ready for a model. It's ready for a conversation."
+        ]
+      },
+      {
+        "heading": "Data: two phases before any model",
+        "paragraphs": [
+          "CPMAI puts two full phases of data work ahead of model building. That ratio is deliberate. A model trained on data the business doesn't trust produces output the business won't use.",
+          "Sometimes the honest outcome of Data Understanding is \"not yet.\" That answer is cheap at week two. It's expensive after a pilot has shipped and stalled."
+        ]
+      },
+      {
+        "heading": "Operationalization is a phase, not a handoff",
+        "paragraphs": [
+          "Traditional software projects end at deployment. AI projects don't. A model in production needs monitoring, retraining triggers, access controls, and a named owner.",
+          "A stalled pilot usually never had that owner. The model worked. Nobody was accountable for running it."
+        ]
+      },
+      {
+        "heading": "What this means for your next pilot",
+        "paragraphs": [
+          "Scope the pilot against a production target, not a demo date. Budget the data work before the model work. Name who runs the system in production before the build starts.",
+          "This is why Valtara runs every engagement through the full CPMAI lifecycle, not just the model-building middle.",
+          "Skip the ends, and the pilot will still work. The project won't."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Gartner, \"Gartner Predicts 30% of Generative AI Projects Will Be Abandoned After Proof of Concept By End of 2025\" (press release, July 29, 2024)",
+        "url": "https://www.gartner.com/en/newsroom/press-releases/2024-07-29-gartner-predicts-30-percent-of-generative-ai-projects-will-be-abandoned-after-proof-of-concept-by-end-of-2025"
+      },
+      {
+        "label": "Project Management Institute, \"6 Stages to Run a Successful AI Project\" (CPMAI overview)",
+        "url": "https://www.pmi.org/blog/6-stages-to-run-a-successful-ai-project"
+      }
+    ]
+  },
+  {
+    "slug": "canadian-smes-ai-adoption-2026",
+    "title": "Canadian SMEs and AI adoption in 2026",
+    "description": "One in five Canadian businesses now uses AI to deliver goods or services. The gap is no longer awareness. It's relevance, and it splits by sector.",
+    "date": "2026-11-17",
+    "author": "Francis Ogbogu",
+    "draft": true,
+    "sections": [
+      {
+        "heading": "Adoption tripled in two years",
+        "paragraphs": [
+          "[Statistics Canada reported](https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2026010-eng.htm) that 19.2% of Canadian businesses used AI to produce goods or deliver services in the 12 months before its second-quarter 2026 survey. In the second quarter of 2024, that figure was 6.1%.",
+          "The first doubling came fast. [The Logic reported in June 2025](https://thelogic.co/briefing/canadian-business-use-of-ai-doubled-over-last-year-statcan/) that adoption had reached 12.2%, up from 6.1% a year earlier.",
+          "AI in Canadian business is no longer an early-adopter story. It's a mainstream one, and it's still accelerating."
+        ]
+      },
+      {
+        "heading": "Sector matters more than size",
+        "paragraphs": [
+          "Size matters less than most owners assume. [Statistics Canada found](https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2026010-eng.htm) that 27.8% of businesses with 100 or more employees used AI, and 19.9% of businesses with 1 to 4 employees did.",
+          "Sector matters more. [Adoption reached](https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2026010-eng.htm) 42.3% in information and cultural industries, 40.4% in finance and insurance, and 32.4% in professional, scientific and technical services. It sat at 4.5% in agriculture, forestry, fishing and hunting, 7.9% in wholesale trade, and 9.2% in construction.",
+          "The firms that sell knowledge adopted first. The firms that move physical goods are still looking for a use case that fits."
+        ]
+      },
+      {
+        "heading": "The real barrier is relevance",
+        "paragraphs": [
+          "[Two in five businesses (40.0%)](https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2026010-eng.htm) told Statistics Canada that AI is not relevant to their business. Among the barriers businesses reported, cybersecurity or privacy concerns came in at 13.4% and cost at 10.6%.",
+          "[Research from the Future Skills Centre](https://fsc-ccf.ca/research/ai-in-action-smes/) names the same problem from the supply side: many published AI use cases focus on benefits for large companies and aren't relevant to SMEs.",
+          "Relevance is a framing problem before it's a technology problem. If the examples never look like your business, \"not relevant\" is a reasonable answer."
+        ]
+      },
+      {
+        "heading": "Adoption is probably undercounted",
+        "paragraphs": [
+          "The definition changes the answer. [The Future Skills Centre notes](https://fsc-ccf.ca/research/ai-in-action-smes/) that measured SME adoption ranges from 12.2% in Statistics Canada's narrow operational measure to 71% in Microsoft's broader measure that includes generative AI tools. It also cites a 2024 BDC survey in which 39% of SMEs self-reported using AI, rising to 66% when concrete examples were provided.",
+          "Its explanation is simple: many SMEs don't realize the tools they already use rely on AI.",
+          "So the tools are often already in the building. The strategy usually isn't."
+        ]
+      },
+      {
+        "heading": "Why this matters for the whole economy",
+        "paragraphs": [
+          "[SMEs account for 99.8% of Canadian businesses and employ about 63.7% of the private-sector workforce](https://fsc-ccf.ca/research/ai-in-action-smes/). National AI adoption is an SME number. It moves when small firms move."
+        ]
+      },
+      {
+        "heading": "What a Canadian SME should do in 2026",
+        "paragraphs": [
+          "Start with a process, not a product. Pick the step where work stalls and measure it before buying anything. Audit what you already pay for, because the AI may already be in your software. Treat privacy and security as design inputs, not reasons to wait.",
+          "That is the order Valtara's AI Enablement practice works in: business understanding first, then an honest read of whether your data supports the outcome.",
+          "Sectors sitting in single digits will close the gap one of two ways. They'll choose their use cases, or they'll compete against firms that already have."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Statistics Canada, \"Analysis on artificial intelligence use by businesses in Canada, second quarter of 2026\" (June 11, 2026)",
+        "url": "https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2026010-eng.htm"
+      },
+      {
+        "label": "The Logic, \"Canadian business use of AI doubled over last year: StatCan\" (June 16, 2025)",
+        "url": "https://thelogic.co/briefing/canadian-business-use-of-ai-doubled-over-last-year-statcan/"
+      },
+      {
+        "label": "Future Skills Centre and Diversity Institute (Wendy Cukier, Simon Blanchette), \"AI in Action: SMEs\"",
+        "url": "https://fsc-ccf.ca/research/ai-in-action-smes/"
+      }
+    ]
+  }
+]
