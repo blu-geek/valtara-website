@@ -41,6 +41,6 @@ Target: one article per episode, and at least two a month. If no episode airs, w
 ## Known limits and follow-ups
 
 - **The homepage and other marketing routes still ship an empty `#root`.** Prerendering their bodies is a separate task. Those pages are built from many components, so static HTML for them needs a real SSR or render-to-string build step (for example, Vite SSR plus `react-dom/server` run in Node at build time), not hand-mirrored markup.
-- **Draft text ships in the JS bundle.** The lazy `insights` chunk includes drafts, so drafts are unlinked and unindexed but not secret. Keep anything confidential out of `insights.json`.
+- **Drafts are stripped from production builds.** Added on `refresh/integrated`: a `strip-draft-insights` plugin in `vite.config.ts` drops `draft: true` entries from `insights.json` before bundling, so draft text no longer ships in the public JS. `npm run dev` still shows drafts for review. Still keep anything confidential out of `insights.json` (it is in the git repo).
 - **Nav:** `/insights` is not linked from the nav or footer yet. Add it once the first post is live.
 - **Static markup is duplicated by hand.** The prerender's HTML mirrors the two React pages. If the page layout changes, update `insightsIndexBody()` and `insightArticleBody()` in `scripts/prerender.mjs` to match.

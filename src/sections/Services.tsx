@@ -17,7 +17,7 @@ export function Services() {
         <SectionHeading
           eyebrow="Advisory Services"
           title="Beyond Software — AI Done Right"
-          description="Our Think · Build · Ship process is grounded in CPMAI — the industry standard for AI project management — and Agile delivery practices, so every engagement moves fast without cutting corners."
+          description="Our Think · Build · Ship process is grounded in CPMAI — a widely used methodology for AI project management — and Agile delivery practices, so every engagement moves fast without cutting corners."
         />
         <div className="mt-6 flex justify-center gap-3">
           <span className="rounded-full bg-accent-lime/30 px-3 py-1 text-xs text-black/70">

@@ -34,11 +34,11 @@ None were deleted or renamed. Each needs: (a) written permission from the named 
 | Badge "CFIA Traceability" | `src/data/flagshipProducts.ts:31` | Med (implies CFIA endorsement/compliance) | Mapping to CFIA livestock traceability requirements | **Softened** → "CFIA Traceability Support" |
 | Badge "OCAS Principle" | `src/data/flagshipProducts.ts:31` | Med (acronym undefined on site; buyer can't check it) | Define what OCAS refers to and source | Kept. Define it on the Livestockr site or drop the badge. |
 | "100% On-Prem Deployment · RBAC · SharePoint Integration" | `src/data/industries.ts:51` | Med | A completed on-prem deployment or deployment guide | **Softened** → "On-Prem Deployment Option · RBAC · SharePoint Integration" |
-| "A comprehensive 100% on-prem document intelligence … compliant AI assistance … Enterprise-ready" (Valt IntelliDoc) | `src/data/productSuites.ts:119` | Med-High ("compliant" is an absolute with no named standard) | Same as above; name the standard if any | Kept (file is being trimmed in a parallel branch). Suggest: "On-prem-deployable document intelligence with governed AI assistance, SharePoint integration, and RBAC." |
+| "A comprehensive 100% on-prem document intelligence … compliant AI assistance … Enterprise-ready" (Valt IntelliDoc) | `src/data/productSuites.ts:119` | Med-High ("compliant" is an absolute with no named standard) | Same as above; name the standard if any | **Softened (refresh/integrated)** → "On-prem-deployable document intelligence with governed AI assistance and smart document analysis for organizations, with SharePoint integration and role-based access control (RBAC)." Homepage summary "deployed fully on-prem" → "with an on-prem deployment option". |
 | "AI Governance · NIST AI RMF-Aligned Practices" | `src/data/industries.ts:59` | Low-Med | Internal methodology doc mapping practices to NIST AI RMF functions | Kept ("aligned" is already a soft claim). Have the mapping doc ready on request. |
 | "…governed, logged, and access-controlled from day one." (Enterprise AI hero) | `src/data/innovativeSolutions.ts:102`, mirrored in `scripts/prerender.mjs:51` | Low-Med (capability promise, not a certification) | Example build showing audit logs + RBAC | Kept. Optional: "…designed to be governed, logged, and access-controlled from the start." (change both files together). |
 | "culture of compliance, explainability and precision" | `src/sections/Hero.tsx:62-64` | Low | n/a (values statement) | Kept. |
-| "CPMAI — the industry standard for AI project management" / "industry-standard lifecycle" | `src/sections/Services.tsx:20`, `src/data/faq.ts:16` | Med (contestable superlative) | n/a; cannot be proven | Kept (Services is being edited in a parallel branch). Suggest: "CPMAI — a widely used methodology for AI project management". |
+| "CPMAI — the industry standard for AI project management" / "industry-standard lifecycle" | `src/sections/Services.tsx:20`, `src/data/faq.ts:16` | Med (contestable superlative) | n/a; cannot be proven | **Softened (refresh/integrated)** → "CPMAI — a widely used methodology for AI project management" (Services) and "a widely used lifecycle for AI projects" (FAQ). |
 | Badge "CPMAI-Aligned"; advisory backed by Francis's CPMAI and AITP certifications | `src/sections/Services.tsx:24`, `src/data/services.ts:16-17` (comment) | Low | Copies of Francis's CPMAI and AITP certificates | Kept. Keep certificates on file. |
 
 ## 3. Product status and client/deployment claims
@@ -59,6 +59,8 @@ None were deleted or renamed. Each needs: (a) written permission from the named 
 | "Enterprise-grade quality at startup speed" | `src/sections/ThinkBuildShip.tsx:19` | Low | n/a (positioning) | Kept. |
 | "Integrate seamlessly with leading platforms." | `src/sections/CtaBlock.tsx:6` | Low | n/a | Kept. |
 | "Rates up 35% across the property" (Hospitality landing mock card) | `src/pages/HospitalityLandingPage.tsx:93` | Low (page labelled "Interactive prototype with demo data — not a live product") | n/a | Kept. |
+
+> **Integration note (refresh/integrated):** `refresh/catalogue` took the Industries section off the homepage. Nothing imports `src/sections/Industries.tsx` any more (it is the only importer of `src/data/industries.ts`), so every `industries.ts` row above is currently **not rendered anywhere on the site**. The files are kept because this register references them; the softenings stand if the section is ever reinstated.
 
 ## 4. Case studies
 

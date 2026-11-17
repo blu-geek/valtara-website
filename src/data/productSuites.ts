@@ -59,9 +59,11 @@ export const productSuites: ProductSuite[] = [
     imageAlt: 'Valt HR Suite product interface',
     description:
       'A complete human resources management solution that streamlines recruitment, onboarding, performance reviews, and talent development through intelligent automation, predictive analytics, and personalized employee experiences.',
-    href: 'https://hr-suite.valtara.ai',
+    // Live demo URL is hr-suite.valtara.ai — blanked while the site is
+    // timing out (verified 2026-11-17) so it never ships in the bundle.
+    // Restore the URL and drop `unavailable` once it's back up.
+    href: '',
     industries: ['Human Resources', 'Recruitment', 'Professional Services'],
-    // Demo site timing out (verified 2026-11-17) — no link until it's back.
     unavailable: true,
   },
   {
@@ -129,12 +131,12 @@ export const productSuites: ProductSuite[] = [
     image: '/images/shortcuts/intellidoc.webp',
     imageAlt: 'Valt IntelliDoc Suite product interface',
     description:
-      'A comprehensive 100% on-prem document intelligence with enterprise-grade capabilities powered by secure advanced AI, compliant AI assistance, and smart document analysis for organizations. Enterprise-ready with a SharePoint integration and RBAC',
+      'On-prem-deployable document intelligence with governed AI assistance and smart document analysis for organizations, with SharePoint integration and role-based access control (RBAC).',
     href: 'https://intellidoc.valtara.ai',
     industries: ['Document Intelligence', 'Government & Public Sector', 'Enterprise'],
     featured: 2,
     summary:
-      'A document AI agent that reads, searches, and answers questions across your contracts and records, deployed fully on-prem with SharePoint integration and role-based access.',
+      'A document AI agent that reads, searches, and answers questions across your contracts and records, with an on-prem deployment option, SharePoint integration, and role-based access.',
   },
   {
     name: 'Valt Realtor Suite',

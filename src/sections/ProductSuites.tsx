@@ -16,7 +16,7 @@ export function ProductSuites() {
         <SectionHeading
           eyebrow="AI Agents & Automations"
           title="Agents We've Built"
-          description="Working demos of the AI agents and automations Valtara builds for clients. Try one live, or see the full collection on the demos page."
+          description="Working demos of the AI agents and automations Valtara can build for you. Try one live, or see the full collection on the demos page."
         />
         <div className="mt-16 grid gap-6 md:grid-cols-3">
           {featuredSuites().map((suite) => (

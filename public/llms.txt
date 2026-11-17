@@ -9,7 +9,7 @@ Valtara delivers every engagement through the six-phase CPMAI (Cognitive Project
 - [Bequesta](https://bequesta.ca): Estate planning pipeline for licensed Canadian insurance agents and estate planning consultants. Lead discovery, AI-personalized outreach email and video, and estate readiness assessments.
 - [Livestockr](https://livestockr.ca): Livestock processing platform for Canadian Prairie farms and abattoirs. Orders, herd tracking, feed monitoring, and customer updates in one place.
 - [FinSyt](https://finsyt.valtara.ai): Financial intelligence platform for banks and microfinance banks in Nigeria and West Africa. KYC, fraud detection, transaction monitoring, and credit scoring.
-- [Curanatics](https://curanatics.com): Mental health and neuropsychiatric care platform across Africa. Verified clinicians, AI mental health screening, telepsychiatry, and real-time translation.
+- [Curanatics](https://curanatics.com): Mental health and neuropsychiatric care platform built for Africa. Clinician network, AI mental health screening, telepsychiatry, and real-time translation.
 
 ## Capability demos
 

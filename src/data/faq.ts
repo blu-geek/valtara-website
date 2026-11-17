@@ -13,7 +13,7 @@ export const faqItems: FaqItem[] = [
   {
     question: 'What is CPMAI, and why does Valtara build with it?',
     answer:
-      'CPMAI (Cognitive Project Management for AI) is the industry-standard lifecycle for AI projects: Business Understanding, Data Understanding, Data Preparation, Model Building, Model Evaluation, and Model Operationalization. We run every build through it because most AI projects fail at the edges — starting without a defined business outcome, or stopping at a model that never gets operationalized. CPMAI closes both gaps.',
+      'CPMAI (Cognitive Project Management for AI) is a widely used lifecycle for AI projects: Business Understanding, Data Understanding, Data Preparation, Model Building, Model Evaluation, and Model Operationalization. We run every build through it because most AI projects fail at the edges — starting without a defined business outcome, or stopping at a model that never gets operationalized. CPMAI closes both gaps.',
   },
   {
     question: 'What is Enterprise AI?',

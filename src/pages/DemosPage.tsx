@@ -118,7 +118,7 @@ export function DemosPage() {
             Everything We Can Build
           </h1>
           <p className="mx-auto mt-6 max-w-2xl leading-relaxed text-white/70">
-            Ten functional prototypes and reference builds — each one a working
+            Functional prototypes and reference builds — each one a working
             demonstration of a platform Valtara can stand up for your business,
             built and shipped on request. Three run live right inside this site.
           </p>
