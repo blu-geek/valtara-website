@@ -14,7 +14,7 @@ export function FlagshipProducts() {
         <SectionHeading
           eyebrow="Live Products"
           title="Built by Valtara AI"
-          description="Four real products, live or launching now — not mockups. Each one is a full standalone platform serving its own market."
+          description="Four real products, live or launching now — not mockups. Each one is a full standalone platform built for its own market."
         />
         <div className="mt-20 flex flex-col gap-24">
           {flagshipProducts.map((product, index) => (

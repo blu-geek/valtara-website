@@ -16,9 +16,9 @@ export interface Industry {
 export const industries: Industry[] = [
   {
     name: 'Financial Services',
-    compliance: 'KYC · AML · BVN-Linked Scoring · CBN Guidelines',
+    compliance: 'KYC · AML · BVN-Linked Scoring · Designed for CBN Guidelines',
     description:
-      'FinSyt runs live KYC, fraud detection, and BVN-linked credit scoring for banks and microfinance institutions across Nigeria and West Africa, built to CBN regulatory requirements from day one.',
+      'FinSyt delivers KYC, fraud detection, and BVN-linked credit scoring built for banks and microfinance institutions across Nigeria and West Africa, designed to align with CBN regulatory guidelines.',
     href: 'https://finsyt.valtara.ai',
     linkLabel: 'See FinSyt',
   },
@@ -32,7 +32,7 @@ export const industries: Industry[] = [
   },
   {
     name: 'Healthcare',
-    compliance: 'NDPR & GDPR-Aligned Patient Data Handling',
+    compliance: 'Patient Data Handling Designed to Align with NDPR & GDPR',
     description:
       'Curanatics delivers mental health and neuropsychiatric care across Africa — AI screening, telepsychiatry with verified specialists, real-time translation across six languages, and longitudinal health records.',
     href: 'https://curanatics.com',
@@ -40,15 +40,15 @@ export const industries: Industry[] = [
   },
   {
     name: 'Agriculture & Livestock',
-    compliance: 'Halal Certification Workflows · Traceability',
+    compliance: 'Halal Certification Support · Traceability',
     description:
-      'Livestockr runs order pipelines, herd tracking, and Halal-certified processing workflows for Canadian Prairie farms and abattoirs, with full traceability from intake to delivery.',
+      'Livestockr runs order pipelines, herd tracking, and workflows that support Halal-certified processing for Canadian Prairie farms and abattoirs, with traceability from intake to delivery.',
     href: 'https://livestockr.ca',
     linkLabel: 'See Livestockr',
   },
   {
     name: 'Document & Business Intelligence',
-    compliance: '100% On-Prem Deployment · RBAC · SharePoint Integration',
+    compliance: 'On-Prem Deployment Option · RBAC · SharePoint Integration',
     description:
       'Valt IntelliDoc and Valtara Insights turn contracts, records, and raw organizational data into searchable, auditable intelligence — deployable fully on-prem where data can\'t leave the building.',
     href: '/products/insights',

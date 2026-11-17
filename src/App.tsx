@@ -7,6 +7,7 @@ import { HomePage } from './pages/HomePage'
 import { SolutionPage } from './pages/SolutionPage'
 import { ProductLandingPage } from './pages/ProductLandingPage'
 import { DemosPage } from './pages/DemosPage'
+import { CaseStudyPage } from './pages/CaseStudyPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 
 // Code-split the 3 product prototypes — each pulls in its own chart/dnd-kit
@@ -44,6 +45,7 @@ function App() {
           <Route path="solutions/:slug" element={<SolutionPage />} />
           <Route path="products/:slug" element={<ProductLandingPage />} />
           <Route path="demos" element={<DemosPage />} />
+          <Route path="case-studies/:slug" element={<CaseStudyPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
         <Route path="suites" element={<PrototypeLayout />}>

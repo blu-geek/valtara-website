@@ -8,6 +8,7 @@ import { ProductSuites } from '../sections/ProductSuites'
 import { ThinkBuildShip } from '../sections/ThinkBuildShip'
 import { WhyWeDiffer } from '../sections/WhyWeDiffer'
 import { Testimonial } from '../sections/Testimonial'
+import { CaseStudiesTeaser } from '../sections/CaseStudiesTeaser'
 import { EnablementTestimonial } from '../sections/EnablementTestimonial'
 import { CtaBlock } from '../sections/CtaBlock'
 import { Faq } from '../sections/Faq'
@@ -28,6 +29,7 @@ export function HomePage() {
       <EntryOffers />
       <EnablementTestimonial />
       <FlagshipProducts />
+      <CaseStudiesTeaser />
       <ProductSuites />
       <EnterpriseAnalytics />
       <ThinkBuildShip />
