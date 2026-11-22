@@ -1,69 +1,60 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Container } from '../components/Container'
 import { SectionHeading } from '../components/SectionHeading'
-import { Modal } from '../components/Modal'
+import { Accordion } from '../components/Accordion'
 import { enterpriseSolutions } from '../data/innovativeSolutions'
-import type { SolutionCard } from '../data/innovativeSolutions'
 
-function DetailModal({
-  card,
-  onClose,
-}: {
-  card: SolutionCard | null
-  onClose: () => void
-}) {
-  return (
-    <Modal open={card !== null} onClose={onClose}>
-      {card && (
-        <>
+// "What We Build": the three capabilities as a dark stacked accordion. The
+// detail that used to open in a modal now opens in place — image, offerings,
+// and a link to the full /solutions page. Item ids (enterprise-ai,
+// workflow-automation, predictive-analytics) are the anchors the footer and
+// nav link to, so those links open the matching panel.
+export function EnterpriseAnalytics() {
+  const items = enterpriseSolutions
+    .filter((card) => card.id)
+    .map((card) => ({
+      id: card.id as string,
+      title: card.title,
+      subtitle: card.body,
+      content: (
+        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
           {card.image && (
             <img
               src={card.image}
               alt={card.imageAlt ?? ''}
-              className="-mx-8 -mt-8 mb-6 h-40 w-[calc(100%+4rem)] object-cover"
+              loading="lazy"
+              className="aspect-[16/10] w-full rounded-xl object-cover"
             />
           )}
-          <h3 className="font-heading text-2xl">{card.title}</h3>
-          <p className="mt-3 text-sm leading-relaxed text-black/70">
-            {card.body}
-          </p>
-          {card.offerings && (
-            <ul className="mt-6 flex flex-col gap-4">
-              {card.offerings.map((offering) => (
-                <li key={offering.title}>
-                  <p className="font-heading text-sm">{offering.title}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-black/70">
-                    {offering.description}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          )}
-          {card.id && (
+          <div className="flex flex-col">
+            {card.offerings && (
+              <ul className="flex flex-col divide-y divide-white/10">
+                {card.offerings.map((offering) => (
+                  <li key={offering.title} className="py-3 first:pt-0">
+                    <p className="font-heading text-base">{offering.title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-white/60">
+                      {offering.description}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )}
             <Link
               to={`/solutions/${card.id}`}
-              onClick={onClose}
-              className="text-brand-blue mt-8 inline-block text-sm transition-colors hover:text-accent-purple"
+              className="text-brand-blue mt-6 inline-flex min-h-6 items-center self-start text-sm transition-colors hover:text-white"
             >
               View full details →
             </Link>
-          )}
-        </>
-      )}
-    </Modal>
-  )
-}
-
-export function EnterpriseAnalytics() {
-  const [lead, ...rest] = enterpriseSolutions
-  const [openCard, setOpenCard] = useState<SolutionCard | null>(null)
+          </div>
+        </div>
+      ),
+    }))
 
   return (
-    <section className="relative overflow-hidden bg-black py-32 text-white">
+    <section className="relative overflow-hidden bg-black py-28 text-white md:py-32">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/4 h-96 w-96 -translate-y-1/2 rounded-full bg-accent-purple/20 blur-3xl"
+        className="bg-accent-purple/20 pointer-events-none absolute top-0 left-1/4 h-96 w-96 -translate-y-1/2 rounded-full blur-3xl"
       />
       <Container className="relative">
         <SectionHeading
@@ -71,65 +62,8 @@ export function EnterpriseAnalytics() {
           title="What We Build"
           description="The three capabilities behind every Valtara product and agent. Open one for the detail, or read the full page."
         />
-        <div className="mt-16 grid gap-8 lg:grid-cols-2">
-          <div
-            id={lead.id}
-            className="flex flex-col overflow-hidden rounded-2xl bg-white/5"
-          >
-            {lead.image && (
-              <img
-                src={lead.image}
-                alt={lead.imageAlt ?? ''}
-                loading="lazy"
-                className="h-64 w-full object-cover"
-              />
-            )}
-            <div className="flex flex-1 flex-col justify-between p-10">
-              <div>
-                <h3 className="text-3xl">{lead.title}</h3>
-                <p className="mt-4 leading-relaxed text-white/70">
-                  {lead.body}
-                </p>
-              </div>
-              <button
-                onClick={() => setOpenCard(lead)}
-                className="text-brand-blue mt-8 self-start text-left transition-colors hover:text-white"
-              >
-                {lead.cta} →
-              </button>
-            </div>
-          </div>
-          <div className="flex flex-col gap-8">
-            {rest.map((card) => (
-              <div
-                key={card.title}
-                id={card.id}
-                className="flex overflow-hidden rounded-2xl bg-white/5"
-              >
-                {card.image && (
-                  <img
-                    src={card.image}
-                    alt={card.imageAlt ?? ''}
-                    loading="lazy"
-                    className="hidden w-40 shrink-0 object-cover sm:block"
-                  />
-                )}
-                <div className="p-10">
-                  <h3 className="text-2xl">{card.title}</h3>
-                  <p className="mt-3 text-white/70">{card.body}</p>
-                  <button
-                    onClick={() => setOpenCard(card)}
-                    className="text-brand-blue mt-5 inline-block text-left transition-colors hover:text-white"
-                  >
-                    {card.cta} →
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        <Accordion items={items} tone="dark" className="mx-auto mt-14 max-w-5xl" />
       </Container>
-      <DetailModal card={openCard} onClose={() => setOpenCard(null)} />
     </section>
   )
 }
