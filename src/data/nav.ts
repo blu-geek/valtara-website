@@ -39,6 +39,12 @@ export const navMenus: NavMenu[] = [
             href: '/#start-here',
           },
           {
+            label: 'Executive Portfolio',
+            description:
+              'For leaders: a personal site built to your brand, with booking.',
+            href: '/#start-here-leaders',
+          },
+          {
             label: 'AI Governance',
             description: 'Deploy AI you can explain, control, and defend.',
             href: '/#services-governance',

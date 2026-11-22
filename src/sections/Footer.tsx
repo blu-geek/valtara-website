@@ -37,6 +37,7 @@ const columns: { heading: string; links: FooterLink[] }[] = [
         href: 'https://enablement.valtara.ai',
         external: true,
       },
+      { label: 'Executive Portfolio', href: '/#start-here-leaders' },
     ],
   },
   {

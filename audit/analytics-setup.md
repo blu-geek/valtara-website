@@ -10,7 +10,9 @@
 | Event | Fires when someone clicks | Example `location` |
 |---|---|---|
 | `start_diagnostic_click` | Any link to the Start Here offers (`/#start-here`) | `hero`, `nav` |
-| `intake_click` | Any link to enablement.valtara.ai | `start-here-diagnostic`, `start-here-pilot`, `footer` |
+| `intake_click` | Any link to enablement.valtara.ai | `start-here-diagnostic`, `footer` |
+| `executive_intake_click` | Any link to csuite / founders / entrepreneurs.valtara.ai (edition in `link_url`) | `start-here-executive-portfolio` |
+| `executive_portfolio_click` | Nav or footer link to `/#start-here-leaders` | `nav`, `footer` |
 | `book_call_click` | Any Calendly link | `hero`, `nav`, `contact` |
 | `email_click` / `phone_click` | mailto / tel links | `contact`, `footer` |
 | `request_build_click` | "Request a Build" (faq.valtara.ai/contact) | `ai-suites` |
@@ -31,7 +33,7 @@ The `@vercel/analytics` 1.6.1 package is already in the build and covers both ma
 
 **Google Analytics (optional, additive, recommended).** Nothing here edits existing settings.
 4. Admin → Data display → **Custom definitions** → create **event-scoped** custom dimensions for `location`, `hero_variant`, `ai_source` and `landing_page`. Without these the events still record, but the params aren't visible in standard reports.
-5. Admin → Data display → **Key events** → mark `intake_click` and `book_call_click` as key events once they've appeared at least once.
+5. Admin → Data display → **Key events** → mark `intake_click`, `executive_intake_click` and `book_call_click` as key events once they've appeared at least once.
 6. Admin → Data display → **Channel groups** → **create a new custom channel group**. Copy the default group; don't edit it. Add a channel "AI assistants" above Referral with the condition *Source matches regex*:
    `chatgpt|openai|perplexity|claude\.ai|gemini\.google|copilot\.microsoft|deepseek|you\.com|poe\.com|meta\.ai|grok`
    This only reclassifies traffic in reports, applies to past data too, and leaves the default channel group untouched.

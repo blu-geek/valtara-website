@@ -38,7 +38,9 @@ function locationOf(el: Element): string {
 function eventFor(href: string): string | null {
   if (/calendly\.com/i.test(href)) return 'book_call_click'
   if (/enablement\.valtara\.ai/i.test(href)) return 'intake_click'
+  if (/(csuite|founders|entrepreneurs)\.valtara\.ai/i.test(href)) return 'executive_intake_click'
   if (/#start-here$/.test(href)) return 'start_diagnostic_click'
+  if (/#start-here-leaders$/.test(href)) return 'executive_portfolio_click'
   if (href.startsWith('mailto:')) return 'email_click'
   if (href.startsWith('tel:')) return 'phone_click'
   if (/faq\.valtara\.ai\/contact/i.test(href)) return 'request_build_click'

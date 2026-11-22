@@ -63,6 +63,12 @@ const PAGES = [
     image: '/images/og/demos.jpg',
   },
   {
+    route: '/sample-readiness-brief',
+    title: 'Sample AI Readiness Brief | Valtara AI',
+    description:
+      'An illustrative AI readiness brief for a fictional organization: six scored dimensions, the overall band, the top three gaps, and the first moves.',
+  },
+  {
     route: '/solutions/enterprise-ai',
     title: 'Enterprise AI | Valtara AI',
     description:

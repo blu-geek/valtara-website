@@ -27,6 +27,7 @@ import { publishedInsights } from './data/insights'
 export const publicRoutes: string[] = [
   '/',
   '/demos',
+  '/sample-readiness-brief',
   ...enterpriseSolutions
     .filter((solution) => solution.id)
     .map((solution) => `/solutions/${solution.id}`),

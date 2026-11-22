@@ -30,6 +30,14 @@ Valtara delivers every engagement through the six-phase CPMAI (Cognitive Project
 - [AI Governance](https://valtara.ai/#services-governance): AI risk and compliance frameworks, bias and fairness audits, regulatory alignment, and explainability standards.
 - [AI Transformation](https://valtara.ai/#services-transformation): AI strategy and roadmapping, process reengineering, change management, and scaling from pilot to production.
 - [AI readiness intake for organizations](https://enablement.valtara.ai): Starting point for an AI Enablement engagement.
+- [Sample readiness brief](https://valtara.ai/sample-readiness-brief): Illustrative example of the brief an AI Readiness Diagnostic produces, for a fictional organization.
+
+## For individual leaders
+
+- [Executive Portfolio](https://valtara.ai/#start-here-leaders): A personal website built to a leader's brand, with booking, and optional upgrades (press kit, visitor routing, analytics, an assistant).
+- [C-Suite intake](https://csuite.valtara.ai): Executive Portfolio intake for executives.
+- [Founders intake](https://founders.valtara.ai): Executive Portfolio intake for founders and co-founders.
+- [Entrepreneurs intake](https://entrepreneurs.valtara.ai): Executive Portfolio intake for multi-venture entrepreneurs.
 - [Free AI audit](https://apt.valtara.ai): Free business AI audit.
 
 ## Insights and media
