@@ -92,9 +92,8 @@ export const productSuites: ProductSuite[] = [
       'An AI-powered fleet management solution, maintenance and demand forecasting platform using predictive analytics with a dedicated multi-channel omni-agent which automates requests to achieve cost savings along with real-time sync for channel conflict resolution',
     href: 'https://fleet.valtara.ai',
     industries: ['Logistics', 'Field Services', 'Distribution'],
-    featured: 3,
-    summary:
-      'An automation agent for fleet operations: it forecasts maintenance and demand, and fields service requests across channels so dispatch stays in sync.',
+    // Moved off the homepage sample on 2026-11-22 (ValtRealtor took its
+    // slot); still listed in full on /demos.
   },
   {
     name: 'Valtara Insights',
@@ -139,12 +138,17 @@ export const productSuites: ProductSuite[] = [
       'A document AI agent that reads, searches, and answers questions across your contracts and records, with an on-prem deployment option, SharePoint integration, and role-based access.',
   },
   {
-    name: 'Valt Realtor Suite',
+    // Name and description match the live product at realtor.valtara.ai
+    // (checked 2026-11-22): a landlord dashboard, not a brokerage tool.
+    name: 'ValtRealtor',
     image: '/images/shortcuts/realtor.webp',
-    imageAlt: 'Valt Realtor Suite product interface',
+    imageAlt: 'ValtRealtor property management dashboard',
     description:
-      'A sophisticated real estate platform that combines market analysis, client matching algorithms, and automated marketing tools to streamline property transactions, optimize pricing strategies, and enhance client relationship management.',
+      'One dashboard for independent landlords: rent collection by bank transfer, tenant screening, a maintenance vendor marketplace, e-signature leases, and financial reports, replacing the spreadsheets and email chains most landlords run on.',
     href: 'https://realtor.valtara.ai',
-    industries: ['Real Estate', 'Property Management', 'Brokerages'],
+    industries: ['Real Estate', 'Property Management', 'Landlords'],
+    featured: 3,
+    summary:
+      'A property management agent for landlords: it collects rent, screens tenants, routes maintenance to vendors, and keeps leases and books in one place.',
   },
 ]

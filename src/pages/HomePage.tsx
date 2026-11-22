@@ -5,20 +5,18 @@ import { EntryOffers } from '../sections/EntryOffers'
 import { FlagshipProducts } from '../sections/FlagshipProducts'
 import { EnterpriseAnalytics } from '../sections/EnterpriseAnalytics'
 import { ProductSuites } from '../sections/ProductSuites'
-import { ThinkBuildShip } from '../sections/ThinkBuildShip'
-import { WhyWeDiffer } from '../sections/WhyWeDiffer'
-import { Testimonial } from '../sections/Testimonial'
 import { CaseStudiesTeaser } from '../sections/CaseStudiesTeaser'
-import { EnablementTestimonial } from '../sections/EnablementTestimonial'
-import { CtaBlock } from '../sections/CtaBlock'
+import { Testimonials } from '../sections/Testimonials'
 import { Faq } from '../sections/Faq'
 import { Contact } from '../sections/Contact'
 
 export function HomePage() {
   useMeta({
-    title: 'Valtara AI | Enterprise AI Solutions & Automation Platform',
+    // Must match the '/' entry in scripts/prerender.mjs, or hydration
+    // replaces the crawler-facing title with a different one.
+    title: 'Valtara AI | Governed AI for Regulated Canadian Businesses',
     description:
-      "Transform your business with Valtara's enterprise AI solutions. Streamline operations, enhance productivity, and drive growth with intelligent automation.",
+      'Governed AI agents for regulated Canadian businesses. Start with a two-week readiness diagnostic, prove value in a 30-day pilot, scale human-in-the-loop.',
     canonicalPath: '/',
   })
 
@@ -27,15 +25,11 @@ export function HomePage() {
       <Hero />
       <Services />
       <EntryOffers />
-      <EnablementTestimonial />
       <FlagshipProducts />
       <CaseStudiesTeaser />
       <ProductSuites />
       <EnterpriseAnalytics />
-      <ThinkBuildShip />
-      <WhyWeDiffer />
-      <Testimonial />
-      <CtaBlock />
+      <Testimonials />
       <Faq />
       <Contact />
     </>

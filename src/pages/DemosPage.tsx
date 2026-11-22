@@ -98,7 +98,7 @@ export function DemosPage() {
   useMeta({
     title: 'Capability Demos | Valtara AI',
     description:
-      'Explore the full collection of Valtara AI capability demos — functional prototypes and reference builds across HR, legal, hospitality, real estate, fleet, document intelligence, and more.',
+      'Explore the full collection of Valtara AI capability demos — functional prototypes and reference builds across legal, hospitality, property management, fleet, document intelligence, and more.',
     canonicalPath: '/demos',
     image: '/images/og/demos.jpg',
   })
