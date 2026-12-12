@@ -19,7 +19,7 @@ export interface HeroVariant {
 }
 
 const START_HERE = '/#start-here'
-const CALENDLY = 'https://www.calendly.com/f_o/30min'
+const BOOKING = 'https://cal.com/meet-fo/welcome'
 
 export const heroVariants = {
   // A — Governance angle. One buyer: regulated Canadian businesses (finance,
@@ -36,7 +36,7 @@ export const heroVariants = {
       label: 'Start with a Readiness Diagnostic',
       href: START_HERE,
     },
-    secondaryCta: { label: 'Book a 30-min call', href: CALENDLY },
+    secondaryCta: { label: 'Book a Call', href: BOOKING },
   },
 
   // B — SME "start small, prove value" angle. One buyer: the Canadian SME
@@ -49,7 +49,7 @@ export const heroVariants = {
     subhead:
       "Most Canadian businesses haven't adopted AI. Time and skills are the blockers. We bring both: a two-week readiness diagnostic, then a pilot scoped to one measurable outcome.",
     primaryCta: { label: 'See the Diagnostic and Pilot', href: START_HERE },
-    secondaryCta: { label: 'Book a 30-min call', href: CALENDLY },
+    secondaryCta: { label: 'Book a Call', href: BOOKING },
   },
 
   // C — Outcome / agent angle. One buyer: the operator or exec tired of AI
@@ -66,13 +66,26 @@ export const heroVariants = {
       label: 'Start with a Readiness Diagnostic',
       href: START_HERE,
     },
-    secondaryCta: { label: 'Book a 30-min call', href: CALENDLY },
+    secondaryCta: { label: 'Book a Call', href: BOOKING },
   },
 } satisfies Record<string, HeroVariant>
 
 // A is active: it names the buyer and the differentiator in one line, matches
 // the audit's recommended direction, and maps 1:1 to the Start Here offers.
 export const activeHeroVariant: HeroVariant = heroVariants.governed
+
+// PREVIEW SWITCH (temporary): open the homepage with ?hero=governed,
+// ?hero=startSmall or ?hero=outcome to compare variants. Read in the browser
+// only, after hydration, so the prerendered HTML is unaffected.
+// REMOVE before production: this function and its useEffect in
+// src/sections/Hero.tsx.
+export function previewHeroFromQuery(): HeroVariant | null {
+  if (typeof window === 'undefined') return null
+  const key = new URLSearchParams(window.location.search).get('hero')
+  return key && key in heroVariants
+    ? heroVariants[key as keyof typeof heroVariants]
+    : null
+}
 
 // Optional trust line under the CTAs. True facts only.
 export const heroTrustLine = [

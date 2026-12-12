@@ -10,6 +10,7 @@ import { DemosPage } from './pages/DemosPage'
 import { CaseStudyPage } from './pages/CaseStudyPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { SampleBriefPage } from './pages/SampleBriefPage'
+import { ContactPage } from './pages/ContactPage'
 
 // Code-split the 3 product prototypes — each pulls in its own chart/dnd-kit
 // code, none of which the marketing homepage (the page most visitors and
@@ -64,6 +65,7 @@ export function AppRoutes() {
           <Route path="demos" element={<DemosPage />} />
           <Route path="case-studies/:slug" element={<CaseStudyPage />} />
           <Route path="sample-readiness-brief" element={<SampleBriefPage />} />
+          <Route path="contact" element={<ContactPage />} />
           <Route
             path="insights"
             element={

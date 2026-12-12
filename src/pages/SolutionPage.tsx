@@ -177,9 +177,7 @@ function SolutionDetail({
           )}
           <div className="mt-12 flex justify-center">
             <Button
-              href="https://faq.valtara.ai/contact"
-              target="_blank"
-              rel="noreferrer"
+              href="/contact"
               variant="primary"
             >
               Request a Build

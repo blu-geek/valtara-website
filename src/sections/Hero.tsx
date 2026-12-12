@@ -1,6 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { Button } from '../components/Button'
-import { activeHeroVariant as hero, heroTrustLine } from '../data/hero'
+import {
+  activeHeroVariant,
+  heroTrustLine,
+  previewHeroFromQuery,
+} from '../data/hero'
+
+const noopSubscribe = () => () => {}
 
 // The live site's interactive-hero gallery images, crossfading with a slow
 // Ken Burns zoom as the stand-in for the deferred HLS video background.
@@ -21,6 +27,15 @@ const SLIDE_INTERVAL_MS = 6000
 // Layout per Luminex.md: full-screen hero, content bottom-left.
 export function Hero() {
   const [active, setActive] = useState(0)
+  // PREVIEW SWITCH (temporary, see previewHeroFromQuery): swaps the copy
+  // after hydration when ?hero= is present. Remove with the function.
+  // The server (prerender) snapshot is always the active variant, so hydration
+  // matches the static HTML; the browser snapshot honours ?hero=.
+  const hero = useSyncExternalStore(
+    noopSubscribe,
+    () => previewHeroFromQuery() ?? activeHeroVariant,
+    () => activeHeroVariant,
+  )
 
   useEffect(() => {
     const id = setInterval(

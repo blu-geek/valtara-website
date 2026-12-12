@@ -27,7 +27,7 @@ export interface EntryOffer {
 /** Live AI-First Enablement intake (Organizations edition). */
 export const enablementIntakeUrl = 'https://enablement.valtara.ai'
 
-/** Scoping calls book through the same Calendly link as the nav CTA. */
+/** Scoping calls book through the same Cal.com link as the nav CTA. */
 export const scopingCallUrl = navCta.href
 
 // Fixed-scope entry offers for cold visitors, drawn from the AI-First

@@ -167,8 +167,8 @@ export const navMenus: NavMenu[] = [
           {
             label: 'Contact',
             description: 'Reach out to our team',
-            href: 'https://faq.valtara.ai/contact',
-            external: true,
+            href: '/contact',
+            external: false,
           },
         ],
       },
@@ -177,7 +177,7 @@ export const navMenus: NavMenu[] = [
 ]
 
 export const navCta: NavItem = {
-  label: 'Book a 30-min call',
-  href: 'https://www.calendly.com/f_o/30min',
+  label: 'Book a Call',
+  href: 'https://cal.com/meet-fo/welcome',
   external: true,
 }

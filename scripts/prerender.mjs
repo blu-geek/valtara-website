@@ -69,6 +69,12 @@ const PAGES = [
       'An illustrative AI readiness brief for a fictional organization: six scored dimensions, the overall band, the top three gaps, and the first moves.',
   },
   {
+    route: '/contact',
+    title: 'Contact | Valtara AI',
+    description:
+      'Tell Valtara AI what you want to build or fix. Share the workflow, product idea or question, and the team will come back with a clear next step.',
+  },
+  {
     route: '/solutions/enterprise-ai',
     title: 'Enterprise AI | Valtara AI',
     description:

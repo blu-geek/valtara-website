@@ -14,9 +14,9 @@ const bullets = [
 
 const channels = [
   {
-    label: 'Book a call',
+    label: 'Book a Call',
     detail: 'Pick a time that works for you.',
-    value: '30-minute intro call',
+    value: 'Discovery call',
     href: navCta.href,
     external: true,
   },

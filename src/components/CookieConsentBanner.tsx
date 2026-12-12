@@ -20,8 +20,8 @@ const primaryButton =
 
 // Copy per audit/site-audit.md — "Cookie banner" section. Consent choice is
 // stored in localStorage and broadcast via `valtara-consent-updated`, which
-// ThirdPartyScripts listens for (GA4 needs analytics, the chat widget needs
-// marketing).
+// ThirdPartyScripts listens for (GA4 needs analytics). Valt, the chat
+// assistant, waits for any choice so it never sits on top of this banner.
 //
 // Layout: on phones it is a slim bar flush to the bottom edge (~56px), kept
 // under the hero's 64px bottom offset so it never covers the H1 or the
@@ -61,12 +61,9 @@ export function CookieConsentBanner() {
     } catch {
       // storage blocked — the choice still applies for this page view
     }
-    // Withdrawal: GA4 and the chat widget can't be cleanly unloaded once
-    // injected, so reload — ThirdPartyScripts then only loads what the new
-    // choice allows.
-    const withdrawn =
-      (previous?.analytics && !choice.analytics) ||
-      (previous?.marketing && !choice.marketing)
+    // Withdrawal: GA4 can't be cleanly unloaded once injected, so reload —
+    // ThirdPartyScripts then only loads what the new choice allows.
+    const withdrawn = previous?.analytics && !choice.analytics
     if (withdrawn) {
       window.location.reload()
       return
@@ -120,12 +117,6 @@ export function CookieConsentBanner() {
               checked={consent.analytics}
               onChange={(v) => setConsent({ ...consent, analytics: v })}
             />
-            <SettingRow
-              title="Marketing Cookies"
-              body="These cookies may be set through our site by our advertising and marketing partners, including the visitor-session tracking used by our live-chat assistant. They may be used to build a profile of your interests and show you relevant adverts on other sites."
-              checked={consent.marketing}
-              onChange={(v) => setConsent({ ...consent, marketing: v })}
-            />
           </div>
           <p className="mt-4 text-xs text-white/60">
             <a
@@ -160,7 +151,7 @@ export function CookieConsentBanner() {
       <div className="flex items-center gap-3 border-t border-white/10 bg-black/85 px-4 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] text-white shadow-xl backdrop-blur-xl md:flex-col md:items-stretch md:gap-4 md:rounded-2xl md:border md:p-5">
         <p className="min-w-0 flex-1 text-xs leading-4 text-white/75 md:text-sm md:leading-5">
           We use optional cookies
-          <span className="hidden md:inline"> for analytics and marketing</span>
+          <span className="hidden md:inline"> for analytics</span>
           .{' '}
           <button
             type="button"
@@ -181,13 +172,13 @@ export function CookieConsentBanner() {
         </p>
         <div className="flex shrink-0 gap-2 md:justify-end">
           <button
-            onClick={() => save({ analytics: false, marketing: false })}
+            onClick={() => save({ analytics: false })}
             className={choiceButton}
           >
             Reject
           </button>
           <button
-            onClick={() => save({ analytics: true, marketing: true })}
+            onClick={() => save({ analytics: true })}
             className={choiceButton}
           >
             Accept

@@ -70,9 +70,7 @@ function DemoRow({ suite }: { suite: ProductSuite }) {
           <p className="mt-8 text-sm text-black/60">
             The live demo is down for maintenance.{' '}
             <a
-              href="https://faq.valtara.ai/contact"
-              target="_blank"
-              rel="noreferrer"
+              href="/contact"
               className="text-brand-blue transition-colors hover:text-accent-purple"
             >
               Ask us for a walkthrough →
@@ -139,9 +137,7 @@ export function DemosPage() {
               business needs and we'll scope it.
             </p>
             <Button
-              href="https://faq.valtara.ai/contact"
-              target="_blank"
-              rel="noreferrer"
+              href="/contact"
               variant="primary"
               className="mt-4"
             >

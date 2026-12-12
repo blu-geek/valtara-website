@@ -68,9 +68,7 @@ export function ProductSuites() {
             View All Demos →
           </Link>
           <a
-            href="https://faq.valtara.ai/contact"
-            target="_blank"
-            rel="noreferrer"
+            href="/contact"
             className="font-body inline-flex items-center justify-center rounded-full border border-black/25 px-5 py-2.5 text-base font-normal text-black transition-colors hover:bg-black/5"
           >
             Request a Build
