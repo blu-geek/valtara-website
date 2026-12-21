@@ -14,9 +14,9 @@ export function HomePage() {
   useMeta({
     // Must match the '/' entry in scripts/prerender.mjs, or hydration
     // replaces the crawler-facing title with a different one.
-    title: 'Valtara AI | Governed AI for Regulated Canadian Businesses',
+    title: 'Valtara AI | Governed AI for Businesses, from Readiness to Production',
     description:
-      'Governed AI agents for regulated Canadian businesses. Start with a two-week readiness diagnostic, prove value in a 30-day pilot, scale human-in-the-loop.',
+      'Governed AI for businesses, from readiness to production. Start with a two-week readiness diagnostic, prove value in a 30-day pilot, scale human-in-the-loop.',
     canonicalPath: '/',
   })
 

@@ -103,7 +103,7 @@ export function ConversionTracking() {
         link_text: ((link as HTMLElement).innerText || link.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 80),
         link_url: href.slice(0, 200),
       }
-      // Valtara Private AI: links tagged data-cta="private-ai" (page CTAs,
+      // Valtify: links tagged data-cta="private-ai" (page CTAs,
       // homepage card) and any link to the page (nav). Sent alongside the
       // generic event, so book_call_click and request_build_click still count.
       if (link.getAttribute('data-cta') === 'private-ai' || /\/solutions\/private-ai\b/.test(href)) {

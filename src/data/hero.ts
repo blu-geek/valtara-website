@@ -22,16 +22,16 @@ const START_HERE = '/#start-here'
 const BOOKING = 'https://cal.com/meet-fo/welcome'
 
 export const heroVariants = {
-  // A — Governance angle. One buyer: regulated Canadian businesses (finance,
+  // A — Governance angle. Leads with governance for any business, including regulated ones (finance,
   // health, agriculture) who can't ship AI without oversight. Leads with what
   // makes Valtara different (governed, human-in-the-loop, CPMAI) and walks the
   // buyer down the entry ladder: diagnostic → pilot → production.
   governed: {
     id: 'governed',
-    eyebrow: 'For regulated Canadian businesses',
-    headline: 'Governed AI agents, from readiness to production.',
+    eyebrow: 'Advisory, builds and products',
+    headline: 'Governed AI for Businesses, from Readiness to Production.',
     subhead:
-      'Start with a two-week readiness diagnostic. Prove value in a 30-day pilot. Scale on the CPMAI lifecycle, human-in-the-loop by design.',
+      'Start with a two-week readiness diagnostic. Prove value in a 30-day pilot. Scale on the CPMAI lifecycle, human-in-the-loop by design. In the cloud or on your own hardware.',
     primaryCta: {
       label: 'Start with a Readiness Diagnostic',
       href: START_HERE,

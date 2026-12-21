@@ -38,11 +38,11 @@ export const faqItems: FaqItem[] = [
   {
     question: 'Can AI run on our own servers instead of a cloud service?',
     answer:
-      'Yes. Valtara Private AI fine-tunes an open-weight model on your data and runs it on hardware you own, so your data, the trained weights and the logs stay with you. It runs on the same CPMAI lifecycle as every engagement. See valtara.ai/solutions/private-ai.',
+      'Yes. Valtify fine-tunes an open-weight model on your data and runs it on hardware you own, so your data, the trained weights and the logs stay with you. It runs on the same CPMAI lifecycle as every engagement. See valtara.ai/solutions/private-ai.',
   },
 ]
 
-// Valtara Private AI (working name, pending trademark check). Shown on
+// Valtify (pending trademark check). Shown on
 // /solutions/private-ai with FAQPage JSON-LD, and read by Valt through the
 // prerendered page. Same copy rules as src/data/privateAi.ts: no client
 // names, outcomes, timelines, prices or compliance claims.

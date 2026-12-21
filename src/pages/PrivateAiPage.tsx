@@ -25,7 +25,7 @@ import {
   privateAiSubhead,
 } from '../data/privateAi'
 
-// /solutions/private-ai: Valtara Private AI (working name, pending a
+// /solutions/private-ai: Valtify (pending a
 // trademark check; not announced). Uses the SolutionPage layout (dark hero,
 // CPMAI strip, GlowCard grids, closing CTA) with the sections this offering
 // needs. Its own route sits before solutions/:slug in src/App.tsx.
@@ -325,7 +325,7 @@ export function PrivateAiPage() {
             FAQs
           </p>
           <h2 className="mt-4 text-[45.28px] leading-[47.09px]">
-            Private AI questions
+            Valtify questions
           </h2>
           <FaqAccordion items={privateAiFaqItems} />
         </Container>

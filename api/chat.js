@@ -16,7 +16,7 @@ const FALLBACK = "I can't answer that one right now. Please email info@valtara.a
 const PRICE_WORDS = /\b(price|prices|pricing|cost|costs|quote|estimate|budget|how much|rates?|fees?|proposal|hire|start a project|work with you|build (me|us)|scope)\b/i;
 const BOOK_WORDS = /\b(book|booking|schedule|appointment|meeting|meet|call|calendar|availability|available|talk to|speak (to|with)|consult|consultation|demo)\b/i;
 const CONTACT_WORDS = /\b(contact|reach (you|out)|email you|get in touch|follow up)\b/i;
-// Lead tagging: a conversation about Valtara Private AI (own hardware,
+// Lead tagging: a conversation about Valtify (own hardware,
 // fine-tuning, data that must stay in house) returns topic "private-ai",
 // which the widget uses as the lead topic if the visitor sends the form.
 const PRIVATE_AI_WORDS = /\b(private ai|on[- ]?prem(ise|ises)?|own (servers?|hardware|machines|infrastructure|data ?cent(er|re)s?)|self[- ]?host(ed|ing)?|fine[- ]?tun(e|ed|ing)|(model )?weights|air[- ]?gapped|leaves? the building|data(\s+\w+){0,3}\s+(leave|leaves|leaving|stay|stays)|in[- ]house model)\b/i;

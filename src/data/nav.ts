@@ -56,9 +56,9 @@ export const navMenus: NavMenu[] = [
             href: '/#services-transformation',
           },
           {
-            label: 'Private AI',
+            label: 'Valtify',
             description:
-              'Your model, fine-tuned and run on your own hardware.',
+              'Private AI: your model, fine-tuned and run on your own hardware.',
             href: '/solutions/private-ai',
           },
         ],

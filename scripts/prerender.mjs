@@ -51,9 +51,9 @@ const SITEMAP_PATH = join(DIST, 'sitemap.xml')
 const PAGES = [
   {
     route: '/',
-    title: 'Valtara AI | Governed AI for Regulated Canadian Businesses',
+    title: 'Valtara AI | Governed AI for Businesses, from Readiness to Production',
     description:
-      'Governed AI agents for regulated Canadian businesses. Start with a two-week readiness diagnostic, prove value in a 30-day pilot, scale human-in-the-loop.',
+      'Governed AI for businesses, from readiness to production. Start with a two-week readiness diagnostic, prove value in a 30-day pilot, scale human-in-the-loop.',
   },
   {
     route: '/demos',
@@ -77,7 +77,7 @@ const PAGES = [
   {
     // Mirrors privateAiMeta in src/data/privateAi.ts.
     route: '/solutions/private-ai',
-    title: 'Valtara Private AI | Valtara AI',
+    title: 'Valtify | Valtara AI',
     description:
       'Models fine-tuned on your data and run on your own hardware. You own the data, the trained weights and the logs.',
   },

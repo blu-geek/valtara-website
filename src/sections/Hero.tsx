@@ -83,7 +83,7 @@ export function Hero() {
           <p className="mb-4 text-sm tracking-[0.18em] text-white/70 uppercase">
             {hero.eyebrow}
           </p>
-          <h1 className="text-[2.5rem] leading-[1.1] sm:text-6xl sm:leading-tight lg:text-[90.4px] lg:leading-[94px]">
+          <h1 className="text-[2.5rem] leading-[1.1] sm:text-6xl sm:leading-tight lg:text-[76px] lg:leading-[80px]">
             {hero.headline}
           </h1>
           <p className="mt-6 max-w-xl text-white/80">{hero.subhead}</p>

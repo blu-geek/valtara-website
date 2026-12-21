@@ -112,7 +112,7 @@ const firstMoves = [
 ]
 
 // Optional module, added when a client asks about running AI on its own
-// hardware (Valtara Private AI). Illustrative, like everything on this page.
+// hardware (Valtify). Illustrative, like everything on this page.
 const privateAiCheck = [
   {
     question: 'Must the data stay in house?',

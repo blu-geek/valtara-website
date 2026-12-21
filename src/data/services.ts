@@ -133,10 +133,10 @@ export const services: Service[] = [
     // keep copy free of client names, outcomes, timelines, prices and
     // compliance claims. Detail page: src/pages/PrivateAiPage.tsx.
     id: 'private-ai',
-    name: 'Valtara Private AI',
+    name: 'Valtify',
     tagline: 'Your model, fine-tuned and run on your own hardware.',
     description:
-      'Some data should never be sent to an outside AI service. Valtara Private AI fine-tunes an open-weight model on your data and runs it on hardware you own. You keep the data, the trained weights and the logs. It follows the same CPMAI lifecycle as every engagement, from mapping where your data lives to running the model in production.',
+      'Some data should never be sent to an outside AI service. Valtify fine-tunes an open-weight model on your data and runs it on hardware you own. You keep the data, the trained weights and the logs. It follows the same CPMAI lifecycle as every engagement, from mapping where your data lives to running the model in production.',
     cpmaiPhases: [
       'Business Understanding',
       'Data Understanding',

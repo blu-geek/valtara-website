@@ -18,7 +18,7 @@ const topics: { value: string; label: string }[] = [
     'AI readiness / Diagnostic',
     'Pilot build',
   ].map((t) => ({ value: t, label: t })),
-  { value: PRIVATE_AI_TOPIC, label: 'Private AI (models on your own hardware)' },
+  { value: PRIVATE_AI_TOPIC, label: 'Valtify (private AI on your own hardware)' },
   ...[
     'Product demo or walkthrough',
     'Custom build request',
@@ -154,7 +154,7 @@ export function ContactPage() {
         name: lead.name,
         email: lead.email,
         notes: [
-          lead.topic === PRIVATE_AI_TOPIC ? 'Valtara Private AI' : lead.topic,
+          lead.topic === PRIVATE_AI_TOPIC ? 'Valtify' : lead.topic,
           lead.message.slice(0, 300),
           lead.budget && `Budget: ${lead.budget}`,
           lead.timeline && `Timeline: ${lead.timeline}`,

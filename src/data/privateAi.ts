@@ -1,18 +1,18 @@
 // Content for /solutions/private-ai (src/pages/PrivateAiPage.tsx).
 //
-// "Valtara Private AI" is a working name, pending a trademark check
+// "Valtify" is the chosen name, pending a trademark check
 // (2026-12-21), and the offering is not announced yet. Copy rules for this
 // file: no client names, outcomes, timelines, prices or compliance claims.
 // Describe what the client owns and how delivery runs, nothing more.
 
-export const PRIVATE_AI_NAME = 'Valtara Private AI'
+export const PRIVATE_AI_NAME = 'Valtify'
 export const PRIVATE_AI_PATH = '/solutions/private-ai'
 /** Lead topic, stored in the Supabase `leads.topic` column. */
 export const PRIVATE_AI_TOPIC = 'private-ai'
 
 export const privateAiMeta = {
   // Must match the /solutions/private-ai entry in scripts/prerender.mjs.
-  title: 'Valtara Private AI | Valtara AI',
+  title: 'Valtify | Valtara AI',
   description:
     'Models fine-tuned on your data and run on your own hardware. You own the data, the trained weights and the logs.',
 }
