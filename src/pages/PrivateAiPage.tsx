@@ -1,4 +1,3 @@
-import { useSyncExternalStore } from 'react'
 import { Container } from '../components/Container'
 import { SectionHeading } from '../components/SectionHeading'
 import { Button } from '../components/Button'
@@ -14,7 +13,6 @@ import {
   PRIVATE_AI_PATH,
   PRIVATE_AI_TOPIC,
   activePrivateAiHero,
-  previewPrivateAiHeroFromQuery,
   privateAiFit,
   privateAiMeta,
   privateAiOwned,
@@ -34,7 +32,6 @@ import {
 // private_ai_cta_click for them. The contact link preselects the
 // "private-ai" topic, which is what lands in leads.topic.
 
-const noopSubscribe = () => () => {}
 const contactHref = `/contact?topic=${PRIVATE_AI_TOPIC}`
 
 const faqSchema = {
@@ -90,14 +87,7 @@ export function PrivateAiPage() {
     canonicalPath: PRIVATE_AI_PATH,
   })
 
-  // PREVIEW SWITCH (temporary, see previewPrivateAiHeroFromQuery): the
-  // prerender snapshot is always the active headline, so hydration matches;
-  // the browser snapshot honours ?hero=.
-  const hero = useSyncExternalStore(
-    noopSubscribe,
-    () => previewPrivateAiHeroFromQuery() ?? activePrivateAiHero,
-    () => activePrivateAiHero,
-  )
+  const hero = activePrivateAiHero
 
   return (
     <>

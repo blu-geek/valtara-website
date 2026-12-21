@@ -30,18 +30,6 @@ export const privateAiHeroes = {
 
 export const activePrivateAiHero: PrivateAiHero = privateAiHeroes.yours
 
-// PREVIEW SWITCH (temporary): open the page with ?hero=yours, ?hero=building
-// or ?hero=own to compare headlines. Read in the browser only, after
-// hydration, so the prerendered HTML always carries the active headline.
-// REMOVE before production, with the homepage switch in src/data/hero.ts.
-export function previewPrivateAiHeroFromQuery(): PrivateAiHero | null {
-  if (typeof window === 'undefined') return null
-  const key = new URLSearchParams(window.location.search).get('hero')
-  return key && key in privateAiHeroes
-    ? privateAiHeroes[key as keyof typeof privateAiHeroes]
-    : null
-}
-
 export const privateAiSubhead =
   'We fine-tune an open-weight model on your data and run it on hardware you own. The data, the trained weights and the logs stay with you.'
 
