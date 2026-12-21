@@ -1,14 +1,206 @@
 {
   "buildCommand": "npm run build && npm run prerender && npm run knowledge",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/spa.html" }],
+  "redirects": [
+    {
+      "source": "/privacy-policy",
+      "destination": "https://valtara.ai/legal/privacy",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "legal.valtara.ai"
+        }
+      ]
+    },
+    {
+      "source": "/terms-of-service",
+      "destination": "https://valtara.ai/legal/terms",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "legal.valtara.ai"
+        }
+      ]
+    },
+    {
+      "source": "/terms",
+      "destination": "https://valtara.ai/legal/terms",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "legal.valtara.ai"
+        }
+      ]
+    },
+    {
+      "source": "/cookies-policy",
+      "destination": "https://valtara.ai/legal/cookies",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "legal.valtara.ai"
+        }
+      ]
+    },
+    {
+      "source": "/cookie-policy",
+      "destination": "https://valtara.ai/legal/cookies",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "legal.valtara.ai"
+        }
+      ]
+    },
+    {
+      "source": "/gdpr",
+      "destination": "https://valtara.ai/legal/privacy#rights",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "legal.valtara.ai"
+        }
+      ]
+    },
+    {
+      "source": "/ip-policy",
+      "destination": "https://valtara.ai/legal/ip-policy",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "legal.valtara.ai"
+        }
+      ]
+    },
+    {
+      "source": "/api-policy",
+      "destination": "https://valtara.ai/legal/third-party-services",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "legal.valtara.ai"
+        }
+      ]
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://valtara.ai/legal",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "legal.valtara.ai"
+        }
+      ]
+    },
+    {
+      "source": "/contact",
+      "destination": "https://valtara.ai/contact",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "faq.valtara.ai"
+        }
+      ]
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://valtara.ai/faq",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "faq.valtara.ai"
+        }
+      ]
+    },
+    {
+      "source": "/privacy",
+      "destination": "/legal/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/legal/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/terms",
+      "destination": "/legal/terms",
+      "permanent": true
+    },
+    {
+      "source": "/terms-of-service",
+      "destination": "/legal/terms",
+      "permanent": true
+    },
+    {
+      "source": "/cookies",
+      "destination": "/legal/cookies",
+      "permanent": true
+    },
+    {
+      "source": "/cookies-policy",
+      "destination": "/legal/cookies",
+      "permanent": true
+    },
+    {
+      "source": "/cookie-policy",
+      "destination": "/legal/cookies",
+      "permanent": true
+    },
+    {
+      "source": "/gdpr",
+      "destination": "/legal/privacy#rights",
+      "permanent": true
+    },
+    {
+      "source": "/ip-policy",
+      "destination": "/legal/ip-policy",
+      "permanent": true
+    },
+    {
+      "source": "/api-policy",
+      "destination": "/legal/third-party-services",
+      "permanent": true
+    },
+    {
+      "source": "/faqs",
+      "destination": "/faq",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/spa.html"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
         {
           "key": "Permissions-Policy",
           "value": "camera=(), microphone=(), geolocation=()"
@@ -18,19 +210,28 @@
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/llms.txt",
       "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
       ]
     },
     {
       "source": "/images/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     }
   ]

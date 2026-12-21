@@ -52,5 +52,7 @@ Valtara delivers every engagement through the six-phase CPMAI (Cognitive Project
 - Email: info@valtara.ai
 - [Book a Call](https://cal.com/meet-fo/welcome)
 - [Contact form](https://valtara.ai/contact)
-- [FAQ](https://faq.valtara.ai)
+- [FAQ](https://valtara.ai/faq)
+- [Privacy Policy](https://valtara.ai/legal/privacy)
+- [Terms of Service](https://valtara.ai/legal/terms)
 - [LinkedIn](https://linkedin.com/company/valtara-ai)

@@ -75,6 +75,50 @@ const PAGES = [
       'Tell Valtara AI what you want to build or fix. Share the workflow, product idea or question, and the team will come back with a clear next step.',
   },
   {
+    route: '/faq',
+    title: 'FAQ | Valtara AI',
+    description:
+      'Answers on how Valtara AI works: engagements, integrations, data protection, responsible AI and Valtify.',
+  },
+  // /legal and /legal/*: mirror LegalIndexPage and each doc's title and
+  // summary in src/data/legal.ts.
+  {
+    route: '/legal',
+    title: 'Legal | Valtara AI',
+    description:
+      'Valtara AI’s privacy policy, terms of service, cookie policy, intellectual property policy and third-party services.',
+  },
+  {
+    route: '/legal/privacy',
+    title: 'Privacy Policy | Valtara AI',
+    description:
+      'What personal information we collect, why, who processes it for us, how long we keep it, and your rights.',
+  },
+  {
+    route: '/legal/terms',
+    title: 'Terms of Service | Valtara AI',
+    description:
+      'The terms for using valtara.ai, its subdomains, Valt and our demos, and how they relate to client agreements.',
+  },
+  {
+    route: '/legal/cookies',
+    title: 'Cookie Policy | Valtara AI',
+    description:
+      'The cookies and browser storage our sites use, what each is for, and how to change your choice.',
+  },
+  {
+    route: '/legal/ip-policy',
+    title: 'Intellectual Property Policy | Valtara AI',
+    description:
+      'Who owns what in client projects, Valtify deployments, partnerships and licensing arrangements.',
+  },
+  {
+    route: '/legal/third-party-services',
+    title: 'Third-Party Services | Valtara AI',
+    description:
+      'The service providers that process data for us, what each does, and how we depend on them.',
+  },
+  {
     // Mirrors privateAiMeta in src/data/privateAi.ts.
     route: '/solutions/private-ai',
     title: 'Valtify | Valtara AI',
@@ -280,6 +324,7 @@ function sitemapHintsFor(route) {
   if (route === '/') return { changefreq: 'weekly', priority: '1.0' }
   if (route === '/demos') return { changefreq: 'weekly', priority: '0.8' }
   if (route.startsWith('/solutions/')) return { changefreq: 'monthly', priority: '0.8' }
+  if (route.startsWith('/legal')) return { changefreq: 'yearly', priority: '0.3' }
   return { changefreq: 'monthly', priority: '0.7' }
 }
 

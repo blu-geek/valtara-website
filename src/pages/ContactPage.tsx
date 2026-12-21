@@ -364,7 +364,12 @@ export function ContactPage() {
                   className="accent-brand-blue mt-1 h-4 w-4 shrink-0"
                 />
                 <span>
-                  I agree that Valtara AI may contact me about this request. *
+                  I agree that Valtara AI may contact me about this request,
+                  as described in the{' '}
+                  <a href="/legal/privacy" className="text-brand-blue hover:underline">
+                    Privacy Policy
+                  </a>
+                  . *
                 </span>
               </label>
 

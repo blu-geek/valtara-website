@@ -55,22 +55,15 @@ const columns: { heading: string; links: FooterLink[] }[] = [
   {
     heading: 'Navigate',
     links: [
-      {
-        label: 'Privacy',
-        href: 'https://legal.valtara.ai/privacy-policy',
-        external: true,
-      },
-      {
-        label: 'Terms',
-        href: 'https://legal.valtara.ai/terms-of-service',
-        external: true,
-      },
+      { label: 'Privacy', href: '/legal/privacy' },
+      { label: 'Terms', href: '/legal/terms' },
+      { label: 'Legal', href: '/legal' },
       {
         label: 'Podcast',
         href: 'https://open.spotify.com/show/5QlCRINKbLxHgqUl51esZe',
         external: true,
       },
-      { label: 'FAQ', href: 'https://faq.valtara.ai', external: true },
+      { label: 'FAQ', href: '/faq' },
     ],
   },
 ]

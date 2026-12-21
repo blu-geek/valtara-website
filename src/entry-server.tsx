@@ -19,6 +19,7 @@ import { enterpriseSolutions } from './data/innovativeSolutions'
 import { prototypeLandings } from './data/prototypeLandings'
 import { publishedCaseStudies } from './data/caseStudies'
 import { publishedInsights } from './data/insights'
+import { legalDocs, legalPath } from './data/legal'
 
 // Every public route the app can render, derived from the same data the
 // pages use. prerender.mjs renders each one and builds the sitemap from it,
@@ -29,6 +30,9 @@ export const publicRoutes: string[] = [
   '/demos',
   '/sample-readiness-brief',
   '/contact',
+  '/faq',
+  '/legal',
+  ...legalDocs.map((doc) => legalPath(doc.slug)),
   '/solutions/private-ai',
   ...enterpriseSolutions
     .filter((solution) => solution.id)

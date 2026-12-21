@@ -39,9 +39,7 @@ export function Faq() {
         <FaqAccordion />
         <div className="mt-10 flex justify-center">
           <Button
-            href="https://faq.valtara.ai"
-            target="_blank"
-            rel="noreferrer"
+            href="/faq"
             variant="primary"
           >
             See More FAQs

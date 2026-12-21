@@ -167,8 +167,7 @@ export const navMenus: NavMenu[] = [
           {
             label: 'FAQs',
             description: 'Frequently asked questions',
-            href: 'https://faq.valtara.ai',
-            external: true,
+            href: '/faq',
           },
           {
             label: 'Contact',

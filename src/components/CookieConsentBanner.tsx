@@ -7,7 +7,7 @@ import {
   type Consent,
 } from './cookieConsent'
 
-const POLICY_URL = 'https://legal.valtara.ai/cookies-policy'
+const POLICY_URL = '/legal/cookies'
 
 // Accept and Reject share one style on purpose: consent guidance (GDPR /
 // ePrivacy regulators, Quebec Law 25, PIPEDA meaningful-consent guidelines)

@@ -47,7 +47,8 @@
     placeholder: 'Type a message',
     send: 'Send',
     formIntro: "Share a few details about your project and we'll come back with an estimate.",
-    legal: 'By submitting, you agree to receive SMS or e-mails for the provided channel. Rates may apply.',
+    // Was GHL's SMS/e-mail consent line; Valt only emails (2026-12-21).
+    legal: 'By submitting, you agree that Valtara AI may contact you by email about this request. Privacy: valtara.ai/legal/privacy',
     thanks: 'Thank You!',
     success: 'One of our representatives will contact you shortly.',
     nextBook: 'Next step: pick a time below to walk through your project with us.',

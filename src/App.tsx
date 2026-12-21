@@ -12,6 +12,8 @@ import { NotFoundPage } from './pages/NotFoundPage'
 import { SampleBriefPage } from './pages/SampleBriefPage'
 import { ContactPage } from './pages/ContactPage'
 import { PrivateAiPage } from './pages/PrivateAiPage'
+import { LegalIndexPage, LegalPage } from './pages/LegalPage'
+import { FaqPage } from './pages/FaqPage'
 
 // Code-split the 3 product prototypes — each pulls in its own chart/dnd-kit
 // code, none of which the marketing homepage (the page most visitors and
@@ -68,6 +70,9 @@ export function AppRoutes() {
           <Route path="case-studies/:slug" element={<CaseStudyPage />} />
           <Route path="sample-readiness-brief" element={<SampleBriefPage />} />
           <Route path="contact" element={<ContactPage />} />
+          <Route path="faq" element={<FaqPage />} />
+          <Route path="legal" element={<LegalIndexPage />} />
+          <Route path="legal/:slug" element={<LegalPage />} />
           <Route
             path="insights"
             element={
