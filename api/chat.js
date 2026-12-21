@@ -78,7 +78,9 @@ export default async function handler(req, res) {
     try { await sbInsert("assistant_log", { site, question, answer: reply, ip_hash: ih }); }
     catch (e) { console.error("log failed", e.message); }
   }
-  return res.status(200).json({ reply, action: action || (unanswered ? "quote" : undefined), topic: topicOf(messages) });
+  // If Valt says the calendar is opening, make sure it does.
+  const said = /calendar is opening/i.test(reply) ? "book" : undefined;
+  return res.status(200).json({ reply, action: action || said || (unanswered ? "quote" : undefined), topic: topicOf(messages) });
 }
 
 // Last 8 turns, strings only, 400 chars each, alternating roles starting with user.
