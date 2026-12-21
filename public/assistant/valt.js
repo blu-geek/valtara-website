@@ -51,6 +51,7 @@
     legal: 'By submitting, you agree that Valtara AI may contact you by email about this request. Privacy: valtara.ai/legal/privacy',
     thanks: 'Thank You!',
     success: 'One of our representatives will contact you shortly.',
+    successAck: 'One of our representatives will contact you shortly. We have emailed you a confirmation.',
     nextBook: 'Next step: pick a time below to walk through your project with us.',
     bookIntro: 'Pick a time that works for you.',
     booked: "You're booked! Check your email for the confirmation and meeting details.",
@@ -348,7 +349,7 @@
     }
     if (m.kind === 'thanks') {
       renderBubble({ role: 'assistant', text: TEXT.thanks, ts: m.ts })
-      renderBubble({ role: 'assistant', text: TEXT.success, ts: m.ts })
+      renderBubble({ role: 'assistant', text: m.text || TEXT.success, ts: m.ts })
       return
     }
     if (m.kind === 'book') {
@@ -458,6 +459,8 @@
         body: JSON.stringify(lead),
       }).then(function (r) {
         if (!r.ok) throw new Error(String(r.status))
+        return r.json().catch(function () { return {} })
+      }).then(function (res) {
         leadSent = true
         sset(localStorage, NAME_KEY, lead.name.split(/\s+/)[0].slice(0, 40))
         // Prefill for the calendar: who they are and what they want scoped.
@@ -466,7 +469,7 @@
           (lead.org ? ' | ' + lead.org : '')
         sset(sessionStorage, LEAD_KEY, JSON.stringify({ name: lead.name, email: lead.email, notes: notes }))
         wrap.remove()
-        push({ role: 'assistant', text: TEXT.success, ts: Date.now(), kind: 'thanks' })
+        push({ role: 'assistant', text: res && res.ack ? TEXT.successAck : TEXT.success, ts: Date.now(), kind: 'thanks' })
         showBooking(TEXT.nextBook)
       }).catch(function () {
         err.textContent = TEXT.formError
@@ -553,7 +556,7 @@
     if ((m.kind === 'form' || m.kind === 'book') && first) log.scrollTop = Math.max(0, first.offsetTop - log.offsetTop - 8)
     else scroll()
     if (m.role === 'assistant') {
-      liveRegion.textContent = m.kind === 'thanks' ? TEXT.thanks + ' ' + TEXT.success : m.text
+      liveRegion.textContent = m.kind === 'thanks' ? TEXT.thanks + ' ' + (m.text || TEXT.success) : m.text
       if (open && m.kind !== 'form' && m.kind !== 'book') chime()
     }
   }

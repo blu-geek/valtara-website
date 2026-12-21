@@ -24,10 +24,24 @@ export const LEGAL_EMAIL = 'info@valtara.ai'
 export const LEGAL_ENTITY = 'Valtara Inc.'
 export const LEGAL_LOCATION = 'Saskatoon, Saskatchewan, Canada'
 
+// Block kinds mirror the components of the Aug 2025 legal.valtara.ai pages
+// (Digital Minute Book/Legal/GDPR/*.html), which LegalPage reproduces:
+// table → card grid (provider-item / right-item), accent → left-bordered
+// cards (legal-basis), rows → retention-table, highlight → navy
+// highlight-box, box → info box (legal-section), warning → warning-box.
+export interface LegalCard {
+  title: string
+  text: string
+}
+
 export type LegalBlock =
   | { kind: 'p'; text: string }
   | { kind: 'list'; items: string[] }
   | { kind: 'table'; head: string[]; rows: string[][] }
+  | { kind: 'accent'; cards: LegalCard[] }
+  | { kind: 'rows'; title: string; rows: [string, string][] }
+  | { kind: 'highlight'; text: string }
+  | { kind: 'box'; title: string; items: string[]; tone?: 'info' | 'warning' }
 
 export interface LegalSection {
   id: string
@@ -38,6 +52,8 @@ export interface LegalSection {
 export interface LegalDoc {
   slug: string
   title: string
+  /** Header subtitle, as on the original pages ("Valtara.ai - ..."). */
+  subtitle: string
   /** One line for the /legal index and the meta description. */
   summary: string
   intro: string[]
@@ -52,12 +68,52 @@ const table = (head: string[], rows: string[][]): LegalBlock => ({
   rows,
 })
 
+const accent = (...cards: [string, string][]): LegalBlock => ({
+  kind: 'accent',
+  cards: cards.map(([title, text]) => ({ title, text })),
+})
+const rows = (title: string, ...r: [string, string][]): LegalBlock => ({
+  kind: 'rows',
+  title,
+  rows: r,
+})
+const highlight = (text: string): LegalBlock => ({ kind: 'highlight', text })
+const box = (
+  title: string,
+  items: string[],
+  tone: 'info' | 'warning' = 'info',
+): LegalBlock => ({ kind: 'box', title, items, tone })
+
+// From the Dec 2026 capability statement
+// (Claude Assistant/references/capability-statement/), street address
+// withheld there too ("available on request").
+const companyCards = table(
+  ['Item', 'Detail'],
+  [
+    ['Company name', `${LEGAL_ENTITY} (dba Valtara AI)`],
+    [
+      'Incorporation',
+      'Federally incorporated in Canada, May 8, 2025; extra-provincially registered in Saskatchewan',
+    ],
+    ['Location', LEGAL_LOCATION],
+    ['Email', `[${LEGAL_EMAIL}](mailto:${LEGAL_EMAIL})`],
+  ],
+)
+
 const contactSection: LegalSection = {
   id: 'contact',
-  heading: 'Contact us',
+  heading: 'Contact information',
   blocks: [
     p(
-      `${LEGAL_ENTITY}, ${LEGAL_LOCATION}. Email [${LEGAL_EMAIL}](mailto:${LEGAL_EMAIL}). For privacy matters, address your message to our Privacy Officer.`,
+      'Questions about this policy, or a request about your information? Contact us. For privacy matters, address your message to our Privacy Officer.',
+    ),
+    table(
+      ['Item', 'Detail'],
+      [
+        ['Company', LEGAL_ENTITY],
+        ['Location', LEGAL_LOCATION],
+        ['Email', `[${LEGAL_EMAIL}](mailto:${LEGAL_EMAIL})`],
+      ],
     ),
   ],
 }
@@ -69,6 +125,7 @@ const contactSection: LegalSection = {
 const privacy: LegalDoc = {
   slug: 'privacy',
   title: 'Privacy Policy',
+  subtitle: 'Valtara.ai - Data Protection & Privacy',
   summary:
     'What personal information we collect, why, who processes it for us, how long we keep it, and your rights.',
   intro: [
@@ -77,8 +134,21 @@ const privacy: LegalDoc = {
   ],
   sections: [
     {
+      id: 'about',
+      heading: '1. About us',
+      blocks: [
+        companyCards,
+        p(
+          'Valtara helps organizations adopt AI responsibly by combining AI enablement, AI governance and system architecture. We advise on readiness and strategy, build generative AI, agentic and automation systems, run private models on client hardware (Valtify), and design, build and operate our own AI products.',
+        ),
+        p(
+          'Each Valtara product (such as Bequesta, Livestockr, FinSyt and Curanatics) has its own privacy notice, which applies to that product. This policy covers valtara.ai, its subdomains and our services.',
+        ),
+      ],
+    },
+    {
       id: 'accountability',
-      heading: '1. Who is responsible',
+      heading: '2. Who is responsible',
       blocks: [
         p(
           `${LEGAL_ENTITY} is responsible for the personal information described in this policy. For GDPR purposes, we are the controller of website and enquiry data.`,
@@ -87,13 +157,13 @@ const privacy: LegalDoc = {
           `Our Privacy Officer is accountable for this policy and for answering requests about it. Reach them at [${LEGAL_EMAIL}](mailto:${LEGAL_EMAIL}) with “Privacy” in the subject line.`,
         ),
         p(
-          'When we process personal information on a client’s behalf as part of a project, the client decides what is processed and why. We act as their service provider (a processor under the GDPR), under a written agreement. See section 8.',
+          'When we process personal information on a client’s behalf as part of a project, the client decides what is processed and why. We act as their service provider (a processor under the GDPR), under a written agreement. See section 9.',
         ),
       ],
     },
     {
       id: 'collect',
-      heading: '2. What we collect',
+      heading: '3. What we collect',
       blocks: [
         table(
           ['Source', 'What we collect'],
@@ -135,7 +205,7 @@ const privacy: LegalDoc = {
     },
     {
       id: 'use',
-      heading: '3. Why we use it',
+      heading: '4. Why we use it',
       blocks: [
         list(
           'To answer your enquiry, prepare proposals and hold the calls you book.',
@@ -152,47 +222,44 @@ const privacy: LegalDoc = {
     },
     {
       id: 'legal-basis',
-      heading: '4. Consent and legal bases',
+      heading: '5. Consent and legal bases',
       blocks: [
         p(
           'Under PIPEDA we rely on your consent, which is express where the information is sensitive or where we ask you to tick a box, and implied where the purpose is obvious (for example, replying to an email you sent us). You can withdraw consent at any time, subject to legal or contractual limits.',
         ),
         p('If the GDPR or UK GDPR applies to you, our legal bases are:'),
-        table(
-          ['Basis', 'Used for'],
+        accent(
+          ['Consent', 'Analytics cookies and marketing emails.'],
           [
-            ['Consent', 'Analytics cookies and marketing emails.'],
-            [
-              'Contract, or steps before one',
-              'Answering enquiries, proposals, booking calls, delivering services.',
-            ],
-            [
-              'Legitimate interests',
-              'Security, abuse prevention, running Valt, and improving our services. We balance these against your rights.',
-            ],
-            ['Legal obligation', 'Accounting, tax and legal records.'],
+            'Contract',
+            'Answering enquiries, proposals, booking calls and delivering services, or the steps before a contract.',
           ],
+          [
+            'Legitimate interests',
+            'Security, abuse prevention, running Valt, and improving our services. We balance these against your rights.',
+          ],
+          ['Legal obligation', 'Accounting, tax and legal records.'],
         ),
       ],
     },
     {
       id: 'valt',
-      heading: '5. Valt, our AI assistant',
+      heading: '6. Valt, our AI assistant',
       blocks: [
         p(
           'Valt answers questions about Valtara using only the content of our website. Its replies are generated by an AI model, Anthropic’s Claude, so they can be wrong; check anything important with us directly.',
         ),
-        list(
+        box('How Valt handles your messages', [
           'Your messages are sent to Anthropic to generate each reply. We have not authorized Anthropic to use them to train its models.',
           'We keep a log of questions and answers, with a hashed IP address, to improve Valt and to enforce a daily usage limit. We delete the log after 90 days.',
           'The conversation itself is stored in your browser’s session storage and clears when you close the tab.',
           'Please do not share sensitive information (health, financial or government ID details) with Valt.',
-        ),
+        ]),
       ],
     },
     {
       id: 'share',
-      heading: '6. Who we share it with',
+      heading: '7. Who we share it with',
       blocks: [
         p(
           'We share personal information only with service providers who process it for us, under contracts that require them to protect it and use it only for our purposes. The current list, with what each provider does, is on our [Third-Party Services](/legal/third-party-services) page.',
@@ -204,7 +271,7 @@ const privacy: LegalDoc = {
     },
     {
       id: 'transfers',
-      heading: '7. Where your information is processed',
+      heading: '8. Where your information is processed',
       blocks: [
         p(
           'We are based in Canada. Several of our providers process data in the United States, and some client infrastructure runs in the European Union. Information processed in another country is subject to that country’s laws, which may allow its authorities to access it.',
@@ -216,7 +283,7 @@ const privacy: LegalDoc = {
     },
     {
       id: 'client-data',
-      heading: '8. Client project data and Valtify',
+      heading: '9. Client project data and Valtify',
       blocks: [
         p(
           'When a client shares data with us for a build, a pilot or a readiness diagnostic, we use it only to deliver that work, under a written agreement. Where personal information is involved, that agreement includes a data processing addendum (DPA) setting out instructions, security measures, subprocessors, and the return or deletion of the data at the end.',
@@ -228,41 +295,28 @@ const privacy: LegalDoc = {
     },
     {
       id: 'retention',
-      heading: '9. How long we keep it',
+      heading: '10. How long we keep it',
       blocks: [
-        table(
-          ['Information', 'Kept for'],
-          [
-            [
-              'Enquiries and leads',
-              'Up to 3 years after our last interaction, then deleted.',
-            ],
-            ['Valt question-and-answer log', '90 days.'],
-            [
-              'Google Analytics data',
-              'No more than 14 months, as set in our Analytics account.',
-            ],
-            [
-              'Client project data',
-              'As the client’s agreement and DPA specify; returned or deleted at the end of the engagement.',
-            ],
-            [
-              'Contracts, invoices and accounting records',
-              'As long as tax and corporate law require (generally six years in Canada).',
-            ],
-          ],
+        rows(
+          'Retention periods',
+          ['Enquiries and leads', 'Up to 3 years after our last interaction'],
+          ['Valt question-and-answer log', '90 days'],
+          ['Google Analytics data', 'No more than 14 months'],
+          ['Client project data', 'As the client’s agreement and DPA specify'],
+          ['Accounting and tax records', 'As the law requires (generally 6 years)'],
         ),
       ],
     },
     {
       id: 'security',
-      heading: '10. How we protect it',
+      heading: '11. How we protect it',
       blocks: [
         list(
           'Encryption in transit (HTTPS) on all our sites, and encryption at rest provided by our hosting and database providers.',
           'Access limited to the people who need it, with multi-factor authentication on the accounts that hold personal information.',
           'Database access controls: website forms can write leads, but only an authorized Valtara account can read them.',
           'Keeping what we collect to what we need for the purposes above.',
+          'Written AI governance, security, privacy and incident response policies that our team and delivery partners follow.',
         ),
         p(
           'No system is perfectly secure. If a breach of security safeguards creates a real risk of significant harm, we will report it to the Office of the Privacy Commissioner of Canada and notify the people affected, as PIPEDA requires, and meet the GDPR’s notification duties where they apply.',
@@ -271,20 +325,24 @@ const privacy: LegalDoc = {
     },
     {
       id: 'rights',
-      heading: '11. Your rights',
+      heading: '12. Your rights',
       blocks: [
         p('You can ask us to:'),
-        list(
-          'Tell you what personal information we hold about you and give you a copy.',
-          'Correct information that is inaccurate or incomplete.',
-          'Delete your information, or stop using it for a purpose, where we no longer need it or you withdraw consent.',
-          'Give you your information in a structured, commonly used format (data portability, under Quebec Law 25 and the GDPR).',
-          'Stop sending you marketing, at any time.',
-          'If the GDPR applies: restrict processing, or object to processing based on our legitimate interests.',
+        table(
+          ['Right', 'What it means'],
+          [
+            ['Access', 'Tell you what we hold about you and give you a copy'],
+            ['Correction', 'Fix information that is inaccurate or incomplete'],
+            ['Deletion', 'Delete it where we no longer need it or you withdraw consent'],
+            ['Portability', 'Give it to you in a structured, commonly used format'],
+            ['Withdraw consent', 'Stop marketing or analytics at any time'],
+            ['Restriction and objection', 'Limit or object to processing (where the GDPR applies)'],
+          ],
         ),
         p(
-          `Email [${LEGAL_EMAIL}](mailto:${LEGAL_EMAIL}) with “Privacy request” in the subject. We may need to confirm your identity first. We respond within 30 days, or tell you within that time if we need longer and why.`,
+          `Email [${LEGAL_EMAIL}](mailto:${LEGAL_EMAIL}) with “Privacy request” in the subject. We may need to confirm your identity first.`,
         ),
+        highlight('We respond to every privacy request within 30 days.'),
         p(
           'If you are not satisfied with our answer, you can complain to the Office of the Privacy Commissioner of Canada (priv.gc.ca), Quebec’s Commission d’accès à l’information, or, in the EU or UK, your local data protection authority.',
         ),
@@ -292,7 +350,7 @@ const privacy: LegalDoc = {
     },
     {
       id: 'cookies',
-      heading: '12. Cookies',
+      heading: '13. Cookies',
       blocks: [
         p(
           'We ask before setting any non-essential cookie, and you can change your choice at any time with the “Cookie settings” link in our footer. Details are in our [Cookie Policy](/legal/cookies).',
@@ -301,7 +359,7 @@ const privacy: LegalDoc = {
     },
     {
       id: 'changes',
-      heading: '13. Changes to this policy',
+      heading: '14. Changes to this policy',
       blocks: [
         p(
           'We will update this page when our practices change and revise the date at the top. If a change materially affects how we use information we already hold, we will tell you before it takes effect, by email where we have it.',
@@ -319,6 +377,7 @@ const privacy: LegalDoc = {
 const terms: LegalDoc = {
   slug: 'terms',
   title: 'Terms of Service',
+  subtitle: 'Valtara.ai - Legal Agreement',
   summary:
     'The terms for using valtara.ai, its subdomains, Valt and our demos, and how they relate to client agreements.',
   intro: [
@@ -331,7 +390,18 @@ const terms: LegalDoc = {
       heading: '1. What we offer',
       blocks: [
         p(
-          'Valtara provides AI advisory (readiness diagnostics and roadmaps), custom AI and automation builds, Valtify (models fine-tuned on a client’s data and run on the client’s own hardware), and its own software products. The Sites describe these services and let you contact us, book a call or try demos.',
+          'Valtara helps organizations adopt AI responsibly, combining AI enablement, AI governance and system architecture. The Sites describe these services and let you contact us, book a call or try demos:',
+        ),
+        table(
+          ['Service', 'Description'],
+          [
+            ['AI enablement and strategy', 'Readiness diagnostics, use-case discovery, roadmaps, pilot design and adoption support'],
+            ['AI governance', 'Responsible-AI controls, guardrails, risk and data-flow review, auditability'],
+            ['Generative AI and agents', 'LLM applications, retrieval-augmented generation (RAG), AI agents and agentic workflows'],
+            ['Automation and integration', 'Workflow automation and integration with CRM, email, accounting and third-party APIs'],
+            ['Valtify', 'Models fine-tuned on a client’s data and run on the client’s own hardware'],
+            ['Products', 'AI software products Valtara designs, builds and operates'],
+          ],
         ),
       ],
     },
@@ -350,26 +420,25 @@ const terms: LegalDoc = {
       id: 'demos',
       heading: '3. Demos, prototypes and Valt',
       blocks: [
-        list(
+        box('Please note', [
           'Demos and prototypes show capabilities. They may use sample data, change or be removed at any time, and are not production services.',
           'Do not enter real personal, confidential or regulated data into a demo unless we have agreed it in writing.',
           'Valt’s answers are AI-generated from our website content and may be incomplete or wrong. They are not professional, legal, financial or technical advice and do not form an offer or commitment. Only a signed agreement does.',
-        ),
+        ]),
       ],
     },
     {
       id: 'acceptable-use',
       heading: '4. Acceptable use',
       blocks: [
-        p('When using the Sites, you agree not to:'),
-        list(
+        box('Prohibited activities', [
           'Break any law, or infringe anyone’s rights, including privacy and intellectual property rights.',
           'Upload or send unlawful, harmful, defamatory or infringing content, or malware.',
           'Try to gain unauthorized access to the Sites, our systems or other users’ data, or test their security without our written permission.',
           'Overload, scrape or automate requests to the Sites or Valt beyond normal use, or try to bypass usage limits.',
           'Try to make Valt produce harmful content or reveal its instructions, or use its output to mislead others.',
           'Copy, reverse engineer or resell any part of the Sites, except as the law expressly allows.',
-        ),
+        ], 'warning'),
       ],
     },
     {
@@ -470,6 +539,7 @@ const terms: LegalDoc = {
 const cookies: LegalDoc = {
   slug: 'cookies',
   title: 'Cookie Policy',
+  subtitle: 'Valtara.ai - Privacy & Data Protection',
   summary:
     'The cookies and browser storage our sites use, what each is for, and how to change your choice.',
   intro: [
@@ -566,10 +636,11 @@ const cookies: LegalDoc = {
 const ipPolicy: LegalDoc = {
   slug: 'ip-policy',
   title: 'Intellectual Property Policy',
+  subtitle: 'Valtara Inc. - Ownership & Licensing',
   summary:
     'Who owns what in client projects, Valtify deployments, partnerships and licensing arrangements.',
   intro: [
-    `This policy sets out ${LEGAL_ENTITY}'s default position on intellectual property (IP) in its main types of engagement. A signed agreement for a specific engagement takes precedence over it.`,
+    `This policy sets out ${LEGAL_ENTITY}'s default position on intellectual property (IP) in its main types of engagement: client projects, Valtify deployments, Valtara's own products, strategic partnerships and licensing. A signed agreement for a specific engagement takes precedence over it.`,
   ],
   sections: [
     {
@@ -623,7 +694,7 @@ const ipPolicy: LegalDoc = {
       heading: '5. Strategic partnerships',
       blocks: [
         list(
-          'Each party keeps its own pre-existing and independently developed IP.',
+          'Each party keeps its own pre-existing and independently developed IP. This includes joint bids with partners such as CTGIC, where each party’s role is set out in the teaming agreement.',
           'Each grants the other a licence to use its IP only for the partnership’s purpose.',
           'Those licences end when the partnership ends, unless agreed otherwise.',
         ),
@@ -647,6 +718,7 @@ const ipPolicy: LegalDoc = {
       blocks: [
         list(
           'We ask parties to sign a non-disclosure agreement before we share proprietary information, and we sign one before receiving theirs.',
+          'Our delivery partners and contractors in Canada, the US and Nigeria work under written confidentiality and IP terms, so client deliverables and Valtara IP are owned as this policy sets out.',
           'Valtara may register copyrights, trademarks and patents for its technology and brands.',
           'Licensed software may include reasonable measures to confirm it is used within the licence.',
         ),
@@ -672,6 +744,7 @@ const ipPolicy: LegalDoc = {
 const thirdParty: LegalDoc = {
   slug: 'third-party-services',
   title: 'Third-Party Services',
+  subtitle: 'Valtara Inc. - Integrations & Dependencies',
   summary:
     'The service providers that process data for us, what each does, and how we depend on them.',
   intro: [
@@ -736,14 +809,22 @@ const thirdParty: LegalDoc = {
         table(
           ['Provider', 'What it does'],
           [
-            ['Amazon Web Services (AWS)', 'Cloud hosting and infrastructure.'],
-            ['Hetzner', 'Cloud and dedicated server hosting.'],
-            ['n8n', 'Workflow automation and integrations.'],
-            ['Retell AI', 'Voice and conversational AI agents.'],
-            ['VAPI', 'Voice AI orchestration.'],
-            ['Twilio', 'SMS, voice and messaging.'],
+            ['Amazon Web Services (AWS)', 'Cloud hosting and infrastructure'],
+            ['Google Cloud', 'Cloud hosting and infrastructure'],
+            ['Microsoft Azure', 'Cloud hosting and infrastructure'],
+            ['Hetzner', 'Cloud and dedicated server hosting'],
+            ['Railway and Replit', 'Application hosting and development environments'],
+            ['Supabase', 'Managed PostgreSQL databases and authentication'],
+            ['n8n', 'Workflow automation and integrations'],
+            ['Retell AI and VAPI', 'Voice and conversational AI agents'],
+            ['Twilio and SendGrid', 'SMS, voice, messaging and email'],
+            ['OpenAI and Anthropic', 'AI model APIs, under terms that do not allow training on our data'],
+            ['ElevenLabs, HeyGen and Tavus', 'AI voice and video generation'],
+            ['HubSpot and QuickBooks', 'CRM and accounting integrations, where the client uses them'],
+            ['People Data Labs', 'Business data enrichment'],
           ],
         ),
+        highlight('A project uses only the providers agreed with the client before work starts.'),
         p(
           'Which of these a project uses, and where its data is hosted, is agreed with the client before work starts and recorded in the project’s data processing addendum. Valtify deployments run on the client’s own hardware and do not need a hosting provider.',
         ),
@@ -754,6 +835,7 @@ const thirdParty: LegalDoc = {
       heading: '3. How we choose and manage providers',
       blocks: [
         list(
+          'We build on platforms and AI services that publish independent security attestations (such as SOC 2 or ISO/IEC 27001). Those attestations are held by the vendors, not by Valtara, and their scope varies by product, plan and region.',
           'We use providers whose contracts commit them to protect personal information and use it only to provide their service to us.',
           'For EU and UK personal data, we rely on the Standard Contractual Clauses or equivalent safeguards the provider offers.',
           'We give each provider only the data it needs.',

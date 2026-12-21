@@ -86,6 +86,8 @@ export function ContactPage() {
   })
 
   const [status, setStatus] = useState<Status>('idle')
+  // Set when api/lead.js confirms the acknowledgement email went out.
+  const [ackEmail, setAckEmail] = useState<string | null>(null)
   const [errors, setErrors] = useState<Record<string, boolean>>({})
   const [booking, setBooking] = useState<{
     name: string
@@ -150,6 +152,8 @@ export function ContactPage() {
         body: JSON.stringify(lead),
       })
       if (!r.ok) throw new Error(String(r.status))
+      const res = (await r.json().catch(() => ({}))) as { ack?: boolean }
+      setAckEmail(res.ack ? lead.email : null)
       setBooking({
         name: lead.name,
         email: lead.email,
@@ -216,6 +220,12 @@ export function ContactPage() {
                 <>
                   <h2 className="text-2xl">Thank you. We have your details.</h2>
                   <p className="mt-3 text-white/70">
+                    {ackEmail && (
+                      <>
+                        We&rsquo;ve sent a confirmation to{' '}
+                        <span className="text-white">{ackEmail}</span>.{' '}
+                      </>
+                    )}
                     Next step: pick a time below to walk through your project
                     with us. Your details are already filled in.
                   </p>

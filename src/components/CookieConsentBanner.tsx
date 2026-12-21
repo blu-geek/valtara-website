@@ -9,24 +9,16 @@ import {
 
 const POLICY_URL = '/legal/cookies'
 
-// Accept and Reject share one style on purpose: consent guidance (GDPR /
-// ePrivacy regulators, Quebec Law 25, PIPEDA meaningful-consent guidelines)
-// expects refusing to be as easy and as prominent as accepting.
-const choiceButton =
-  'inline-flex h-9 items-center justify-center rounded-full bg-white/10 px-4 text-sm text-white ring-1 ring-white/30 transition-colors hover:bg-white/20 hover:ring-white/50'
+const outlineButton =
+  'rounded-full border border-white/30 px-5 py-2.5 text-sm transition-colors hover:bg-white/10'
 
-const primaryButton =
-  'inline-flex h-9 items-center justify-center rounded-full bg-gradient-to-r from-brand-blue to-accent-purple px-5 text-sm text-white ring-1 ring-white/25 shadow-[0_0_18px_-4px_rgba(124,77,255,0.6),0_0_12px_-4px_rgba(56,152,236,0.5)] transition-all hover:shadow-[0_0_28px_-4px_rgba(124,77,255,0.8),0_0_20px_-4px_rgba(56,152,236,0.65)] hover:ring-white/40'
+const gradientButton =
+  'rounded-full bg-gradient-to-r from-brand-blue to-accent-purple px-5 py-2.5 text-sm text-white ring-1 ring-white/25 shadow-[0_0_18px_-4px_rgba(124,77,255,0.6),0_0_12px_-4px_rgba(56,152,236,0.5)] transition-all hover:shadow-[0_0_28px_-4px_rgba(124,77,255,0.8),0_0_20px_-4px_rgba(56,152,236,0.65)] hover:ring-white/40'
 
 // Copy per audit/site-audit.md — "Cookie banner" section. Consent choice is
 // stored in localStorage and broadcast via `valtara-consent-updated`, which
 // ThirdPartyScripts listens for (GA4 needs analytics). Valt, the chat
 // assistant, waits for any choice so it never sits on top of this banner.
-//
-// Layout: on phones it is a slim bar flush to the bottom edge (~56px), kept
-// under the hero's 64px bottom offset so it never covers the H1 or the
-// hero CTAs. From md up it is a compact card in the bottom-right
-// corner (the desktop hero content sits bottom-left).
 //
 // SSR-safe: renders nothing on the server and on the first client render;
 // localStorage is only read inside the effect.
@@ -84,106 +76,110 @@ export function CookieConsentBanner() {
 
   if (!visible) return null
 
-  if (settingsOpen) {
-    return (
-      <div
-        role="dialog"
-        aria-labelledby="cookie-settings-title"
-        className="fixed inset-x-0 bottom-0 z-50 p-3 md:inset-x-auto md:right-4 md:bottom-4 md:w-[420px] md:p-0"
-      >
-        <div className="max-h-[80vh] overflow-y-auto rounded-2xl border border-white/10 bg-black/85 p-5 text-white shadow-xl backdrop-blur-xl">
-          <div className="flex items-center justify-between">
-            <p id="cookie-settings-title" className="font-heading">
-              Cookie Settings
-            </p>
-            <button
-              onClick={closeSettings}
-              aria-label="Close cookie settings"
-              className="h-8 w-8 rounded-full text-xl leading-none text-white/60 hover:text-white"
-            >
-              ×
-            </button>
-          </div>
-          <div className="mt-4 flex flex-col gap-4">
-            <SettingRow
-              title="Essential Cookies"
-              body="These cookies are necessary for the website to function and cannot be switched off. They are usually only set in response to actions made by you which amount to a request for services, such as setting your privacy preferences, logging in or filling in forms."
-              checked
-              disabled
-            />
-            <SettingRow
-              title="Analytics Cookies"
-              body="These cookies allow us to count visits and traffic sources so we can measure and improve the performance of our site. They help us to know which pages are the most and least popular and see how visitors move around the site."
-              checked={consent.analytics}
-              onChange={(v) => setConsent({ ...consent, analytics: v })}
-            />
-          </div>
-          <p className="mt-4 text-xs text-white/60">
-            <a
-              href={POLICY_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="text-brand-blue hover:underline"
-            >
-              Read our cookie policy
-            </a>
-          </p>
-          <div className="mt-4 flex justify-end gap-2">
-            <button onClick={closeSettings} className={choiceButton}>
-              Cancel
-            </button>
-            <button onClick={() => save(consent)} className={primaryButton}>
-              Save Settings
-            </button>
-          </div>
-        </div>
-      </div>
-    )
-  }
-
+  // Full-width bar, as on the live site (origin/main): heading, explanation
+  // and Reject All / Settings / Accept All, with Settings opening in the same
+  // stretched card.
   return (
     <div
-      role="region"
-      aria-label="Cookie consent"
+      role={settingsOpen ? 'dialog' : 'region'}
+      aria-label={settingsOpen ? undefined : 'Cookie consent'}
+      aria-labelledby={settingsOpen ? 'cookie-settings-title' : undefined}
       data-cookie-banner=""
-      className="fixed inset-x-0 bottom-0 z-50 md:inset-x-auto md:right-4 md:bottom-4 md:w-[380px]"
+      className="fixed inset-x-0 bottom-0 z-50 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:p-4"
     >
-      <div className="flex items-center gap-3 border-t border-white/10 bg-black/85 px-4 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] text-white shadow-xl backdrop-blur-xl md:flex-col md:items-stretch md:gap-4 md:rounded-2xl md:border md:p-5">
-        <p className="min-w-0 flex-1 text-xs leading-4 text-white/75 md:text-sm md:leading-5">
-          We use optional cookies
-          <span className="hidden md:inline"> for analytics</span>
-          .{' '}
-          <button
-            type="button"
-            onClick={() => setSettingsOpen(true)}
-            className="-mx-1 -my-3 inline-block px-1 py-3 text-white underline decoration-white/40 underline-offset-2 hover:decoration-white"
-          >
-            Settings
-          </button>
-          {' · '}
-          <a
-            href={POLICY_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="-mx-1 -my-3 inline-block px-1 py-3 text-brand-blue underline-offset-2 hover:underline"
-          >
-            Policy
-          </a>
-        </p>
-        <div className="flex shrink-0 gap-2 md:justify-end">
-          <button
-            onClick={() => save({ analytics: false })}
-            className={choiceButton}
-          >
-            Reject
-          </button>
-          <button
-            onClick={() => save({ analytics: true })}
-            className={choiceButton}
-          >
-            Accept
-          </button>
-        </div>
+      <div className="mx-auto max-h-[80vh] max-w-[1280px] overflow-y-auto rounded-2xl border border-white/10 bg-black/85 p-5 text-white shadow-xl backdrop-blur-xl md:p-6">
+        {!settingsOpen ? (
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p className="font-heading">
+                We use cookies to enhance your experience
+              </p>
+              <p className="mt-1 max-w-2xl text-sm text-white/70">
+                We use essential cookies to run this site and, with your
+                consent, analytics cookies to understand how it is used and
+                improve it. We don&rsquo;t use advertising cookies. Choose
+                &ldquo;Accept All&rdquo; to allow analytics, &ldquo;Reject
+                All&rdquo; to keep to essentials, or change your choice any time
+                in Settings.{' '}
+                <a
+                  href={POLICY_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-brand-blue hover:underline"
+                >
+                  Learn more
+                </a>
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:flex-wrap">
+              <button
+                onClick={() => save({ analytics: false })}
+                className={outlineButton}
+              >
+                Reject All
+              </button>
+              <button
+                onClick={() => setSettingsOpen(true)}
+                className={outlineButton}
+              >
+                Settings
+              </button>
+              <button
+                onClick={() => save({ analytics: true })}
+                className={gradientButton}
+              >
+                Accept All
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div>
+            <div className="flex items-center justify-between">
+              <p id="cookie-settings-title" className="font-heading">
+                Cookie Settings
+              </p>
+              <button
+                onClick={closeSettings}
+                aria-label="Close cookie settings"
+                className="h-8 w-8 rounded-full text-xl leading-none text-white/60 hover:text-white"
+              >
+                ×
+              </button>
+            </div>
+            <div className="mt-4 flex flex-col gap-4">
+              <SettingRow
+                title="Essential Cookies"
+                body="These are necessary for the website to function and cannot be switched off. They are only set in response to actions you take, such as setting your privacy preferences or filling in forms."
+                checked
+                disabled
+              />
+              <SettingRow
+                title="Analytics Cookies"
+                body="These let us count visits and traffic sources (Google Analytics) so we can measure and improve the site. They show us which pages are most and least popular and how visitors move around. Off unless you switch them on."
+                checked={consent.analytics}
+                onChange={(v) => setConsent({ ...consent, analytics: v })}
+              />
+            </div>
+            <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <a
+                href={POLICY_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="text-brand-blue text-sm hover:underline"
+              >
+                Read our Cookie Policy
+              </a>
+              <div className="flex justify-end gap-2">
+                <button onClick={closeSettings} className={outlineButton}>
+                  Cancel
+                </button>
+                <button onClick={() => save(consent)} className={gradientButton}>
+                  Save Settings
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   )
