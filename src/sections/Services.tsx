@@ -6,7 +6,7 @@ import type { AccordionItem } from '../components/Accordion'
 import { services } from '../data/services'
 import type { Service } from '../data/services'
 
-// Service JSON-LD for the three advisory practices, built only from the
+// Service JSON-LD for the advisory practices, built only from the
 // copy rendered below (src/data/services.ts). Deliberately no ratings,
 // reviews, prices, or certifications — nothing the page doesn't say.
 const serviceSchema = {
@@ -18,7 +18,9 @@ const serviceSchema = {
     serviceType: service.name,
     slogan: service.tagline,
     description: service.description,
-    url: `https://valtara.ai/#services-${service.id}`,
+    url: service.href
+      ? `https://valtara.ai${service.href}`
+      : `https://valtara.ai/#services-${service.id}`,
     provider: {
       '@type': 'Organization',
       name: 'Valtara AI',
@@ -72,6 +74,16 @@ export function Services() {
               </span>
             ))}
           </div>
+          {service.href && (
+            <a
+              href={service.href}
+              data-cta="private-ai"
+              data-cta-label="homepage_card"
+              className="text-brand-blue mt-5 inline-flex min-h-11 items-center text-sm underline-offset-4 hover:underline"
+            >
+              How {service.name} works →
+            </a>
+          )}
         </div>
         <ul className="flex flex-col divide-y divide-black/10">
           {service.offerings.map((offering) => (

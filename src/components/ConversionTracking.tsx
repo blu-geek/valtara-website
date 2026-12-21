@@ -98,13 +98,23 @@ export function ConversionTracking() {
       const link = (e.target as Element | null)?.closest?.('a[href]')
       if (!link) return
       const href = link.getAttribute('href') ?? ''
-      const event = eventFor(href)
-      if (!event) return
-      track(event, {
+      const params = {
         location: locationOf(link),
         link_text: ((link as HTMLElement).innerText || link.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 80),
         link_url: href.slice(0, 200),
-      })
+      }
+      // Valtara Private AI: links tagged data-cta="private-ai" (page CTAs,
+      // homepage card) and any link to the page (nav). Sent alongside the
+      // generic event, so book_call_click and request_build_click still count.
+      if (link.getAttribute('data-cta') === 'private-ai' || /\/solutions\/private-ai\b/.test(href)) {
+        track('private_ai_cta_click', {
+          ...params,
+          cta: link.getAttribute('data-cta-label') ?? 'link',
+        })
+      }
+      const event = eventFor(href)
+      if (!event) return
+      track(event, params)
     }
 
     // GA may already be loaded (returning visitor) or load later when the

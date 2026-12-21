@@ -3,6 +3,7 @@ import { Container } from '../components/Container'
 import { Button } from '../components/Button'
 import { useMeta } from '../hooks/useMeta'
 import { enablementIntakeUrl } from '../data/entryOffers'
+import { PRIVATE_AI_NAME, PRIVATE_AI_PATH } from '../data/privateAi'
 
 // /sample-readiness-brief: what an AI Readiness Diagnostic hands back, shown
 // for a FICTIONAL organization. Structure and rubric follow the readiness
@@ -108,6 +109,31 @@ const firstMoves = [
   'Approve a one-page AI use policy, with named human-review points, within two weeks.',
   'Audit dispatch and billing data: which sheets, which owners, what a single source would take.',
   'Run the 30-day pilot in Operations: AI summaries of dispatch exceptions, measured on time to resolve.',
+]
+
+// Optional module, added when a client asks about running AI on its own
+// hardware (Valtara Private AI). Illustrative, like everything on this page.
+const privateAiCheck = [
+  {
+    question: 'Must the data stay in house?',
+    answer: 'Partly. Customer addresses and rates are covered by client contracts.',
+    ready: true,
+  },
+  {
+    question: 'Is there one clear, repeated task?',
+    answer: 'Yes. Summarizing dispatch exceptions, the same task as the pilot.',
+    ready: true,
+  },
+  {
+    question: 'Is the data for that task in one place?',
+    answer: 'No. It sits in depot spreadsheets (Data · 2 / 5).',
+    ready: false,
+  },
+  {
+    question: 'Is there hardware and IT capacity to run it?',
+    answer: 'Not yet. One IT generalist, no servers suited to a model.',
+    ready: false,
+  },
 ]
 
 function ScoreBar({ score }: { score: number }) {
@@ -326,11 +352,63 @@ export function SampleBriefPage() {
       </section>
 
       <section className="bg-surface py-20">
+        <Container className="max-w-5xl">
+          <p className="text-brand-blue text-sm">Optional module</p>
+          <h2 className="font-heading mt-1 text-2xl">
+            {PRIVATE_AI_NAME}: fit check
+          </h2>
+          <p className="mt-2 text-sm text-black/60">
+            Added when an organization asks about running a model on its own
+            hardware. Four questions, answered from the intake.
+          </p>
+          <ul className="mt-8 grid gap-4 md:grid-cols-2">
+            {privateAiCheck.map((c) => (
+              <li key={c.question} className="flex gap-4 rounded-2xl bg-white p-5">
+                <span
+                  className={`mt-0.5 h-6 shrink-0 rounded-full px-2.5 text-xs leading-6 ${
+                    c.ready
+                      ? 'bg-accent-lime/30 text-black/70'
+                      : 'bg-black/5 text-black/50'
+                  }`}
+                >
+                  {c.ready ? 'Yes' : 'Not yet'}
+                </span>
+                <div>
+                  <p className="font-heading text-base">{c.question}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-black/60">
+                    {c.answer}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 rounded-2xl border border-black/10 bg-white p-6">
+            <p className="text-sm text-black/60">Verdict</p>
+            <p className="font-heading mt-1 text-xl">Not yet. Revisit after the data audit.</p>
+            <p className="mt-2 text-sm leading-relaxed text-black/70">
+              The need is real, but a private model would train on the same
+              scattered data. Run the hosted pilot under the new AI policy
+              first, keeping contract-covered fields out of it, and reassess
+              once dispatch data has one source.
+            </p>
+            <a
+              href={PRIVATE_AI_PATH}
+              data-cta="private-ai"
+              data-cta-label="sample_brief"
+              className="text-brand-blue mt-4 inline-flex min-h-6 items-center text-sm underline-offset-4 hover:underline"
+            >
+              How {PRIVATE_AI_NAME} works →
+            </a>
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-white py-20">
         <Container className="max-w-3xl">
           <h2 className="font-heading text-2xl">Recommended first moves</h2>
           <ol className="mt-6 flex flex-col gap-4">
             {firstMoves.map((move, i) => (
-              <li key={move} className="flex gap-4 rounded-2xl bg-white p-5">
+              <li key={move} className="bg-surface flex gap-4 rounded-2xl p-5">
                 <span className="font-heading text-brand-blue text-2xl leading-none">
                   {i + 1}
                 </span>

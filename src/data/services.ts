@@ -4,8 +4,10 @@ export interface ServiceOffering {
 }
 
 export interface Service {
-  id: 'enablement' | 'governance' | 'transformation'
+  id: 'enablement' | 'governance' | 'transformation' | 'private-ai'
   name: string
+  /** Optional detail page, linked from the homepage accordion panel. */
+  href?: string
   tagline: string
   description: string
   /** CPMAI lifecycle phases this service line is anchored in. */
@@ -123,6 +125,52 @@ export const services: Service[] = [
         title: 'Scaling from Pilot to Production',
         description:
           'The infrastructure, monitoring, and operational discipline that turns a promising pilot into a production system.',
+      },
+    ],
+  },
+  {
+    // Working name, pending a trademark check (2026-12-21). Not announced:
+    // keep copy free of client names, outcomes, timelines, prices and
+    // compliance claims. Detail page: src/pages/PrivateAiPage.tsx.
+    id: 'private-ai',
+    name: 'Valtara Private AI',
+    tagline: 'Your model, fine-tuned and run on your own hardware.',
+    description:
+      'Some data should never be sent to an outside AI service. Valtara Private AI fine-tunes an open-weight model on your data and runs it on hardware you own. You keep the data, the trained weights and the logs. It follows the same CPMAI lifecycle as every engagement, from mapping where your data lives to running the model in production.',
+    cpmaiPhases: [
+      'Business Understanding',
+      'Data Understanding',
+      'Data Preparation',
+      'Model Building',
+      'Model Evaluation',
+      'Model Operationalization',
+    ],
+    href: '/solutions/private-ai',
+    offerings: [
+      {
+        title: 'Data Ownership Map',
+        description:
+          'Where your data is stored, how it flows, where it came from and who moves it, written down before any training starts.',
+      },
+      {
+        title: 'Model Selection & Fine-Tuning',
+        description:
+          'An open-weight model chosen for your task and licence needs, then fine-tuned on your data, on your machines.',
+      },
+      {
+        title: 'On-Premises Deployment',
+        description:
+          'The model served inside your network, with access control and logs you keep.',
+      },
+      {
+        title: 'Evaluation Before Go-Live',
+        description:
+          'The model tested against your own examples and the bar you set, with human review, before anyone relies on it.',
+      },
+      {
+        title: 'After Go-Live Retainer',
+        description:
+          'Monitoring, re-evaluation and retraining as your data changes, so the model keeps doing the job it was built for.',
       },
     ],
   },

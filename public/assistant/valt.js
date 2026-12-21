@@ -250,6 +250,9 @@
   var history = loadHistory()
   var host, root, panel, promptCard, log, input, sendBtn, liveRegion
   var open = false, busy = false, formShown = false, leadSent = false, booked = false
+  // Lead topic tag. Private AI leads are "private-ai": set when the chat
+  // starts on that page, or when /api/chat flags the conversation.
+  var leadTopic = /^\/solutions\/private-ai\b/.test(location.pathname) ? 'private-ai' : ''
   history.forEach(function (m) {
     if (m.kind === 'form') formShown = true
     if (m.kind === 'thanks') leadSent = true
@@ -443,7 +446,7 @@
       var lead = {
         name: name.value.trim(), email: email.value.trim(),
         phone: phone.value.trim() ? dial + ' ' + phone.value.trim() : '',
-        org: org.value.trim(), topic: 'Pricing / estimate request',
+        org: org.value.trim(), topic: leadTopic || 'Pricing / estimate request',
         message: details.value.trim() + '\n\n--- Chat ---\n' + transcript(),
         budget: budget.select.value, timeline: timeline.select.value,
         consent: true, source: 'chat', site: SITE, website: hp.value,
@@ -589,6 +592,8 @@
       push({ role: 'assistant', text: String(data.reply || TEXT.offline), ts: Date.now(), kind: data.reply && data.reply !== TEXT.busy ? 'reply' : 'system' })
       // Booking intent opens the calendar now; pricing gets the project form,
       // unless they already sent it, in which case go straight to the calendar.
+      // Topic tag from the API (e.g. "private-ai"); sticks for the session.
+      if (data.topic && typeof data.topic === 'string') leadTopic = data.topic.slice(0, 40)
       if (data.action === 'book') showBooking()
       else if (data.action === 'quote') { if (leadSent) showBooking(TEXT.nextBook); else showForm(text) }
     }).catch(function () {

@@ -29,6 +29,7 @@ export const publicRoutes: string[] = [
   '/demos',
   '/sample-readiness-brief',
   '/contact',
+  '/solutions/private-ai',
   ...enterpriseSolutions
     .filter((solution) => solution.id)
     .map((solution) => `/solutions/${solution.id}`),

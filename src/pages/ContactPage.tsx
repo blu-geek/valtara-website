@@ -1,22 +1,37 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState, useSyncExternalStore, type FormEvent } from 'react'
 import { Container } from '../components/Container'
 import { Button } from '../components/Button'
 import { useMeta } from '../hooks/useMeta'
+import { PRIVATE_AI_TOPIC } from '../data/privateAi'
 
 // /contact: replaces the GoHighLevel "Engagement form" (faq.valtara.ai/contact)
 // that went away with the GHL account (2026-12-12). Posts to /api/lead, which
 // stores the lead in Supabase (`leads`, source "contact") and emails the team.
 // Same table as leads captured by Valt, the chat assistant.
 
-const topics = [
-  'Pricing / project estimate',
-  'AI readiness / Diagnostic',
-  'Pilot build',
-  'Product demo or walkthrough',
-  'Custom build request',
-  'Partnership',
-  'Other',
+// value is what lands in leads.topic. Private AI leads are tagged with the
+// slug PRIVATE_AI_TOPIC ("private-ai") so they can be filtered; /contact?topic=
+// private-ai (the Private AI page CTA) preselects it.
+const topics: { value: string; label: string }[] = [
+  ...[
+    'Pricing / project estimate',
+    'AI readiness / Diagnostic',
+    'Pilot build',
+  ].map((t) => ({ value: t, label: t })),
+  { value: PRIVATE_AI_TOPIC, label: 'Private AI (models on your own hardware)' },
+  ...[
+    'Product demo or walkthrough',
+    'Custom build request',
+    'Partnership',
+    'Other',
+  ].map((t) => ({ value: t, label: t })),
 ]
+
+const noopSubscribe = () => () => {}
+function topicFromQuery() {
+  const t = new URLSearchParams(window.location.search).get('topic') ?? ''
+  return topics.some((o) => o.value === t) ? t : ''
+}
 
 const budgets = [
   'Under $5k',
@@ -78,6 +93,9 @@ export function ContactPage() {
     notes: string
   } | null>(null)
   const [booked, setBooked] = useState(false)
+  // Preselected topic from ?topic=, read after hydration so the prerendered
+  // HTML (no topic) still matches.
+  const presetTopic = useSyncExternalStore(noopSubscribe, topicFromQuery, () => '')
 
   // Cal.com frames post booking events to the parent window.
   useEffect(() => {
@@ -136,7 +154,7 @@ export function ContactPage() {
         name: lead.name,
         email: lead.email,
         notes: [
-          lead.topic,
+          lead.topic === PRIVATE_AI_TOPIC ? 'Valtara Private AI' : lead.topic,
           lead.message.slice(0, 300),
           lead.budget && `Budget: ${lead.budget}`,
           lead.timeline && `Timeline: ${lead.timeline}`,
@@ -270,8 +288,9 @@ export function ContactPage() {
               <label className="block text-sm text-white/80 sm:col-span-2">
                 What can we help with? *
                 <select
+                  key={presetTopic}
                   name="topic"
-                  defaultValue=""
+                  defaultValue={presetTopic}
                   aria-invalid={errors.topic || undefined}
                   className={`${fieldClass} appearance-none`}
                 >
@@ -279,8 +298,8 @@ export function ContactPage() {
                     Choose a topic
                   </option>
                   {topics.map((t) => (
-                    <option key={t} value={t} className="text-black">
-                      {t}
+                    <option key={t.value} value={t.value} className="text-black">
+                      {t.label}
                     </option>
                   ))}
                 </select>

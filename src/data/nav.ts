@@ -55,6 +55,12 @@ export const navMenus: NavMenu[] = [
               'Move from isolated pilots to AI woven into how you operate.',
             href: '/#services-transformation',
           },
+          {
+            label: 'Private AI',
+            description:
+              'Your model, fine-tuned and run on your own hardware.',
+            href: '/solutions/private-ai',
+          },
         ],
       },
       {

@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import { GlowCard } from './GlowCard'
 import { faqItems } from '../data/faq'
+import type { FaqItem } from '../data/faq'
 
-export function FaqAccordion() {
+export function FaqAccordion({ items = faqItems }: { items?: FaqItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
     <div className="mx-auto mt-10 flex max-w-2xl flex-col gap-3 text-left">
-      {faqItems.map((item, i) => {
+      {items.map((item, i) => {
         const isOpen = openIndex === i
         return (
           <GlowCard key={item.question}>

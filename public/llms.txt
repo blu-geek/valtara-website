@@ -29,6 +29,7 @@ Valtara delivers every engagement through the six-phase CPMAI (Cognitive Project
 - [AI Enablement](https://valtara.ai/#services-enablement): Readiness assessment, data and infrastructure audit, tool and vendor selection, team training, and pilot design.
 - [AI Governance](https://valtara.ai/#services-governance): AI risk and compliance frameworks, bias and fairness audits, regulatory alignment, and explainability standards.
 - [AI Transformation](https://valtara.ai/#services-transformation): AI strategy and roadmapping, process reengineering, change management, and scaling from pilot to production.
+- [Valtara Private AI](https://valtara.ai/solutions/private-ai): Open-weight models fine-tuned on an organization's own data and run on its own hardware; the organization owns the data, the trained weights and the logs.
 - [AI readiness intake for organizations](https://enablement.valtara.ai): Starting point for an AI Enablement engagement.
 - [Sample readiness brief](https://valtara.ai/sample-readiness-brief): Illustrative example of the brief an AI Readiness Diagnostic produces, for a fictional organization.
 

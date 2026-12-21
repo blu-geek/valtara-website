@@ -75,6 +75,13 @@ const PAGES = [
       'Tell Valtara AI what you want to build or fix. Share the workflow, product idea or question, and the team will come back with a clear next step.',
   },
   {
+    // Mirrors privateAiMeta in src/data/privateAi.ts.
+    route: '/solutions/private-ai',
+    title: 'Valtara Private AI | Valtara AI',
+    description:
+      'Models fine-tuned on your data and run on your own hardware. You own the data, the trained weights and the logs.',
+  },
+  {
     route: '/solutions/enterprise-ai',
     title: 'Enterprise AI | Valtara AI',
     description:
