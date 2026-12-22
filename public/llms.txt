@@ -43,7 +43,7 @@ Valtara delivers every engagement through the six-phase CPMAI (Cognitive Project
 
 ## Insights and media
 
-- [Insights](https://valtara.ai/insights): Short, sourced analysis on AI adoption. Every statistic links to its source.
+- [Blog](https://valtara.ai/blog): Short, sourced analysis on AI adoption. Every statistic links to its source.
 - [Cognitive Code podcast](https://open.spotify.com/show/5QlCRINKbLxHgqUl51esZe): Analysis and debate on AI topics.
 - [Blog](https://blog.valtara.ai)
 

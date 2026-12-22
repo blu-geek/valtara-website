@@ -39,12 +39,12 @@ export const publicRoutes: string[] = [
     .map((solution) => `/solutions/${solution.id}`),
   ...prototypeLandings.map((landing) => `/products/${landing.slug}`),
   ...publishedCaseStudies.map((study) => `/case-studies/${study.slug}`),
-  '/insights',
-  ...publishedInsights.map((insight) => `/insights/${insight.slug}`),
+  '/blog',
+  ...publishedInsights.map((insight) => `/blog/${insight.slug}`),
 ]
 
 // prerender (unlike renderToString) waits for every Suspense boundary to
-// resolve, so the lazy /insights pages render in full rather than as their
+// resolve, so the lazy /blog pages render in full rather than as their
 // "Loading…" fallback. Web-streams flavour; Node 18+ has Response built in.
 export async function render(url: string): Promise<string> {
   const { prelude } = await prerender(
