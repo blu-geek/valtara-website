@@ -31,7 +31,7 @@ const columns: { heading: string; links: FooterLink[] }[] = [
       { label: 'Demos', href: '/#ai-suites' },
       { label: 'Products', href: '/#products' },
       { label: 'Contact', href: '/#contact' },
-      { label: 'Blog', href: 'https://blog.valtara.ai', external: true },
+      { label: 'Blog', href: 'https://valtara.ai/blog', external: true },
       {
         label: 'AI Readiness Intake',
         href: 'https://enablement.valtara.ai',

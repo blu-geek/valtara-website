@@ -126,7 +126,7 @@ export const navMenus: NavMenu[] = [
           {
             label: 'Articles',
             description: 'Explore AI advancements.',
-            href: 'https://blog.valtara.ai',
+            href: 'https://valtara.ai/blog',
             external: true,
           },
           {
@@ -149,7 +149,7 @@ export const navMenus: NavMenu[] = [
           {
             label: 'Blogs',
             description: 'Articles with trending AI insights',
-            href: 'https://blog.valtara.ai',
+            href: 'https://valtara.ai/blog',
             external: true,
           },
           {
