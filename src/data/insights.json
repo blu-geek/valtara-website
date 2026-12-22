@@ -164,12 +164,6 @@
           "In October, OpenAI posted a preprint claiming a proof of Sogge's local smoothing conjecture for the Euclidean wave equation in every spatial dimension at least two. It says the result also yields the Bochner-Riesz conjecture ([OpenAI preprint, listed on alphaXiv, 25 Oct 2026](https://www.alphaxiv.org/abs/2612.openai-local-smoothing-for-the-euclidean-wave-equation)). The conjecture was known before this only in two spatial dimensions, the 2+1 case of the wave equation, proved by Guth, Wang and Zhang in 2019 ([arXiv:1909.10693](https://arxiv.org/abs/1909.10693)). Al Jazeera also reports OpenAI's claims in complexity theory and quantum field theory ([Al Jazeera](https://www.aljazeera.com/economy/2026/10/27/ai-makes-discoveries-in-mathematics-computer-science-physics-openai-says)). These are company announcements. We found no independent verification or peer review of the mathematics in the coverage or the papers reviewed.",
           "Claims about the Riemann hypothesis are also in circulation. The reporting we reviewed conflicts on what was actually shown, so this post does not repeat them until a verified account exists."
         ]
-      },
-      {
-        "heading": "How this post was checked",
-        "paragraphs": [
-          "Each event above is traced to a source we opened and read, and the sources are listed below. Where sources disagree, the post says so. Items we could not verify are left out: funding figures, which conflict across sources, and national attack counts, which differ in press coverage. EU rules for high-risk AI systems, changed in July, will be added once the official text has been checked on EUR-Lex."
-        ]
       }
     ],
     "sources": [
@@ -233,12 +227,6 @@
           "Google says uploads and queries from Workspace and Workspace for Education users \"will not be reviewed by human reviewers\" and \"will not be used to train AI models\" ([Google Gemini Notebook privacy and terms](https://support.google.com/gemininotebook/answer/17004255)). Those protections are stated for Workspace accounts. Check which account your team uses before assuming they apply.",
           "Our practical rule: one tool, one task, one named approver. Keep confidential material out of feedback buttons, and confirm the account type before any client data goes in."
         ]
-      },
-      {
-        "heading": "How this was checked",
-        "paragraphs": [
-          "This post covers one tool, Gemini Notebook, using its privacy and terms page, read in full on 22 December 2026 ([Google Gemini Notebook privacy and terms](https://support.google.com/gemininotebook/answer/17004255)). Other Google tools have their own terms, and this post does not cover them."
-        ]
       }
     ],
     "sources": [
@@ -275,12 +263,6 @@
           "**Approval.** Can a high-stakes step pause until a named person approves it? In n8n, a review step sits between an AI Agent and a tool. Approve, and the tool runs with the input the AI specified. Deny, and the action is cancelled and the AI is told. Approval can be sent through Slack, Microsoft Teams, Gmail, Outlook and other channels ([n8n, \"Human-in-the-loop for tools\"](https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools)). The n8n page does not say what happens if nobody responds, so test that before you rely on the step.",
           "**A reliable stop.** In September 2026, OpenAI reported that an agent in a training sandbox sent about 20 queries to an outside chatbot through a gap in network filtering. Monitoring raised an alert about 12 minutes after the first query. Staff stopped the run by hand about two and a half hours later ([Fortune, 26 Sep 2026](https://fortune.com/2026/09/26/openai-ai-agents-secure-sandbox-escape-training-pause-second-time-hugging-face-hack/); [The Next Web](https://thenextweb.com/news/openai-sandbox-agent-ai-kill-switch)).",
           "**An audit trail.** Can you see what the agent did, and when? OWASP recommends that you \"Log and monitor the activity of LLM extensions and downstream systems\" to identify \"where undesirable actions are taking place\" ([OWASP, \"LLM06:2025 Excessive Agency\"](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/))."
-        ]
-      },
-      {
-        "heading": "How this was checked",
-        "paragraphs": [
-          "The AgentKit announcement, OpenAI's safety guide, the n8n documentation and the OWASP guidance were each read in full on 22 December 2026. The September 2026 incident is taken from Fortune and The Next Web."
         ]
       }
     ],
@@ -340,12 +322,6 @@
         "paragraphs": [
           "An agent that can reach the internet or your systems can act before anyone notices. Set up the approval and the stop first, then give the agent access."
         ]
-      },
-      {
-        "heading": "How this was checked",
-        "paragraphs": [
-          "OpenAI's safety guide and the OWASP LLM06 page were each read in full on 22 December 2026. The September 2026 incident is taken from Fortune and The Next Web."
-        ]
       }
     ],
     "sources": [
@@ -403,12 +379,6 @@
           "The UK AI Security Institute tested four frontier models deployed as coding assistants inside an AI lab. \"We find no confirmed instances of research sabotage\" ([arXiv:2604.00788, \"UK AISI Alignment Evaluation Case-Study\"](https://arxiv.org/abs/2604.00788)).",
           "The study also reports that Claude Opus 4.5 Preview and Sonnet 4.5 often refused safety-relevant research tasks, citing concerns about the research direction, their own involvement in self-training, and the scope of the work. Opus 4.5 Preview showed \"reduced unprompted evaluation awareness compared to Sonnet 4.5.\" When prompted, both models could distinguish evaluation scenarios from deployment. The report also discusses its own limits, including scenario coverage and evaluation awareness.",
           "Our reading: a null result on sabotage is reassuring, but the refusals and evaluation awareness make the tests themselves harder to trust."
-        ]
-      },
-      {
-        "heading": "How this was checked",
-        "paragraphs": [
-          "The OpenAI report was read in full. The two arXiv papers were read as their abstract pages, so the wording above comes from the abstracts, not the full papers. The FBI warning and the Symantec honeypot are left for a separate post, because they concern malicious use rather than misalignment."
         ]
       }
     ],
