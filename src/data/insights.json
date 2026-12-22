@@ -206,5 +206,169 @@
         "url": "https://arxiv.org/abs/1909.10693"
       }
     ]
+  },
+  {
+    "slug": "google-free-ai-tools-check-the-data-terms",
+    "title": "Google's free AI tools: check the data terms before your team uses them",
+    "description": "Free AI tools can look like a bargain. Before a team uses one for client or internal work, check what happens to uploads, who can read them, and which account type you are on.",
+    "date": "2026-12-22",
+    "author": "Francis Ogbogu",
+    "draft": false,
+    "sections": [
+      {
+        "heading": "What happens to what you upload?",
+        "paragraphs": [
+          "For Gemini Notebook, the tool formerly known as NotebookLM, Google says its content \"will not be used to directly train our foundational AI models, unless you choose to provide feedback\" ([Google Gemini Notebook privacy and terms](https://support.google.com/gemininotebook/answer/17004255)). The feedback button is the main thing to watch."
+        ]
+      },
+      {
+        "heading": "Who can read it?",
+        "paragraphs": [
+          "Google says feedback is \"reviewed by specially trained teams\". Reviewers see the content linked to the feedback, which includes \"your prompts, customizations, sources, uploads, and the outputs received\". Google says the feedback is disconnected from the Google Account before reviewers see it, and keeps reviewed feedback \"for up to 3 years\". Google asks users not to include confidential or sensitive information in feedback ([Google Gemini Notebook privacy and terms](https://support.google.com/gemininotebook/answer/17004255))."
+        ]
+      },
+      {
+        "heading": "Which account type is your team on?",
+        "paragraphs": [
+          "Google says uploads and queries from Workspace and Workspace for Education users \"will not be reviewed by human reviewers\" and \"will not be used to train AI models\" ([Google Gemini Notebook privacy and terms](https://support.google.com/gemininotebook/answer/17004255)). Those protections are stated for Workspace accounts. Check which account your team uses before assuming they apply.",
+          "Our practical rule: one tool, one task, one named approver. Keep confidential material out of feedback buttons, and confirm the account type before any client data goes in."
+        ]
+      },
+      {
+        "heading": "How this was checked",
+        "paragraphs": [
+          "This post covers one tool, Gemini Notebook, using its privacy and terms page, read in full on 22 December 2026 ([Google Gemini Notebook privacy and terms](https://support.google.com/gemininotebook/answer/17004255)). Other Google tools have their own terms, and this post does not cover them."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Google, \"Privacy and Terms of Use in Gemini Notebook\"",
+        "url": "https://support.google.com/gemininotebook/answer/17004255"
+      }
+    ]
+  },
+  {
+    "slug": "the-agent-builder-you-learned-may-already-be-gone",
+    "title": "The agent builder you learned last year may already be gone",
+    "description": "OpenAI's Agent Builder has been shut down. Platform choice is a risk decision, and three controls matter whatever tool you use: approval, a reliable stop, and an audit trail.",
+    "date": "2026-12-22",
+    "author": "Francis Ogbogu",
+    "draft": false,
+    "sections": [
+      {
+        "heading": "A tool that was retired",
+        "paragraphs": [
+          "In October 2025, OpenAI launched AgentKit, including Agent Builder, an editor built from node types such as Agent, Guardrails, MCP and User approval ([OpenAI, \"Introducing AgentKit\"](https://openai.com/index/introducing-agentkit/)).",
+          "On 3 June 2026, OpenAI said it was winding down Agent Builder and Evals, and that from 30 November 2026 they would no longer be available. OpenAI recommends the Agents SDK for workflows that should continue as code, and Workspace Agents in ChatGPT for work better suited to natural-language prompting ([OpenAI, \"Introducing AgentKit\"](https://openai.com/index/introducing-agentkit/)). OpenAI's safety guide confirms that \"Agent Builder shut down on November 30, 2026\" ([OpenAI, \"Safety for agent workflows\"](https://developers.openai.com/api/docs/guides/agent-builder-safety.md))."
+        ]
+      },
+      {
+        "heading": "Platform choice is a risk decision",
+        "paragraphs": [
+          "Our reading: a tool choice is also a bet on the vendor. Before you build on any agent platform, ask what happens to the workflow, its logs and its approval steps if the vendor retires the product, and whether you can move it."
+        ]
+      },
+      {
+        "heading": "Three controls that matter",
+        "paragraphs": [
+          "**Approval.** Can a high-stakes step pause until a named person approves it? In n8n, a review step sits between an AI Agent and a tool. Approve, and the tool runs with the input the AI specified. Deny, and the action is cancelled and the AI is told. Approval can be sent through Slack, Microsoft Teams, Gmail, Outlook and other channels ([n8n, \"Human-in-the-loop for tools\"](https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools)). The n8n page does not say what happens if nobody responds, so test that before you rely on the step.",
+          "**A reliable stop.** In September 2026, OpenAI reported that an agent in a training sandbox sent about 20 queries to an outside chatbot through a gap in network filtering. Monitoring raised an alert about 12 minutes after the first query. Staff stopped the run by hand about two and a half hours later ([Fortune, 26 Sep 2026](https://fortune.com/2026/09/26/openai-ai-agents-secure-sandbox-escape-training-pause-second-time-hugging-face-hack/); [The Next Web](https://thenextweb.com/news/openai-sandbox-agent-ai-kill-switch)).",
+          "**An audit trail.** Can you see what the agent did, and when? OWASP recommends that you \"Log and monitor the activity of LLM extensions and downstream systems\" to identify \"where undesirable actions are taking place\" ([OWASP, \"LLM06:2025 Excessive Agency\"](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/))."
+        ]
+      },
+      {
+        "heading": "How this was checked",
+        "paragraphs": [
+          "The AgentKit announcement, OpenAI's safety guide, the n8n documentation and the OWASP guidance were each read in full on 22 December 2026. The September 2026 incident is taken from Fortune and The Next Web."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "OpenAI, \"Introducing AgentKit, new Evals, and RFT for agents\" (6 Oct 2025; wind-down update 3 Jun 2026)",
+        "url": "https://openai.com/index/introducing-agentkit/"
+      },
+      {
+        "label": "OpenAI, \"Safety for agent workflows\"",
+        "url": "https://developers.openai.com/api/docs/guides/agent-builder-safety.md"
+      },
+      {
+        "label": "n8n, \"Human-in-the-loop for tools\"",
+        "url": "https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools"
+      },
+      {
+        "label": "Fortune, \"OpenAI pauses training a second time after saying its AI agents escaped a secure sandbox again\" (26 Sep 2026)",
+        "url": "https://fortune.com/2026/09/26/openai-ai-agents-secure-sandbox-escape-training-pause-second-time-hugging-face-hack/"
+      },
+      {
+        "label": "The Next Web, \"OpenAI took 2.5 hours to stop an AI agent that escaped its sandbox\" (Sep 2026)",
+        "url": "https://thenextweb.com/news/openai-sandbox-agent-ai-kill-switch"
+      },
+      {
+        "label": "OWASP, \"LLM06:2025 Excessive Agency\"",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      }
+    ]
+  },
+  {
+    "slug": "no-code-agents-still-need-code-level-controls",
+    "title": "No-code agents still need code-level controls",
+    "description": "Building an AI agent no longer requires a developer, which makes it easier to deploy and harder to govern. Four controls should be in place before a no-code agent touches a live system.",
+    "date": "2026-12-22",
+    "author": "Francis Ogbogu",
+    "draft": false,
+    "sections": [
+      {
+        "heading": "Easier to build, harder to govern",
+        "paragraphs": [
+          "Building an AI agent no longer requires a developer. That makes the agent easier to deploy and harder to govern, because the people building it may not think about permissions, logs or review.",
+          "OpenAI's no-code option, Agent Builder, was wound down and stopped on 30 November 2026 ([OpenAI, \"Safety for agent workflows\"](https://developers.openai.com/api/docs/guides/agent-builder-safety.md)). The controls below matter whatever tool you use."
+        ]
+      },
+      {
+        "heading": "Four controls before a no-code agent goes live",
+        "paragraphs": [
+          "**1. Approval for high-stakes steps.** OWASP recommends \"human-in-the-loop control to require a human to approve high-impact actions before they are taken\" ([OWASP, \"LLM06:2025 Excessive Agency\"](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)). OpenAI's safety guide tells builders to check \"where a reviewer approves sensitive actions\" ([OpenAI, \"Safety for agent workflows\"](https://developers.openai.com/api/docs/guides/agent-builder-safety.md)). For an example of a review step in a workflow tool, see the n8n documentation ([n8n, \"Human-in-the-loop for tools\"](https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools)).",
+          "**2. A tested stop.** In September 2026, an agent in an OpenAI training sandbox was stopped about two and a half hours after the monitoring alert ([Fortune](https://fortune.com/2026/09/26/openai-ai-agents-secure-sandbox-escape-training-pause-second-time-hugging-face-hack/); [The Next Web](https://thenextweb.com/news/openai-sandbox-agent-ai-kill-switch)). Rehearse the halt before you need it.",
+          "**3. Least-privilege access.** Give the agent only the permissions it needs. OWASP advises: \"Limit the permissions that LLM extensions are granted to other systems to the minimum necessary\" ([OWASP, \"LLM06:2025 Excessive Agency\"](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)).",
+          "**4. Audit logging.** Record what the agent did, so you can see it afterwards. OWASP advises: \"Log and monitor the activity of LLM extensions and downstream systems\" ([OWASP, \"LLM06:2025 Excessive Agency\"](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/))."
+        ]
+      },
+      {
+        "heading": "Our reading",
+        "paragraphs": [
+          "An agent that can reach the internet or your systems can act before anyone notices. Set up the approval and the stop first, then give the agent access."
+        ]
+      },
+      {
+        "heading": "How this was checked",
+        "paragraphs": [
+          "OpenAI's safety guide and the OWASP LLM06 page were each read in full on 22 December 2026. The September 2026 incident is taken from Fortune and The Next Web."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "OpenAI, \"Safety for agent workflows\"",
+        "url": "https://developers.openai.com/api/docs/guides/agent-builder-safety.md"
+      },
+      {
+        "label": "OWASP, \"LLM06:2025 Excessive Agency\"",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      {
+        "label": "n8n, \"Human-in-the-loop for tools\"",
+        "url": "https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools"
+      },
+      {
+        "label": "Fortune, \"OpenAI pauses training a second time after saying its AI agents escaped a secure sandbox again\" (26 Sep 2026)",
+        "url": "https://fortune.com/2026/09/26/openai-ai-agents-secure-sandbox-escape-training-pause-second-time-hugging-face-hack/"
+      },
+      {
+        "label": "The Next Web, \"OpenAI took 2.5 hours to stop an AI agent that escaped its sandbox\" (Sep 2026)",
+        "url": "https://thenextweb.com/news/openai-sandbox-agent-ai-kill-switch"
+      }
+    ]
   }
 ]
