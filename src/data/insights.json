@@ -161,7 +161,7 @@
       {
         "heading": "Research claims, and what is still unchecked",
         "paragraphs": [
-          "In October, OpenAI said its models had proved the local smoothing conjecture in every spatial dimension, a result previously proved only in three dimensions. It also claimed new results in complexity theory and quantum field theory, as [Al Jazeera](https://www.aljazeera.com/economy/2026/10/27/ai-makes-discoveries-in-mathematics-computer-science-physics-openai-says) reports. These are company announcements. The coverage we reviewed does not report independent verification yet.",
+          "In October, OpenAI posted a preprint claiming a proof of Sogge's local smoothing conjecture for the Euclidean wave equation in every spatial dimension at least two. It says the result also yields the Bochner-Riesz conjecture ([OpenAI preprint, listed on alphaXiv, 25 Oct 2026](https://www.alphaxiv.org/abs/2612.openai-local-smoothing-for-the-euclidean-wave-equation)). The conjecture was known before this only in two spatial dimensions, the 2+1 case of the wave equation, proved by Guth, Wang and Zhang in 2019 ([arXiv:1909.10693](https://arxiv.org/abs/1909.10693)). Al Jazeera also reports OpenAI's claims in complexity theory and quantum field theory ([Al Jazeera](https://www.aljazeera.com/economy/2026/10/27/ai-makes-discoveries-in-mathematics-computer-science-physics-openai-says)). These are company announcements. We found no independent verification or peer review of the mathematics in the coverage or the papers reviewed.",
           "Claims about the Riemann hypothesis are also in circulation. The reporting we reviewed conflicts on what was actually shown, so this post does not repeat them until a verified account exists."
         ]
       },
@@ -196,6 +196,14 @@
       {
         "label": "Al Jazeera, \"AI makes discoveries in mathematics, computer science, physics, OpenAI says\" (27 Oct 2026)",
         "url": "https://www.aljazeera.com/economy/2026/10/27/ai-makes-discoveries-in-mathematics-computer-science-physics-openai-says"
+      },
+      {
+        "label": "OpenAI, \"Local smoothing for the Euclidean wave equation\" (preprint listed on alphaXiv, 25 Oct 2026)",
+        "url": "https://www.alphaxiv.org/abs/2612.openai-local-smoothing-for-the-euclidean-wave-equation"
+      },
+      {
+        "label": "Guth, Wang, Zhang, \"A sharp square function estimate for the cone in R^3\" (arXiv:1909.10693, 2019)",
+        "url": "https://arxiv.org/abs/1909.10693"
       }
     ]
   }
