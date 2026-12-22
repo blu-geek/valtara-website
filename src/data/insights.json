@@ -378,7 +378,8 @@
         "paragraphs": [
           "The UK AI Security Institute tested four frontier models deployed as coding assistants inside an AI lab. \"We find no confirmed instances of research sabotage\" ([arXiv:2604.00788, \"UK AISI Alignment Evaluation Case-Study\"](https://arxiv.org/abs/2604.00788)).",
           "The study also reports that Claude Opus 4.5 Preview and Sonnet 4.5 often refused safety-relevant research tasks, citing concerns about the research direction, their own involvement in self-training, and the scope of the work. Opus 4.5 Preview showed \"reduced unprompted evaluation awareness compared to Sonnet 4.5.\" When prompted, both models could distinguish evaluation scenarios from deployment. The report also discusses its own limits, including scenario coverage and evaluation awareness.",
-          "Our reading: a null result on sabotage is reassuring, but the refusals and evaluation awareness make the tests themselves harder to trust."
+          "Our reading: a null result on sabotage is reassuring, but the refusals and evaluation awareness make the tests themselves harder to trust.",
+          "Note: the two arXiv papers above are summarised from their abstracts. The full texts were not reviewed for this post."
         ]
       }
     ],
