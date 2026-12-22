@@ -74,7 +74,7 @@ export function AppRoutes() {
           <Route path="legal" element={<LegalIndexPage />} />
           <Route path="legal/:slug" element={<LegalPage />} />
           <Route
-            path="insights"
+            path="blog"
             element={
               <Suspense fallback={<PrototypeFallback />}>
                 <InsightsIndexPage />
@@ -82,7 +82,7 @@ export function AppRoutes() {
             }
           />
           <Route
-            path="insights/:slug"
+            path="blog/:slug"
             element={
               <Suspense fallback={<PrototypeFallback />}>
                 <InsightArticlePage />
