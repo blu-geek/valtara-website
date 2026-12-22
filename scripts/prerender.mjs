@@ -305,6 +305,7 @@ function insightsPages(published) {
       title: `${insight.title} | Valtara AI`,
       description: insight.description,
       ogType: 'article',
+      image: insight.image,
       jsonLd: articleJsonLd(insight),
       sitemap: {
         lastmod: insight.updated ?? insight.date,
