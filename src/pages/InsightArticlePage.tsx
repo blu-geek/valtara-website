@@ -48,6 +48,7 @@ function InsightArticle({ insight }: { insight: Insight }) {
     description: insight.description,
     robots: insight.draft ? 'noindex, nofollow' : undefined,
     canonicalPath: `/blog/${insight.slug}`,
+    image: insight.image,
   })
 
   return (
@@ -81,6 +82,17 @@ function InsightArticle({ insight }: { insight: Insight }) {
           </p>
         </Container>
       </header>
+      {insight.image && (
+        <Container className="-mt-12 max-w-4xl">
+          <img
+            src={insight.image}
+            alt={insight.imageAlt ?? ''}
+            width="1200"
+            height="630"
+            className="block w-full rounded-2xl shadow-lg"
+          />
+        </Container>
+      )}
 
       <section className="bg-white py-24">
         <Container className="max-w-3xl">
