@@ -59,12 +59,9 @@ export const productSuites: ProductSuite[] = [
     imageAlt: 'Valt HR Suite product interface',
     description:
       'A complete human resources management solution that streamlines recruitment, onboarding, performance reviews, and talent development through intelligent automation, predictive analytics, and personalized employee experiences.',
-    // Live demo URL is hr-suite.valtara.ai — blanked while the site is
-    // timing out (verified 2026-11-17) so it never ships in the bundle.
-    // Restore the URL and drop `unavailable` once it's back up.
-    href: '',
+    // Back up on Vercel (project hr-suite) since 2026-12-23.
+    href: 'https://hr-suite.valtara.ai',
     industries: ['Human Resources', 'Recruitment', 'Professional Services'],
-    unavailable: true,
   },
   {
     name: 'Valt Legal Suite',
