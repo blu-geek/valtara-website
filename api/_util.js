@@ -13,6 +13,7 @@ const DEFAULT_ORIGINS = [
   "https://fleet.valtara.ai",
   "https://intellidoc.valtara.ai",
   "https://realtor.valtara.ai",
+  "https://hr-suite.valtara.ai",
 ];
 
 const ALLOWED = new Set(
@@ -109,5 +110,5 @@ export async function sbCountSince(table, isoSince) {
 export const startOfUtcDay = () => { const d = new Date(); d.setUTCHours(0, 0, 0, 0); return d.toISOString(); };
 
 // Sites Valt serves. The key selects the knowledge block and tags logs/leads.
-export const SITES = ["valtara", "omni", "legaly", "lms", "fleet", "intellidoc", "realtor", "onboarding"];
+export const SITES = ["valtara", "omni", "legaly", "lms", "fleet", "intellidoc", "realtor", "onboarding", "hr"];
 export const siteOf = (v) => (SITES.includes(v) ? v : "valtara");
