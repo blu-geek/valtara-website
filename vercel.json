@@ -3,6 +3,38 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/",
+      "destination": "https://valtara.ai/blog",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.valtara.ai"
+        }
+      ]
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://valtara.ai/blog/:path*",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.valtara.ai"
+        }
+      ]
+    },
+    {
+      "source": "/insights",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/insights/:slug",
+      "destination": "/blog/:slug",
+      "permanent": true
+    },
+    {
       "source": "/privacy-policy",
       "destination": "https://valtara.ai/legal/privacy",
       "permanent": true,

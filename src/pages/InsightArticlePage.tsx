@@ -9,7 +9,7 @@ import {
 } from '../data/insights'
 import { NotFoundPage } from './NotFoundPage'
 
-// /insights/:slug. Drafts 404 in production and render under `npm run dev`
+// /blog/:slug (formerly /insights/:slug). Drafts 404 in production and render under `npm run dev`
 // (see getInsight). scripts/prerender.mjs emits the same article as static
 // semantic HTML, plus Article JSON-LD, for crawlers that don't run JS.
 export function InsightArticlePage() {
@@ -47,7 +47,8 @@ function InsightArticle({ insight }: { insight: Insight }) {
     title: `${insight.title} | Valtara AI`,
     description: insight.description,
     robots: insight.draft ? 'noindex, nofollow' : undefined,
-    canonicalPath: `/insights/${insight.slug}`,
+    canonicalPath: `/blog/${insight.slug}`,
+    image: insight.image,
   })
 
   return (
@@ -59,7 +60,7 @@ function InsightArticle({ insight }: { insight: Insight }) {
         />
         <Container className="relative max-w-3xl">
           <Link
-            to="/insights"
+            to="/blog"
             className="font-body text-brand-blue text-sm tracking-wide uppercase"
           >
             Insights
@@ -81,6 +82,17 @@ function InsightArticle({ insight }: { insight: Insight }) {
           </p>
         </Container>
       </header>
+      {insight.image && (
+        <Container className="-mt-12 max-w-4xl">
+          <img
+            src={insight.image}
+            alt={insight.imageAlt ?? ''}
+            width="1200"
+            height="630"
+            className="block w-full rounded-2xl shadow-lg"
+          />
+        </Container>
+      )}
 
       <section className="bg-white py-24">
         <Container className="max-w-3xl">
@@ -112,7 +124,7 @@ function InsightArticle({ insight }: { insight: Insight }) {
           </section>
 
           <p className="mt-16">
-            <Link to="/insights" className="text-brand-blue underline">
+            <Link to="/blog" className="text-brand-blue underline">
               ← All insights
             </Link>
           </p>

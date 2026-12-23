@@ -5,7 +5,7 @@ import { formatInsightDate, publishedInsights } from '../data/insights'
 
 const PODCAST_URL = 'https://open.spotify.com/show/5QlCRINKbLxHgqUl51esZe'
 
-// /insights index. Lists published posts only (draft: true posts are
+// /blog index (formerly /insights). Lists published posts only (draft: true posts are
 // hidden — see src/data/insights.ts). scripts/prerender.mjs emits the same
 // structure as static HTML for crawlers that don't run JS; keep the copy
 // here and there in sync.
@@ -14,7 +14,7 @@ export function InsightsIndexPage() {
     title: 'Insights | Valtara AI',
     description:
       'Short, sourced analysis on how organizations actually adopt AI, from the team that builds it. Every statistic links to its source.',
-    canonicalPath: '/insights',
+    canonicalPath: '/blog',
   })
 
   return (
@@ -70,7 +70,7 @@ export function InsightsIndexPage() {
                     </time>
                     <h2 className="mt-2 text-2xl leading-snug">
                       <Link
-                        to={`/insights/${insight.slug}`}
+                        to={`/blog/${insight.slug}`}
                         className="hover:text-brand-blue"
                       >
                         {insight.title}

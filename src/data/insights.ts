@@ -39,6 +39,10 @@ export interface Insight {
   updated?: string
   author: string
   draft: boolean
+  /** Cover image path under /public, e.g. /images/blog/<slug>.jpg. Every post needs one. */
+  image?: string
+  /** Alt text for the cover image. */
+  imageAlt?: string
   sections: InsightSection[]
   sources: InsightSource[]
 }

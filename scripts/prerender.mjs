@@ -30,7 +30,7 @@
 // rewritten to dist/spa.html — the untouched empty-#root shell — and
 // client-rendered as before.
 //
-// /insights: published articles also get Article JSON-LD. Drafts
+// /blog: published articles also get Article JSON-LD. Drafts
 // (draft: true) are skipped entirely — no HTML, no sitemap entry.
 // dist/sitemap.xml is generated here from the same route list.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs'
@@ -265,7 +265,7 @@ function isPublished(insight) {
 }
 
 function articleJsonLd(insight) {
-  const url = `${SITE_URL}/insights/${insight.slug}`
+  const url = `${SITE_URL}/blog/${insight.slug}`
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -294,17 +294,18 @@ function articleJsonLd(insight) {
 function insightsPages(published) {
   return [
     {
-      route: '/insights',
+      route: '/blog',
       title: 'Insights | Valtara AI',
       description:
         'Short, sourced analysis on how organizations actually adopt AI, from the team that builds it. Every statistic links to its source.',
       sitemap: { changefreq: 'weekly', priority: '0.7' },
     },
     ...published.map((insight) => ({
-      route: `/insights/${insight.slug}`,
+      route: `/blog/${insight.slug}`,
       title: `${insight.title} | Valtara AI`,
       description: insight.description,
       ogType: 'article',
+      image: insight.image,
       jsonLd: articleJsonLd(insight),
       sitemap: {
         lastmod: insight.updated ?? insight.date,
