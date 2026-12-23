@@ -63,10 +63,7 @@ export const activeHeroVariant: HeroVariant = heroVariants.governed
 
 // Optional trust line under the CTAs. True facts only.
 export const heroTrustLine = [
-  'Based in Saskatchewan',
+  'Ethics by Culture',
   'Human-in-the-loop by design',
-  // Livestockr is not badged 'Live Platform' in flagshipProducts.ts, so
-  // "4 live products" would overstate; this mirrors the Live Products
-  // section's own wording ("live or launching now").
-  '4 products live or launching',
+  'Responsible Deployment',
 ]
