@@ -5,6 +5,7 @@ import { SITE_CONTENT } from "./_site-content.js";
 const DEMO_NAMES = {
   omni: "Valt OmniAgent", legaly: "Valt Legal", lms: "Valt LMS", fleet: "Valt Fleet",
   intellidoc: "Valt IntelliDoc", realtor: "Valt Realtor", onboarding: "the Valtara digital onboarding platform",
+  hr: "Valt HR Suite",
 };
 
 const RULES = `RULES
