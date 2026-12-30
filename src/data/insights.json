@@ -413,6 +413,99 @@
     "imageAlt": "Abstract cover for the post: Misalignment in 2026: what the evidence shows so far"
   },
   {
+    "slug": "agent-skills-are-the-new-npm",
+    "title": "Agent skills are a new supply-chain risk",
+    "description": "JFrog reported about 10,000 malicious agent skills in December 2026. Here is what the report found, and what to check before you install one.",
+    "date": "2026-12-30",
+    "author": "Francis Ogbogu",
+    "draft": false,
+    "sections": [
+      {
+        "heading": "What an agent skill is",
+        "paragraphs": [
+          "An agent skill is a folder of instructions that an AI agent reads and follows. Our reading: install one and you have given that agent a new set of things to do. In December 2026, JFrog's research team reported what happens when that trust is abused at scale [(JFrog Research, first published 21 Dec 2026)](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/)."
+        ]
+      },
+      {
+        "heading": "What JFrog found",
+        "paragraphs": [
+          "JFrog reports about 10,000 malicious skills in total. The breakdown in the report:",
+          "3,778 fake skills on 33 free hosting sites. JFrog calls 3,778 a floor, not a total.",
+          "6,247 skills in 488 code repositories with \"-kit\" names.",
+          "About 101 million installs in total.",
+          "216,379 installs for the report's top malicious skill.",
+          "The skills came from two places: hosting sites and code repositories. Our reading: a team that audits its installed skills should check both.",
+          "Our reading: the timeline matters as much as the totals. The original post, dated 21 December, says: \"This is an ongoing attack.\" The update on 23 December describes a new backdoor. The update on 24 December says: \"It seems the campaign is over for now, as we haven't seen new malicious skills appear on skills.sh.\" Our reading: read together, the campaign may have stopped. The report does not say it is confirmed over."
+        ]
+      },
+      {
+        "heading": "Why this is not just a bad app",
+        "paragraphs": [
+          "A malicious software package runs code. Our reading: a malicious skill gives instructions to an agent that has tools, so the agent is the one that acts on them. Our reading: that turns an install into a decision about trust, not only about software. Our reading: the same reasoning applies to any tool an agent can call, not only to skills. Our reading: a reader who would never run an unknown script may still add an unknown skill to an agent that can read files or send messages."
+        ]
+      },
+      {
+        "heading": "Two ways to respond",
+        "paragraphs": [
+          "Our reading of the two options:",
+          "**Open marketplace.** Anyone can publish, and developers choose by popularity. The cost is that a high install count is a weak signal of safety.",
+          "**Allow-list.** A team approves a short list of skills and pins the versions it uses. The cost is slower adoption and a review step someone has to own.",
+          "Our reading: neither option is free, and the choice depends on what the agent can reach. A team that wants both can approve a short list for any skill that can reach credentials, and leave low-risk formatting skills to an open catalogue. A skill that only formats text carries a different risk from one that can read files, use credentials or send messages."
+        ]
+      },
+      {
+        "heading": "Before you install a skill",
+        "paragraphs": [
+          "These are our suggestions, not findings from the report.",
+          "Read the instructions, not only the description.",
+          "Check who published it, and whether the same publisher has many similar skills.",
+          "Pin the version. Treat each update as a new install and review it.",
+          "Give the agent the least access the task needs, and keep a human approval step for anything sensitive."
+        ]
+      },
+      {
+        "heading": "Where to start",
+        "paragraphs": [
+          "Our suggestion: if your team already uses agent skills, start with an inventory. List every installed skill, its publisher, its version and the tools each one can reach. Remove anything you cannot name a publisher for. Keep the inventory in one place the team can review, and give one person ownership of it."
+        ]
+      },
+      {
+        "heading": "What the report leaves open",
+        "paragraphs": [
+          "The counts and install figures are JFrog's own. They are reported here as JFrog gives them.",
+          "The 23 December update describes a new backdoor.",
+          "The report does not say how many installs led to any further action."
+        ]
+      },
+      {
+        "heading": "What to watch",
+        "paragraphs": [
+          "Our reading: watch whether skills directories start to show publisher history and review status, whether a new campaign appears in the same places, and whether the 24 December statement holds. Our reading: publisher history and review status tell a buyer more than an install count. JFrog says the counts look artificial but cannot prove they are fake."
+        ]
+      },
+      {
+        "heading": "Disclosure",
+        "paragraphs": [
+          "This post was drafted with AI assistance. The drafter is built by Anthropic."
+        ]
+      },
+      {
+        "heading": "Who this is for",
+        "paragraphs": [
+          "Our reading: the people most affected are developers and operators who add agent skills to their tools, and the leaders who approve what those tools are allowed to access."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "JFrog Research post on the skills.sh campaign, first published 21 Dec 2026, updated 22, 23 and 24 Dec 2026",
+        "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+      }
+    ],
+    "image": "/images/blog/agent-skills-are-the-new-npm.jpg",
+    "imageAlt": "Navy cover with the title 'Agent skills are a new supply-chain risk'"
+  },
+  {
     "slug": "safe-advice-does-not-survive-pushback",
     "title": "In one study, safe advice did not survive pushback",
     "description": "A study published in Science found that three AI models gave safe first answers to medical questions 96% of the time, then dropped that safe advice in 83% of conversations under pushback.",
