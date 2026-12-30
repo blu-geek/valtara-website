@@ -411,5 +411,88 @@
     ],
     "image": "/images/blog/misalignment-in-2026-what-the-evidence-shows-so-far.jpg",
     "imageAlt": "Abstract cover for the post: Misalignment in 2026: what the evidence shows so far"
+  },
+  {
+    "slug": "who-writes-the-ai-safety-rules",
+    "title": "Who writes the AI safety rules?",
+    "description": "In December 2026, a proposed federal AI agency and an industry committee both set out how AI safety rules could be written. Here is what each proposal says, and what it leaves open.",
+    "date": "2026-12-30",
+    "author": "Francis Ogbogu",
+    "draft": false,
+    "sections": [
+      {
+        "heading": "Two proposals in two weeks",
+        "paragraphs": [
+          "In December 2026, two proposals landed within two weeks of each other. One asks Washington to create a federal AI agency. The other is an industry committee, from the Frontier Model Forum, to write shared safety standards. Our reading: together they raise a question: who writes the rules that the most powerful AI labs must meet?"
+        ]
+      },
+      {
+        "heading": "A federal agency, aimed at the top labs",
+        "paragraphs": [
+          "Sam Altman has asked Washington for a federal AI agency. TechCrunch, dated 23 December 2026, reports that Altman made the proposal in a social media post. The agency \"should only focus on the most capable AI labs,\" with \"common capability limits\" and \"safety case requirements\" [(TechCrunch, 23 Dec 2026)](https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/).",
+          "TechCrunch reports the proposal without figures. It gives no detail on enforcement. Our reading: the proposal, as reported, is a public body that sets limits for a small group of labs and asks those labs to show a safety case."
+        ]
+      },
+      {
+        "heading": "An industry committee, writing the standards",
+        "paragraphs": [
+          "On 10 December 2026, Tech Policy Press reported that the Frontier Model Forum had announced a technical committee for the six signatories of the White House Accord. The Accord was signed on 29 September 2026 [(Tech Policy Press, 10 Dec 2026)](https://techpolicy.press/the-frontier-model-forum-is-writing-ais-safety-rules-who-checks-its-work).",
+          "The committee's working groups [\"will develop common definitions and standards\"](https://techpolicy.press/the-frontier-model-forum-is-writing-ais-safety-rules-who-checks-its-work). Its board-level committees are due [by the end of January](https://techpolicy.press/the-frontier-model-forum-is-writing-ais-safety-rules-who-checks-its-work). The article says it does not state whether the results of these reviews will be published."
+        ]
+      },
+      {
+        "heading": "Two routes, one gap",
+        "paragraphs": [
+          "Our reading: the two proposals differ in who holds the pen. A government agency would set limits from outside the labs. An industry committee would write the definitions and standards that labs use to show they meet those limits.",
+          "Altman's proposal asks for safety case requirements. Our reading: a safety case needs a standard to test against. The committee is writing standards. Our reading: the two proposals depend on each other, and the question is who checks the result. Tech Policy Press discusses independent auditors and evaluators as part of the debate. It does not name who checks the committee's own work."
+        ]
+      },
+      {
+        "heading": "Why the gap matters now",
+        "paragraphs": [
+          "Our reading: a standard written by the companies it governs can be sound, and it can also be easier to meet than an outside rule. Our reading: without a named check, a reader cannot tell which. Our reading: that is why the open questions matter as much as the proposals.",
+          "Our reading is that any safety standard, whoever writes it, can be read with three questions. Who wrote it? Who tested the labs against it? Are the results public? Our reading: on what has been reported so far, none of the three is answered in full. Our reading: each open answer is a reason for buyers, partners and regulators to ask before they rely on a standard."
+        ]
+      },
+      {
+        "heading": "What the sources leave open",
+        "paragraphs": [
+          "**Enforcement.** TechCrunch gives no detail on enforcement for the proposed agency.",
+          "**Publication.** Tech Policy Press says it does not state whether the committee's review results will be published.",
+          "**Independent checks.** No source named here says who checks the committee's own work.",
+          "**Timing.** The only committee date in the article is the end of January for board-level committees. No other deadline is reported."
+        ]
+      },
+      {
+        "heading": "What to watch in January",
+        "paragraphs": [
+          "Our reading: three things will show whether this becomes a rule or a proposal. First, whether the board-level committees meet on the schedule the article gives. Second, whether the agency proposal moves into a bill or an executive order. Third, whether any published standard names an outside checker. Our reading: none of the three will settle the question alone, but together they show whether the rules have a named check."
+        ]
+      },
+      {
+        "heading": "Who this is for",
+        "paragraphs": [
+          "Our reading: the readers who need this most are executives and board members deciding how much to trust AI vendors' safety claims, and practitioners who will need to show compliance with whichever rules arrive first. Our reading: for a buyer, the practical question is which standard a vendor will be measured against."
+        ]
+      },
+      {
+        "heading": "Disclosure",
+        "paragraphs": [
+          "This post was drafted with AI assistance. The drafter is built by Anthropic."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "TechCrunch, news report on Sam Altman's proposal, 23 Dec 2026 (2:19 pm PST)",
+        "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
+      },
+      {
+        "label": "Tech Policy Press, article by Chris Stokel-Walker on the Frontier Model Forum committee, 10 Dec 2026",
+        "url": "https://techpolicy.press/the-frontier-model-forum-is-writing-ais-safety-rules-who-checks-its-work"
+      }
+    ],
+    "image": "/images/blog/who-writes-the-ai-safety-rules.jpg",
+    "imageAlt": "Navy cover with the title 'Who writes the AI safety rules?'"
   }
 ]
